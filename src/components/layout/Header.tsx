@@ -20,17 +20,17 @@ const languageFlags: Record<Language, { code: string; name: string }> = {
   es: { code: 'es', name: 'Español' },
 };
 
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/servizi', label: 'Servizi' },
-  { href: '/chi-siamo', label: 'Chi Siamo' },
-  { href: '/contatti', label: 'Contatti' },
-];
-
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { language, setLanguage, availableLanguages } = useLanguage();
+  const { t, language, setLanguage, availableLanguages } = useLanguage();
+
+  const navLinks = [
+    { href: '/', label: t('home') },
+    { href: '/servizi', label: t('services') },
+    { href: '/chi-siamo', label: t('about') },
+    { href: '/contatti', label: t('contact') },
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -81,7 +81,6 @@ export const Header: React.FC = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -116,7 +115,7 @@ export const Header: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className="mt-4 inline-flex items-center justify-center px-6 py-3 bg-foreground text-background font-medium"
               >
-                Contattaci
+                {t('contactUs')}
               </Link>
             </div>
           </div>

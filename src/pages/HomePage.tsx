@@ -3,60 +3,60 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
-const services = [
-  {
-    number: '01',
-    title: 'Email Marketing',
-    description: 'Campagne email personalizzate e automatizzate per massimizzare conversioni e engagement.',
-    icon: Mail,
-    slug: 'email-marketing'
-  },
-  {
-    number: '02',
-    title: 'SMS Advertising',
-    description: 'Messaggi diretti e immediati con tassi di apertura superiori al 98%.',
-    icon: MessageSquare,
-    slug: 'sms-advertising'
-  },
-  {
-    number: '03',
-    title: 'Push Notifications',
-    description: 'Notifiche istantanee per re-engagement e comunicazioni in tempo reale.',
-    icon: Bell,
-    slug: 'push-notifications'
-  },
-  {
-    number: '04',
-    title: 'Native Ads',
-    description: 'Pubblicità integrata nei contenuti per un\'esperienza utente non invasiva.',
-    icon: Layout,
-    slug: 'native-ads'
-  },
-  {
-    number: '05',
-    title: 'Facebook Ads',
-    description: 'Campagne mirate su Facebook e Instagram per raggiungere il tuo pubblico ideale.',
-    icon: Facebook,
-    slug: 'facebook-ads'
-  },
-  {
-    number: '06',
-    title: 'Google Ads',
-    description: 'Visibilità immediata su Google Search, Display e YouTube.',
-    icon: Search,
-    slug: 'google-ads'
-  }
-];
-
-const stats = [
-  { value: '500M+', label: 'Messaggi inviati' },
-  { value: '98%', label: 'Delivery rate' },
-  { value: '150+', label: 'Clienti attivi' },
-  { value: '12+', label: 'Anni di esperienza' }
-];
-
 const HomePage: React.FC = () => {
   const { t } = useLanguage();
+
+  const services = [
+    {
+      number: '01',
+      title: t('emailMarketing'),
+      description: t('emailMarketingDesc'),
+      icon: Mail,
+      slug: 'email-marketing'
+    },
+    {
+      number: '02',
+      title: t('smsAdvertising'),
+      description: t('smsAdvertisingDesc'),
+      icon: MessageSquare,
+      slug: 'sms-advertising'
+    },
+    {
+      number: '03',
+      title: t('pushNotifications'),
+      description: t('pushNotificationsDesc'),
+      icon: Bell,
+      slug: 'push-notifications'
+    },
+    {
+      number: '04',
+      title: t('nativeAds'),
+      description: t('nativeAdsDesc'),
+      icon: Layout,
+      slug: 'native-ads'
+    },
+    {
+      number: '05',
+      title: t('facebookAds'),
+      description: t('facebookAdsDesc'),
+      icon: Facebook,
+      slug: 'facebook-ads'
+    },
+    {
+      number: '06',
+      title: t('googleAds'),
+      description: t('googleAdsDesc'),
+      icon: Search,
+      slug: 'google-ads'
+    }
+  ];
+
+  const stats = [
+    { value: '500M+', label: t('messagesSent') },
+    { value: '98%', label: t('deliveryRate') },
+    { value: '150+', label: t('activeClients') },
+    { value: '12+', label: t('yearsExperience') }
+  ];
 
   return (
     <div className="min-h-screen">
@@ -65,24 +65,23 @@ const HomePage: React.FC = () => {
         <div className="premium-container w-full py-20">
           <div className="max-w-4xl">
             <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6 animate-fade-in">
-              Web Marketing Agency
+              {t('heroLabel')}
             </p>
             <h1 className="premium-heading text-foreground mb-8">
-              Performance Marketing
+              {t('heroTitle')}
               <br />
-              <span className="text-muted-foreground">che genera risultati</span>
+              <span className="text-muted-foreground">{t('heroSubtitle')}</span>
             </h1>
             <p className="premium-subheading mb-12">
-              Specializzati in strategie di acquisizione multi-canale. 
-              Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business.
+              {t('heroDescription')}
             </p>
             <div className="flex flex-wrap gap-4">
               <Link to="/contatti" className="premium-button group">
-                Inizia ora
+                {t('startNow')}
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link to="/servizi" className="premium-button-outline">
-                I nostri servizi
+                {t('ourServices')}
               </Link>
             </div>
           </div>
@@ -95,14 +94,14 @@ const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-20">
             <div>
               <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4">
-                Servizi
+                {t('servicesLabel')}
               </p>
               <h2 className="text-3xl md:text-4xl font-display font-semibold">
-                Cosa facciamo
+                {t('whatWeDo')}
               </h2>
             </div>
             <Link to="/servizi" className="premium-link mt-4 md:mt-0">
-              Tutti i servizi
+              {t('allServices')}
             </Link>
           </div>
 
@@ -125,7 +124,7 @@ const HomePage: React.FC = () => {
                     {service.description}
                   </p>
                   <div className="mt-6 flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                    Scopri di più
+                    {t('learnMore')}
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </div>
                 </div>
@@ -158,13 +157,13 @@ const HomePage: React.FC = () => {
         <div className="premium-container">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="premium-heading mb-6">
-              Pronto a scalare il tuo business?
+              {t('ctaTitle')}
             </h2>
             <p className="premium-subheading mx-auto mb-12">
-              Contattaci per una consulenza gratuita. Analizzeremo insieme le migliori strategie per raggiungere i tuoi obiettivi.
+              {t('ctaDescription')}
             </p>
             <Link to="/contatti" className="premium-button group">
-              Richiedi una consulenza
+              {t('requestConsultation')}
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
