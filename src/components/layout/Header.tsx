@@ -80,13 +80,6 @@ export const Header: React.FC = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* CTA Button */}
-            <Link 
-              to="/contatti" 
-              className="hidden md:inline-flex items-center px-6 py-2.5 bg-foreground text-background text-sm font-medium transition-colors hover:bg-primary"
-            >
-              Contattaci
-            </Link>
 
             {/* Mobile Menu Button */}
             <button
