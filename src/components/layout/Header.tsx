@@ -23,48 +23,57 @@ export const Header: React.FC = () => {
   const { t, language, setLanguage, availableLanguages } = useLanguage();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-card/80 backdrop-blur-lg border-b border-border">
+    <header className="sticky top-0 z-40 w-full bg-background border-b border-border">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">S</span>
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <div className="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                <span className="text-primary font-bold text-lg group-hover:text-primary-foreground transition-colors duration-300">ES</span>
+              </div>
             </div>
-            <span className="font-display font-semibold text-lg text-foreground">SiteVetrina</span>
+            <div className="hidden sm:block">
+              <span className="font-display font-bold text-xl text-foreground tracking-tight">EAST</span>
+              <span className="font-display font-bold text-xl text-primary tracking-tight">SIDE</span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link to="/" className="nav-link text-sm font-medium">{t('home')}</Link>
-            <Link to="/chi-siamo" className="nav-link text-sm font-medium">{t('about')}</Link>
-            <Link to="/servizi" className="nav-link text-sm font-medium">{t('services')}</Link>
-            <Link to="/pagine" className="nav-link text-sm font-medium">{t('pages')}</Link>
-            <Link to="/contatti" className="nav-link text-sm font-medium">{t('contact')}</Link>
+          <nav className="hidden md:flex items-center gap-8">
+            <Link to="/" className="nav-link link-underline text-sm font-semibold uppercase tracking-wider">{t('home')}</Link>
+            <Link to="/chi-siamo" className="nav-link link-underline text-sm font-semibold uppercase tracking-wider">{t('about')}</Link>
+            <Link to="/servizi" className="nav-link link-underline text-sm font-semibold uppercase tracking-wider">{t('services')}</Link>
+            <Link to="/contatti" className="nav-link link-underline text-sm font-semibold uppercase tracking-wider">{t('contact')}</Link>
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {/* Language Switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-2">
+                <Button variant="ghost" size="sm" className="gap-2 hover:text-primary">
                   <Globe className="w-4 h-4" />
-                  <span className="hidden sm:inline uppercase">{language}</span>
+                  <span className="hidden sm:inline uppercase font-semibold text-xs">{language}</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="min-w-[140px]">
                 {availableLanguages.map((lang) => (
                   <DropdownMenuItem
                     key={lang}
                     onClick={() => setLanguage(lang)}
-                    className={language === lang ? 'bg-accent/10' : ''}
+                    className={`font-medium ${language === lang ? 'text-primary bg-primary/5' : ''}`}
                   >
                     {languageNames[lang]}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+
+            {/* CTA Button - Desktop only */}
+            <Button size="sm" className="hidden lg:flex btn-primary font-semibold" asChild>
+              <Link to="/contatti">{t('contactUs')}</Link>
+            </Button>
 
             {/* Mobile menu button */}
             <Button
@@ -80,13 +89,43 @@ export const Header: React.FC = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-2">
-              <Link to="/" className="px-2 py-2 nav-link text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>{t('home')}</Link>
-              <Link to="/chi-siamo" className="px-2 py-2 nav-link text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>{t('about')}</Link>
-              <Link to="/servizi" className="px-2 py-2 nav-link text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>{t('services')}</Link>
-              <Link to="/pagine" className="px-2 py-2 nav-link text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>{t('pages')}</Link>
-              <Link to="/contatti" className="px-2 py-2 nav-link text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>{t('contact')}</Link>
+          <nav className="md:hidden py-6 border-t border-border animate-fade-in">
+            <div className="flex flex-col gap-1">
+              <Link 
+                to="/" 
+                className="px-4 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:text-primary hover:bg-secondary rounded-md transition-colors" 
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t('home')}
+              </Link>
+              <Link 
+                to="/chi-siamo" 
+                className="px-4 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:text-primary hover:bg-secondary rounded-md transition-colors" 
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t('about')}
+              </Link>
+              <Link 
+                to="/servizi" 
+                className="px-4 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:text-primary hover:bg-secondary rounded-md transition-colors" 
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t('services')}
+              </Link>
+              <Link 
+                to="/contatti" 
+                className="px-4 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:text-primary hover:bg-secondary rounded-md transition-colors" 
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t('contact')}
+              </Link>
+              <div className="pt-4 px-4">
+                <Button className="w-full btn-primary font-semibold" asChild>
+                  <Link to="/contatti" onClick={() => setMobileMenuOpen(false)}>
+                    {t('contactUs')}
+                  </Link>
+                </Button>
+              </div>
             </div>
           </nav>
         )}
