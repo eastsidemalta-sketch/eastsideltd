@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Shield, Mail, User, Copy, Eye, EyeOff } from 'lucide-react';
+import { Plus, Trash2, Shield, Mail, User, Copy, Eye, EyeOff, Key } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -51,6 +51,13 @@ const translations = {
     errorUpdatingRole: 'Errore nell\'aggiornamento del ruolo',
     roleRemoved: 'Ruolo rimosso',
     errorRemovingRole: 'Errore nella rimozione del ruolo',
+    resetPassword: 'Reimposta Password',
+    resetPasswordTitle: 'Reimposta Password Utente',
+    passwordResetSuccess: 'Password reimpostata con successo!',
+    shareNewPassword: 'Condividi questa nuova password con l\'utente.',
+    resetPasswordBtn: 'Reimposta Password',
+    passwordResetSuccessToast: 'Password reimpostata con successo',
+    errorResettingPassword: 'Errore nel reimpostare la password',
   },
   en: {
     newUser: 'New User',
@@ -76,6 +83,13 @@ const translations = {
     errorUpdatingRole: 'Error updating role',
     errorRemovingRole: 'Error removing role',
     roleRemoved: 'Role removed',
+    resetPassword: 'Reset Password',
+    resetPasswordTitle: 'Reset User Password',
+    passwordResetSuccess: 'Password reset successfully!',
+    shareNewPassword: 'Share this new password with the user.',
+    resetPasswordBtn: 'Reset Password',
+    passwordResetSuccessToast: 'Password reset successfully',
+    errorResettingPassword: 'Error resetting password',
   },
   fr: {
     newUser: 'Nouvel utilisateur',
@@ -101,6 +115,13 @@ const translations = {
     errorUpdatingRole: 'Erreur lors de la mise à jour du rôle',
     errorRemovingRole: 'Erreur lors de la suppression du rôle',
     roleRemoved: 'Rôle supprimé',
+    resetPassword: 'Réinitialiser le mot de passe',
+    resetPasswordTitle: 'Réinitialiser le mot de passe',
+    passwordResetSuccess: 'Mot de passe réinitialisé avec succès !',
+    shareNewPassword: 'Partagez ce nouveau mot de passe avec l\'utilisateur.',
+    resetPasswordBtn: 'Réinitialiser',
+    passwordResetSuccessToast: 'Mot de passe réinitialisé avec succès',
+    errorResettingPassword: 'Erreur lors de la réinitialisation du mot de passe',
   },
   es: {
     newUser: 'Nuevo Usuario',
@@ -126,17 +147,25 @@ const translations = {
     errorUpdatingRole: 'Error al actualizar el rol',
     errorRemovingRole: 'Error al eliminar el rol',
     roleRemoved: 'Rol eliminado',
+    resetPassword: 'Restablecer contraseña',
+    resetPasswordTitle: 'Restablecer contraseña del usuario',
+    passwordResetSuccess: '¡Contraseña restablecida con éxito!',
+    shareNewPassword: 'Comparte esta nueva contraseña con el usuario.',
+    resetPasswordBtn: 'Restablecer',
+    passwordResetSuccessToast: 'Contraseña restablecida con éxito',
+    errorResettingPassword: 'Error al restablecer la contraseña',
   },
 };
 
 const AdminAccounts: React.FC = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const { isSuperAdmin, user: currentUser, session } = useAuth();
+  const { isSuperAdmin, isAdmin, user: currentUser, session } = useAuth();
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [resetPasswordDialogOpen, setResetPasswordDialogOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<UserWithRole | null>(null);
   const [newRole, setNewRole] = useState<string>('viewer');
   
@@ -148,9 +177,16 @@ const AdminAccounts: React.FC = () => {
   const [createdPassword, setCreatedPassword] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
+  // Reset password state
+  const [resetting, setResetting] = useState(false);
+  const [resetPassword, setResetPassword] = useState<string | null>(null);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+
   const tr = (key: keyof typeof translations.it) => {
     return translations[language as keyof typeof translations]?.[key] || translations.en[key];
   };
+
+  const canManageUsers = isSuperAdmin || isAdmin;
 
   useEffect(() => {
     fetchUsers();
@@ -243,6 +279,16 @@ const AdminAccounts: React.FC = () => {
     }
   };
 
+  const copyResetPassword = () => {
+    if (resetPassword) {
+      navigator.clipboard.writeText(resetPassword);
+      toast({
+        title: t('success'),
+        description: tr('passwordCopied')
+      });
+    }
+  };
+
   const handleUpdateRole = async () => {
     if (!selectedUser || !isSuperAdmin) return;
 
@@ -308,6 +354,43 @@ const AdminAccounts: React.FC = () => {
         variant: 'destructive'
       });
     }
+  };
+
+  const handleResetPassword = async () => {
+    if (!selectedUser || !canManageUsers) return;
+    setResetting(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('reset-user-password', {
+        body: { userId: selectedUser.id }
+      });
+
+      if (error) throw error;
+      if (data.error) throw new Error(data.error);
+
+      setResetPassword(data.newPassword);
+      
+      toast({
+        title: t('success'),
+        description: tr('passwordResetSuccessToast')
+      });
+    } catch (error: any) {
+      console.error('Error resetting password:', error);
+      toast({
+        title: t('error'),
+        description: error.message || tr('errorResettingPassword'),
+        variant: 'destructive'
+      });
+    } finally {
+      setResetting(false);
+    }
+  };
+
+  const handleCloseResetPasswordDialog = () => {
+    setResetPasswordDialogOpen(false);
+    setSelectedUser(null);
+    setResetPassword(null);
+    setShowResetPassword(false);
   };
 
   if (loading) {
@@ -414,7 +497,7 @@ const AdminAccounts: React.FC = () => {
         )}
       </div>
 
-      {!isSuperAdmin && (
+      {!canManageUsers && (
         <div className="card-elevated p-4 mb-6 bg-warning/10 border-warning/20">
           <p className="text-sm text-warning-foreground">
             {tr('superAdminOnly')}
@@ -465,60 +548,131 @@ const AdminAccounts: React.FC = () => {
                     )}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    {isSuperAdmin && user.id !== currentUser?.id && user.role !== 'super_admin' && (
+                    {user.id !== currentUser?.id && (
                       <div className="flex items-center justify-end gap-2">
-                        <Dialog open={dialogOpen && selectedUser?.id === user.id} onOpenChange={(open) => {
-                          setDialogOpen(open);
-                          if (open) {
-                            setSelectedUser(user);
-                            setNewRole(user.role || 'viewer');
-                          }
-                        }}>
-                          <DialogTrigger asChild>
-                            <Button variant="ghost" size="sm">
-                              <Shield className="w-4 h-4" />
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent>
-                            <DialogHeader>
-                              <DialogTitle>
-                                {tr('editRole')}
-                              </DialogTitle>
-                            </DialogHeader>
-                            <div className="space-y-4 py-4">
-                              <div className="space-y-2">
-                                <Label>{tr('user')}</Label>
-                                <p className="text-sm text-muted-foreground">{selectedUser?.email}</p>
-                              </div>
-                              <div className="space-y-2">
-                                <Label>{tr('role')}</Label>
-                                <Select value={newRole} onValueChange={setNewRole}>
-                                  <SelectTrigger>
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    <SelectItem value="viewer">Viewer</SelectItem>
-                                    <SelectItem value="editor">Editor</SelectItem>
-                                    <SelectItem value="admin">Admin</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                              </div>
-                              <Button onClick={handleUpdateRole} className="w-full btn-primary">
-                                {t('save')}
+                        {/* Reset Password Button - Available to both admin and super_admin */}
+                        {canManageUsers && (
+                          <Dialog open={resetPasswordDialogOpen && selectedUser?.id === user.id} onOpenChange={(open) => {
+                            if (!open) handleCloseResetPasswordDialog();
+                            else {
+                              setResetPasswordDialogOpen(true);
+                              setSelectedUser(user);
+                            }
+                          }}>
+                            <DialogTrigger asChild>
+                              <Button variant="ghost" size="sm" title={tr('resetPassword')}>
+                                <Key className="w-4 h-4" />
                               </Button>
-                            </div>
-                          </DialogContent>
-                        </Dialog>
-                        
-                        {user.role && user.role !== 'super_admin' && (
-                          <Button 
-                            variant="ghost" 
-                            size="sm"
-                            onClick={() => handleDeleteRole(user.id)}
-                            className="text-destructive hover:text-destructive"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>{tr('resetPasswordTitle')}</DialogTitle>
+                              </DialogHeader>
+                              
+                              {resetPassword ? (
+                                <div className="space-y-4 py-4">
+                                  <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg">
+                                    <p className="text-sm text-green-600 dark:text-green-400 font-medium mb-2">
+                                      {tr('passwordResetSuccess')}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground mb-3">
+                                      {tr('shareNewPassword')}
+                                    </p>
+                                    <div className="flex items-center gap-2">
+                                      <Input 
+                                        type={showResetPassword ? 'text' : 'password'} 
+                                        value={resetPassword} 
+                                        readOnly 
+                                        className="font-mono text-sm"
+                                      />
+                                      <Button variant="outline" size="icon" onClick={() => setShowResetPassword(!showResetPassword)}>
+                                        {showResetPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                      </Button>
+                                      <Button variant="outline" size="icon" onClick={copyResetPassword}>
+                                        <Copy className="w-4 h-4" />
+                                      </Button>
+                                    </div>
+                                  </div>
+                                  <Button onClick={handleCloseResetPasswordDialog} className="w-full">
+                                    {tr('close')}
+                                  </Button>
+                                </div>
+                              ) : (
+                                <div className="space-y-4 py-4">
+                                  <div className="space-y-2">
+                                    <Label>{tr('user')}</Label>
+                                    <p className="text-sm text-muted-foreground">{selectedUser?.email}</p>
+                                  </div>
+                                  <Button 
+                                    onClick={handleResetPassword} 
+                                    disabled={resetting}
+                                    className="w-full btn-primary"
+                                  >
+                                    {resetting ? t('loading') : tr('resetPasswordBtn')}
+                                  </Button>
+                                </div>
+                              )}
+                            </DialogContent>
+                          </Dialog>
+                        )}
+
+                        {/* Role Management - Only for super_admin */}
+                        {isSuperAdmin && user.role !== 'super_admin' && (
+                          <>
+                            <Dialog open={dialogOpen && selectedUser?.id === user.id} onOpenChange={(open) => {
+                              setDialogOpen(open);
+                              if (open) {
+                                setSelectedUser(user);
+                                setNewRole(user.role || 'viewer');
+                              }
+                            }}>
+                              <DialogTrigger asChild>
+                                <Button variant="ghost" size="sm">
+                                  <Shield className="w-4 h-4" />
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent>
+                                <DialogHeader>
+                                  <DialogTitle>
+                                    {tr('editRole')}
+                                  </DialogTitle>
+                                </DialogHeader>
+                                <div className="space-y-4 py-4">
+                                  <div className="space-y-2">
+                                    <Label>{tr('user')}</Label>
+                                    <p className="text-sm text-muted-foreground">{selectedUser?.email}</p>
+                                  </div>
+                                  <div className="space-y-2">
+                                    <Label>{tr('role')}</Label>
+                                    <Select value={newRole} onValueChange={setNewRole}>
+                                      <SelectTrigger>
+                                        <SelectValue />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        <SelectItem value="viewer">Viewer</SelectItem>
+                                        <SelectItem value="editor">Editor</SelectItem>
+                                        <SelectItem value="admin">Admin</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                  <Button onClick={handleUpdateRole} className="w-full btn-primary">
+                                    {t('save')}
+                                  </Button>
+                                </div>
+                              </DialogContent>
+                            </Dialog>
+                            
+                            {user.role && user.role !== 'super_admin' && (
+                              <Button 
+                                variant="ghost" 
+                                size="sm"
+                                onClick={() => handleDeleteRole(user.id)}
+                                className="text-destructive hover:text-destructive"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            )}
+                          </>
                         )}
                       </div>
                     )}
