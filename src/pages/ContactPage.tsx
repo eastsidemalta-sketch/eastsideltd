@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Send, Phone, Mail, MapPin } from 'lucide-react';
+import { Send, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -42,8 +42,40 @@ const ContactPage: React.FC = () => {
     subject: '',
     message: ''
   });
-  // Honeypot field - should remain empty
   const [honeypot, setHoneypot] = useState('');
+
+  const pageContent = {
+    it: {
+      title: 'Contattaci',
+      subtitle: 'Hai un progetto in mente? Parliamone insieme e scopriamo come possiamo aiutarti a raggiungere i tuoi obiettivi di marketing.',
+      formTitle: 'Inviaci un messaggio',
+      address: 'Indirizzo',
+      errorSending: "Errore nell'invio del messaggio"
+    },
+    en: {
+      title: 'Contact Us',
+      subtitle: 'Have a project in mind? Let\'s talk about it together and discover how we can help you achieve your marketing goals.',
+      formTitle: 'Send us a message',
+      address: 'Address',
+      errorSending: 'Error sending message'
+    },
+    fr: {
+      title: 'Contactez-nous',
+      subtitle: 'Vous avez un projet en tête? Parlons-en ensemble et découvrons comment nous pouvons vous aider à atteindre vos objectifs marketing.',
+      formTitle: 'Envoyez-nous un message',
+      address: 'Adresse',
+      errorSending: "Erreur lors de l'envoi du message"
+    },
+    es: {
+      title: 'Contáctanos',
+      subtitle: '¿Tienes un proyecto en mente? Hablemos juntos y descubramos cómo podemos ayudarte a alcanzar tus objetivos de marketing.',
+      formTitle: 'Envíanos un mensaje',
+      address: 'Dirección',
+      errorSending: 'Error al enviar el mensaje'
+    }
+  };
+
+  const content = pageContent[language] || pageContent.en;
 
   useEffect(() => {
     fetchSettings();
@@ -72,7 +104,6 @@ const ContactPage: React.FC = () => {
           success_message_es: data.success_message_es || '¡Gracias por contactarnos!'
         });
       } else {
-        // Default settings if none exist
         setSettings({
           show_name_field: true,
           show_phone_field: true,
@@ -87,7 +118,6 @@ const ContactPage: React.FC = () => {
       }
     } catch (error) {
       console.error('Error fetching contact settings:', error);
-      // Use defaults on error
       setSettings({
         show_name_field: true,
         show_phone_field: true,
@@ -118,9 +148,7 @@ const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Honeypot check - if filled, it's a bot
     if (settings?.enable_captcha && honeypot) {
-      // Silently reject but show success to fool bots
       toast({
         title: t('success'),
         description: getSuccessMessage()
@@ -128,7 +156,6 @@ const ContactPage: React.FC = () => {
       return;
     }
 
-    // Validate input
     const validationResult = contactSchema.safeParse(formData);
     if (!validationResult.success) {
       toast({
@@ -163,10 +190,7 @@ const ContactPage: React.FC = () => {
     } catch (error) {
       toast({
         title: t('error'),
-        description: language === 'it' ? "Errore nell'invio del messaggio" :
-                     language === 'en' ? 'Error sending message' :
-                     language === 'fr' ? "Erreur lors de l'envoi du message" :
-                     'Error al enviar el mensaje',
+        description: content.errorSending,
         variant: 'destructive'
       });
     } finally {
@@ -176,185 +200,174 @@ const ContactPage: React.FC = () => {
 
   if (settingsLoading) {
     return (
-      <div className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="animate-pulse text-center">{t('loading')}</div>
-        </div>
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="animate-pulse text-muted-foreground">{t('loading')}</div>
       </div>
     );
   }
 
   return (
-    <div className="py-20">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12 animate-slide-up">
-          <h1 className="text-4xl font-display font-bold text-foreground mb-4">
-            {t('contactUs')}
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {language === 'it' ? 'Hai domande? Siamo qui per aiutarti. Compila il modulo sottostante e ti risponderemo il prima possibile.' :
-             language === 'en' ? 'Have questions? We are here to help. Fill out the form below and we will get back to you as soon as possible.' :
-             language === 'fr' ? 'Des questions? Nous sommes là pour vous aider. Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.' :
-             '¿Tienes preguntas? Estamos aquí para ayudarte. Completa el formulario a continuación y te responderemos lo antes posible.'}
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <div className="card-elevated p-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <Mail className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                  <p className="text-sm text-muted-foreground">info@sitevetrina.com</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-elevated p-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <Phone className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    {t('phone')}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">+39 02 1234567</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-elevated p-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <MapPin className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    {language === 'it' ? 'Indirizzo' :
-                     language === 'en' ? 'Address' :
-                     language === 'fr' ? 'Adresse' :
-                     'Dirección'}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">Via Roma 123, 00100 Roma</p>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 lg:py-32">
+        <div className="premium-container">
+          <div className="max-w-3xl">
+            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6">
+              {t('contact')}
+            </p>
+            <h1 className="premium-heading text-foreground mb-8">
+              {content.title}
+            </h1>
+            <p className="premium-subheading">
+              {content.subtitle}
+            </p>
           </div>
+        </div>
+      </section>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="card-elevated p-8 space-y-6">
-              {/* Honeypot field - hidden from users, visible to bots */}
-              {settings?.enable_captcha && (
-                <div className="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true">
-                  <Label htmlFor="website">Website</Label>
-                  <Input
-                    id="website"
-                    name="website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                  />
-                </div>
-              )}
-
-              <div className="grid sm:grid-cols-2 gap-6">
-                {settings?.show_name_field && (
-                  <div className="space-y-2">
-                    <Label htmlFor="name">{t('name')}</Label>
-                    <Input
-                      id="name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={language === 'it' ? 'Mario Rossi' : 'John Doe'}
-                      className="input-styled"
-                      maxLength={100}
-                    />
+      {/* Contact Section */}
+      <section className="pb-32">
+        <div className="premium-container">
+          <div className="grid lg:grid-cols-3 gap-16">
+            {/* Contact Info */}
+            <div className="space-y-8">
+              <div className="group">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
+                    <Mail className="w-5 h-5 text-primary" />
                   </div>
-                )}
-                <div className={`space-y-2 ${!settings?.show_name_field ? 'sm:col-span-2' : ''}`}>
-                  <Label htmlFor="email">{t('email')} *</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="email@example.com"
-                    className="input-styled"
-                    required
-                    maxLength={255}
-                  />
+                  <h3 className="font-display font-semibold text-lg">Email</h3>
                 </div>
+                <p className="text-muted-foreground pl-16">info@eastside.agency</p>
               </div>
 
-              {(settings?.show_phone_field || settings?.show_subject_field) && (
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {settings?.show_phone_field && (
+              <div className="group">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
+                    <Phone className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="font-display font-semibold text-lg">{t('phone')}</h3>
+                </div>
+                <p className="text-muted-foreground pl-16">+39 02 1234567</p>
+              </div>
+
+              <div className="group">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="font-display font-semibold text-lg">{content.address}</h3>
+                </div>
+                <p className="text-muted-foreground pl-16">Via Roma 123<br />00100 Roma, Italia</p>
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <div className="border border-border p-8 md:p-12">
+                <h2 className="text-2xl font-display font-semibold mb-8">{content.formTitle}</h2>
+                
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Honeypot */}
+                  {settings?.enable_captcha && (
+                    <div className="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true">
+                      <Label htmlFor="website">Website</Label>
+                      <Input
+                        id="website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+                  )}
+
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {settings?.show_name_field && (
+                      <div className="space-y-2">
+                        <Label htmlFor="name" className="text-sm font-medium">{t('name')}</Label>
+                        <Input
+                          id="name"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                          maxLength={100}
+                        />
+                      </div>
+                    )}
+                    <div className={`space-y-2 ${!settings?.show_name_field ? 'sm:col-span-2' : ''}`}>
+                      <Label htmlFor="email" className="text-sm font-medium">{t('email')} *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                        required
+                        maxLength={255}
+                      />
+                    </div>
+                  </div>
+
+                  {(settings?.show_phone_field || settings?.show_subject_field) && (
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      {settings?.show_phone_field && (
+                        <div className="space-y-2">
+                          <Label htmlFor="phone" className="text-sm font-medium">{t('phone')}</Label>
+                          <Input
+                            id="phone"
+                            type="tel"
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                            maxLength={30}
+                          />
+                        </div>
+                      )}
+                      {settings?.show_subject_field && (
+                        <div className={`space-y-2 ${!settings?.show_phone_field ? 'sm:col-span-2' : ''}`}>
+                          <Label htmlFor="subject" className="text-sm font-medium">{t('subject')}</Label>
+                          <Input
+                            id="subject"
+                            value={formData.subject}
+                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                            className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                            maxLength={200}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {settings?.show_message_field && (
                     <div className="space-y-2">
-                      <Label htmlFor="phone">{t('phone')}</Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+39 123 456 7890"
-                        className="input-styled"
-                        maxLength={30}
+                      <Label htmlFor="message" className="text-sm font-medium">{t('message')}</Label>
+                      <Textarea
+                        id="message"
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        className="min-h-[180px] border-border rounded-none focus:border-primary focus:ring-0 resize-none"
+                        maxLength={5000}
                       />
                     </div>
                   )}
-                  {settings?.show_subject_field && (
-                    <div className={`space-y-2 ${!settings?.show_phone_field ? 'sm:col-span-2' : ''}`}>
-                      <Label htmlFor="subject">{t('subject')}</Label>
-                      <Input
-                        id="subject"
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        placeholder={language === 'it' ? 'Oggetto del messaggio' :
-                                     language === 'en' ? 'Message subject' :
-                                     language === 'fr' ? 'Sujet du message' :
-                                     'Asunto del mensaje'}
-                        className="input-styled"
-                        maxLength={200}
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
 
-              {settings?.show_message_field && (
-                <div className="space-y-2">
-                  <Label htmlFor="message">{t('message')}</Label>
-                  <Textarea
-                    id="message"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={language === 'it' ? 'Scrivi il tuo messaggio...' :
-                                 language === 'en' ? 'Write your message...' :
-                                 language === 'fr' ? 'Écrivez votre message...' :
-                                 'Escribe tu mensaje...'}
-                    className="input-styled min-h-[150px]"
-                    maxLength={5000}
-                  />
-                </div>
-              )}
-
-              <Button type="submit" className="btn-primary gap-2" disabled={loading}>
-                <Send className="w-4 h-4" />
-                {loading ? t('loading') : t('sendMessage')}
-              </Button>
-            </form>
+                  <button 
+                    type="submit" 
+                    className="premium-button group"
+                    disabled={loading}
+                  >
+                    {loading ? t('loading') : t('sendMessage')}
+                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
