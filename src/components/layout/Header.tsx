@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Language } from '@/i18n/translations';
+import logoEastside from '@/assets/logo-eastside.jpg';
 
 const languageNames: Record<Language, string> = {
   it: 'Italiano',
@@ -35,8 +36,8 @@ export const Header: React.FC = () => {
       <div className="premium-container">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="font-display font-bold text-xl tracking-tight">
-            BRAND<span className="text-primary">.</span>
+          <Link to="/" className="flex items-center">
+            <img src={logoEastside} alt="East Side" className="h-10 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

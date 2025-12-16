@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
+import logoEastside from '@/assets/logo-eastside.jpg';
 
 const services = [
   { label: 'Email Marketing', href: '/servizi/email-marketing' },
@@ -27,8 +28,8 @@ export const Footer: React.FC = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="font-display font-bold text-2xl tracking-tight">
-              BRAND<span className="text-primary">.</span>
+            <Link to="/" className="inline-block">
+              <img src={logoEastside} alt="East Side" className="h-12 w-auto brightness-0 invert" />
             </Link>
             <p className="mt-6 text-background/60 max-w-md leading-relaxed">
               Agenzia di web marketing specializzata in performance marketing e strategie di acquisizione multi-canale.
@@ -73,7 +74,7 @@ export const Footer: React.FC = () => {
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <p className="text-background/40 text-sm">
-            © {new Date().getFullYear()} Brand. {t('allRightsReserved')}
+            © {new Date().getFullYear()} East Side. {t('allRightsReserved')}
           </p>
           <div className="flex gap-6">
             <Link to="/admin" className="text-background/40 hover:text-background/60 transition-colors text-sm">
