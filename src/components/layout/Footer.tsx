@@ -3,24 +3,24 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import logoEastside from '@/assets/logo-eastside.jpg';
 
-const services = [
-  { label: 'Email Marketing', href: '/servizi/email-marketing' },
-  { label: 'SMS Advertising', href: '/servizi/sms-advertising' },
-  { label: 'Push Notifications', href: '/servizi/push-notifications' },
-  { label: 'Native Ads', href: '/servizi/native-ads' },
-  { label: 'Facebook Ads', href: '/servizi/facebook-ads' },
-  { label: 'Google Ads', href: '/servizi/google-ads' },
-];
-
-const company = [
-  { label: 'Chi Siamo', href: '/chi-siamo' },
-  { label: 'Contatti', href: '/contatti' },
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Cookie Policy', href: '/cookie' },
-];
-
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
+
+  const services = [
+    { label: t('emailMarketing'), href: '/servizi/email-marketing' },
+    { label: t('smsAdvertising'), href: '/servizi/sms-advertising' },
+    { label: t('pushNotifications'), href: '/servizi/push-notifications' },
+    { label: t('nativeAds'), href: '/servizi/native-ads' },
+    { label: t('facebookAds'), href: '/servizi/facebook-ads' },
+    { label: t('googleAds'), href: '/servizi/google-ads' },
+  ];
+
+  const company = [
+    { label: t('about'), href: '/chi-siamo' },
+    { label: t('contact'), href: '/contatti' },
+    { label: t('privacyPolicy'), href: '/privacy' },
+    { label: 'Cookie Policy', href: '/cookie' },
+  ];
 
   return (
     <footer className="bg-foreground text-background">
@@ -32,13 +32,13 @@ export const Footer: React.FC = () => {
               <img src={logoEastside} alt="East Side" className="h-12 w-auto brightness-0 invert" />
             </Link>
             <p className="mt-6 text-background/60 max-w-md leading-relaxed">
-              Agenzia di web marketing specializzata in performance marketing e strategie di acquisizione multi-canale.
+              {t('footerDescription')}
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-display font-semibold mb-6">Servizi</h4>
+            <h4 className="font-display font-semibold mb-6">{t('services')}</h4>
             <ul className="space-y-3">
               {services.map((item) => (
                 <li key={item.href}>
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
 
           {/* Company */}
           <div>
-            <h4 className="font-display font-semibold mb-6">Azienda</h4>
+            <h4 className="font-display font-semibold mb-6">{t('company')}</h4>
             <ul className="space-y-3">
               {company.map((item) => (
                 <li key={item.href}>
