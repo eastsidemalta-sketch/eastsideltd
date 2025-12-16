@@ -316,7 +316,7 @@ export type Database = {
           is_visible?: boolean | null
           platform: string
           updated_at?: string
-          url: string
+          url?: string
         }
         Update: {
           created_at?: string
