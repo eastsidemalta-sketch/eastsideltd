@@ -1,69 +1,84 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+
+const services = [
+  { label: 'Email Marketing', href: '/servizi/email-marketing' },
+  { label: 'SMS Advertising', href: '/servizi/sms-advertising' },
+  { label: 'Push Notifications', href: '/servizi/push-notifications' },
+  { label: 'Native Ads', href: '/servizi/native-ads' },
+  { label: 'Facebook Ads', href: '/servizi/facebook-ads' },
+  { label: 'Google Ads', href: '/servizi/google-ads' },
+];
+
+const company = [
+  { label: 'Chi Siamo', href: '/chi-siamo' },
+  { label: 'Contatti', href: '/contatti' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Cookie Policy', href: '/cookie' },
+];
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
-  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-sidebar text-sidebar-foreground">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-foreground text-background">
+      <div className="premium-container py-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
-          <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-sidebar-primary flex items-center justify-center">
-                <span className="text-sidebar-primary-foreground font-bold text-sm">S</span>
-              </div>
-              <span className="font-display font-semibold text-lg">SiteVetrina</span>
+          <div className="lg:col-span-2">
+            <Link to="/" className="font-display font-bold text-2xl tracking-tight">
+              BRAND<span className="text-primary">.</span>
             </Link>
-            <p className="text-sm text-sidebar-foreground/70 max-w-md">
-              La soluzione perfetta per creare siti vetrina professionali e moderni.
+            <p className="mt-6 text-background/60 max-w-md leading-relaxed">
+              Agenzia di web marketing specializzata in performance marketing e strategie di acquisizione multi-canale.
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4 text-sidebar-foreground">Link Utili</h4>
-            <ul className="space-y-2">
-              <li><Link to="/" className="text-sm text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">{t('home')}</Link></li>
-              <li><Link to="/chi-siamo" className="text-sm text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">{t('about')}</Link></li>
-              <li><Link to="/servizi" className="text-sm text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">{t('services')}</Link></li>
-              <li><Link to="/contatti" className="text-sm text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">{t('contact')}</Link></li>
+            <h4 className="font-display font-semibold mb-6">Servizi</h4>
+            <ul className="space-y-3">
+              {services.map((item) => (
+                <li key={item.href}>
+                  <Link 
+                    to={item.href}
+                    className="text-background/60 hover:text-background transition-colors text-sm"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Social */}
+          {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4 text-sidebar-foreground">Social</h4>
-            <div className="flex gap-3">
-              <a href="#" className="p-2 bg-sidebar-accent rounded-lg hover:bg-sidebar-primary hover:text-sidebar-primary-foreground transition-colors">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2 bg-sidebar-accent rounded-lg hover:bg-sidebar-primary hover:text-sidebar-primary-foreground transition-colors">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2 bg-sidebar-accent rounded-lg hover:bg-sidebar-primary hover:text-sidebar-primary-foreground transition-colors">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2 bg-sidebar-accent rounded-lg hover:bg-sidebar-primary hover:text-sidebar-primary-foreground transition-colors">
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </div>
+            <h4 className="font-display font-semibold mb-6">Azienda</h4>
+            <ul className="space-y-3">
+              {company.map((item) => (
+                <li key={item.href}>
+                  <Link 
+                    to={item.href}
+                    className="text-background/60 hover:text-background transition-colors text-sm"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-6 border-t border-sidebar-border flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-sidebar-foreground/60">
-            © {currentYear} SiteVetrina. {t('allRightsReserved')}
+        <div className="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <p className="text-background/40 text-sm">
+            © {new Date().getFullYear()} Brand. {t('allRightsReserved')}
           </p>
-          <div className="flex gap-4">
-            <Link to="/privacy" className="text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground transition-colors">{t('privacyPolicy')}</Link>
-            <Link to="/termini" className="text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground transition-colors">{t('termsOfService')}</Link>
-            <Link to="/admin" className="text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground transition-colors">Admin</Link>
+          <div className="flex gap-6">
+            <Link to="/admin" className="text-background/40 hover:text-background/60 transition-colors text-sm">
+              Admin
+            </Link>
           </div>
         </div>
       </div>

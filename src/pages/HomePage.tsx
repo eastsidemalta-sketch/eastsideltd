@@ -1,187 +1,152 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Mail, 
-  MessageSquare, 
-  Bell, 
-  Layout, 
-  Facebook, 
-  Chrome,
-  ArrowRight,
-  Target,
-  Users,
-  TrendingUp,
-  Award
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
+const services = [
+  {
+    number: '01',
+    title: 'Email Marketing',
+    description: 'Campagne email personalizzate e automatizzate per massimizzare conversioni e engagement.',
+    icon: Mail,
+    slug: 'email-marketing'
+  },
+  {
+    number: '02',
+    title: 'SMS Advertising',
+    description: 'Messaggi diretti e immediati con tassi di apertura superiori al 98%.',
+    icon: MessageSquare,
+    slug: 'sms-advertising'
+  },
+  {
+    number: '03',
+    title: 'Push Notifications',
+    description: 'Notifiche istantanee per re-engagement e comunicazioni in tempo reale.',
+    icon: Bell,
+    slug: 'push-notifications'
+  },
+  {
+    number: '04',
+    title: 'Native Ads',
+    description: 'Pubblicità integrata nei contenuti per un\'esperienza utente non invasiva.',
+    icon: Layout,
+    slug: 'native-ads'
+  },
+  {
+    number: '05',
+    title: 'Facebook Ads',
+    description: 'Campagne mirate su Facebook e Instagram per raggiungere il tuo pubblico ideale.',
+    icon: Facebook,
+    slug: 'facebook-ads'
+  },
+  {
+    number: '06',
+    title: 'Google Ads',
+    description: 'Visibilità immediata su Google Search, Display e YouTube.',
+    icon: Search,
+    slug: 'google-ads'
+  }
+];
+
+const stats = [
+  { value: '500M+', label: 'Messaggi inviati' },
+  { value: '98%', label: 'Delivery rate' },
+  { value: '150+', label: 'Clienti attivi' },
+  { value: '12+', label: 'Anni di esperienza' }
+];
+
 const HomePage: React.FC = () => {
-  const { t, language } = useLanguage();
-
-  const services = [
-    {
-      icon: Mail,
-      title: 'EMAIL MARKETING',
-      description: language === 'it' ? 'Campagne email personalizzate per raggiungere il tuo pubblico' :
-                   language === 'en' ? 'Personalized email campaigns to reach your audience' :
-                   language === 'fr' ? 'Campagnes email personnalisées pour atteindre votre audience' :
-                   'Campañas de email personalizadas para llegar a tu audiencia'
-    },
-    {
-      icon: MessageSquare,
-      title: 'SMS ADV',
-      description: language === 'it' ? 'Marketing SMS diretto ed efficace' :
-                   language === 'en' ? 'Direct and effective SMS marketing' :
-                   language === 'fr' ? 'Marketing SMS direct et efficace' :
-                   'Marketing SMS directo y efectivo'
-    },
-    {
-      icon: Bell,
-      title: 'PUSH NOTIFICATION',
-      description: language === 'it' ? 'Notifiche push per engagement immediato' :
-                   language === 'en' ? 'Push notifications for immediate engagement' :
-                   language === 'fr' ? 'Notifications push pour un engagement immédiat' :
-                   'Notificaciones push para engagement inmediato'
-    },
-    {
-      icon: Layout,
-      title: 'NATIVE ADS',
-      description: language === 'it' ? 'Pubblicità nativa integrata nei contenuti' :
-                   language === 'en' ? 'Native advertising integrated into content' :
-                   language === 'fr' ? 'Publicité native intégrée au contenu' :
-                   'Publicidad nativa integrada en el contenido'
-    },
-    {
-      icon: Facebook,
-      title: 'FACEBOOK ADS',
-      description: language === 'it' ? 'Campagne social mirate su Facebook' :
-                   language === 'en' ? 'Targeted social campaigns on Facebook' :
-                   language === 'fr' ? 'Campagnes sociales ciblées sur Facebook' :
-                   'Campañas sociales dirigidas en Facebook'
-    },
-    {
-      icon: Chrome,
-      title: 'GOOGLE ADS',
-      description: language === 'it' ? 'Pubblicità Google per massima visibilità' :
-                   language === 'en' ? 'Google advertising for maximum visibility' :
-                   language === 'fr' ? 'Publicité Google pour une visibilité maximale' :
-                   'Publicidad de Google para máxima visibilidad'
-    }
-  ];
-
-  const stats = [
-    { icon: Target, value: '10+', label: language === 'it' ? 'Anni di esperienza' : language === 'en' ? 'Years of experience' : language === 'fr' ? 'Années d\'expérience' : 'Años de experiencia' },
-    { icon: Users, value: '500+', label: language === 'it' ? 'Clienti soddisfatti' : language === 'en' ? 'Happy clients' : language === 'fr' ? 'Clients satisfaits' : 'Clientes satisfechos' },
-    { icon: TrendingUp, value: '1M+', label: language === 'it' ? 'Lead generati' : language === 'en' ? 'Leads generated' : language === 'fr' ? 'Leads générés' : 'Leads generados' },
-    { icon: Award, value: '98%', label: language === 'it' ? 'Tasso di successo' : language === 'en' ? 'Success rate' : language === 'fr' ? 'Taux de réussite' : 'Tasa de éxito' },
-  ];
+  const { t } = useLanguage();
 
   return (
-    <div className="flex flex-col">
-      {/* Red accent bar */}
-      <div className="red-bar" />
-      
+    <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 animate-slide-up">
-              <span className="text-primary">LEAD GENERATION</span>
-              <br />
-              <span className="text-foreground">SPECIALISTS</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-slide-up stagger-1">
-              {language === 'it' ? 'Siamo specializzati in: lead generation, web marketing, direct mailing marketing e sviluppo web.' :
-               language === 'en' ? 'We specialize in: lead generation, web marketing, direct mailing marketing and web development.' :
-               language === 'fr' ? 'Nous sommes spécialisés dans : la génération de leads, le web marketing, le marketing par mailing direct et le développement web.' :
-               'Nos especializamos en: generación de leads, marketing web, marketing de correo directo y desarrollo web.'}
+      <section className="min-h-[90vh] flex items-center">
+        <div className="premium-container w-full py-20">
+          <div className="max-w-4xl">
+            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6 animate-fade-in">
+              Web Marketing Agency
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up stagger-2">
-              <Button size="lg" className="btn-primary px-8 py-6 text-base font-semibold" asChild>
-                <Link to="/contatti">
-                  {t('contactUs')}
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="btn-outline-red px-8 py-6 text-base font-semibold" asChild>
-                <Link to="/servizi">
-                  {t('services')}
-                </Link>
-              </Button>
+            <h1 className="premium-heading text-foreground mb-8">
+              Performance Marketing
+              <br />
+              <span className="text-muted-foreground">che genera risultati</span>
+            </h1>
+            <p className="premium-subheading mb-12">
+              Specializzati in strategie di acquisizione multi-canale. 
+              Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contatti" className="premium-button group">
+                Inizia ora
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link to="/servizi" className="premium-button-outline">
+                I nostri servizi
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="card-service group animate-scale-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+      {/* Services Section */}
+      <section className="py-32 bg-secondary/50">
+        <div className="premium-container">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-20">
+            <div>
+              <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4">
+                Servizi
+              </p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold">
+                Cosa facciamo
+              </h2>
+            </div>
+            <Link to="/servizi" className="premium-link mt-4 md:mt-0">
+              Tutti i servizi
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                to={`/servizi/${service.slug}`}
+                className="premium-card bg-background group"
               >
-                <div className="relative mb-6">
-                  <service.icon className="service-icon group-hover:scale-110 transition-transform duration-300" />
+                <span className="service-number">{service.number}</span>
+                <div className="mt-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <service.icon className="w-5 h-5 text-primary" />
+                    <h3 className="text-xl font-display font-semibold">
+                      {service.title}
+                    </h3>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                  <div className="mt-6 flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                    Scopri di più
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-primary mb-3 tracking-wide">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-                {language === 'it' ? 'Chi Siamo' :
-                 language === 'en' ? 'About Us' :
-                 language === 'fr' ? 'À Propos' :
-                 'Sobre Nosotros'}
-              </h2>
-              <div className="w-16 h-1 bg-primary mx-auto mb-8" />
-            </div>
-            
-            <div className="space-y-6 text-muted-foreground leading-relaxed text-center">
-              <p>
-                {language === 'it' ? 'Con dieci anni di esperienza nella Lead Generation, la nostra azienda è sempre focalizzata sulle tendenze del mercato per offrire ai clienti i migliori strumenti per raggiungere il maggior numero possibile di persone in target ben definiti.' :
-                 language === 'en' ? 'With ten years of experience in Lead Generation, our company is always focused on market trends to provide customers with the best tools to reach as many people as possible in well-defined targets.' :
-                 language === 'fr' ? 'Avec dix ans d\'expérience dans la génération de leads, notre entreprise est toujours focalisée sur les tendances du marché pour offrir aux clients les meilleurs outils pour atteindre le plus grand nombre de personnes possible dans des cibles bien définies.' :
-                 'Con diez años de experiencia en Generación de Leads, nuestra empresa siempre está enfocada en las tendencias del mercado para ofrecer a los clientes las mejores herramientas para llegar al mayor número de personas posible en targets bien definidos.'}
-              </p>
-              <p>
-                {language === 'it' ? 'La soddisfazione dei nostri clienti è l\'obiettivo principale della nostra azienda. Creiamo campagne altamente mirate per evitare l\'esposizione del tuo brand a un pubblico eterogeneo e non qualificato.' :
-                 language === 'en' ? 'The satisfaction of our customers is the main goal of our company. We create highly targeted campaigns to avoid exposing your brand to a heterogeneous and unqualified audience.' :
-                 language === 'fr' ? 'La satisfaction de nos clients est l\'objectif principal de notre entreprise. Nous créons des campagnes hautement ciblées pour éviter d\'exposer votre marque à un public hétérogène et non qualifié.' :
-                 'La satisfacción de nuestros clientes es el objetivo principal de nuestra empresa. Creamos campañas altamente dirigidas para evitar exponer tu marca a una audiencia heterogénea y no calificada.'}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Stats Section */}
-      <section className="py-16 bg-accent text-accent-foreground">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <section className="py-32 bg-foreground text-background">
+        <div className="premium-container">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                <stat.icon className="w-10 h-10 mx-auto mb-3 text-primary" />
-                <div className="text-3xl md:text-4xl font-bold mb-1">{stat.value}</div>
-                <div className="text-sm text-accent-foreground/70">{stat.label}</div>
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-background/60 font-light">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>
@@ -189,31 +154,22 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-            {language === 'it' ? 'Pronto a far crescere il tuo business?' :
-             language === 'en' ? 'Ready to grow your business?' :
-             language === 'fr' ? 'Prêt à développer votre entreprise?' :
-             '¿Listo para hacer crecer tu negocio?'}
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            {language === 'it' ? 'Contattaci oggi stesso per una consulenza gratuita e scopri come possiamo aiutarti a raggiungere i tuoi obiettivi.' :
-             language === 'en' ? 'Contact us today for a free consultation and discover how we can help you achieve your goals.' :
-             language === 'fr' ? 'Contactez-nous aujourd\'hui pour une consultation gratuite et découvrez comment nous pouvons vous aider à atteindre vos objectifs.' :
-             'Contáctanos hoy para una consulta gratuita y descubre cómo podemos ayudarte a alcanzar tus objetivos.'}
-          </p>
-          <Button size="lg" className="btn-dark px-10 py-6 text-base font-semibold" asChild>
-            <Link to="/contatti">
-              {t('contactUs')}
-              <ArrowRight className="w-5 h-5 ml-2" />
+      <section className="py-32">
+        <div className="premium-container">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="premium-heading mb-6">
+              Pronto a scalare il tuo business?
+            </h2>
+            <p className="premium-subheading mx-auto mb-12">
+              Contattaci per una consulenza gratuita. Analizzeremo insieme le migliori strategie per raggiungere i tuoi obiettivi.
+            </p>
+            <Link to="/contatti" className="premium-button group">
+              Richiedi una consulenza
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
-          </Button>
+          </div>
         </div>
       </section>
-
-      {/* Bottom red bar */}
-      <div className="red-bar" />
     </div>
   );
 };
