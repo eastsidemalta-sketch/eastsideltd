@@ -18,6 +18,7 @@ import ContactPage from "@/pages/ContactPage";
 import PagesListPage from "@/pages/PagesListPage";
 import DynamicPage from "@/pages/DynamicPage";
 import AuthPage from "@/pages/AuthPage";
+import ResetPasswordPage from "@/pages/ResetPasswordPage";
 import NotFound from "@/pages/NotFound";
 
 // Admin Pages
@@ -62,8 +63,9 @@ const AppRoutes = () => {
         <Route path="/contatti" element={<ContactPage />} />
       </Route>
       
-      {/* Auth Route */}
+      {/* Auth Routes */}
       <Route path="/accesso" element={<AuthPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
       
       {/* Admin Routes */}
       <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
