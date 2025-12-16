@@ -108,9 +108,18 @@ export const AdminLayout: React.FC = () => {
       {/* User section */}
       <div className="p-3 border-t border-sidebar-border">
         {sidebarOpen && (
-          <div className="px-3 py-2 mb-2">
-            <p className="text-xs text-sidebar-foreground/50 truncate">{user?.email}</p>
-          </div>
+          <Link
+            to="/admin/profilo"
+            onClick={() => setMobileSidebarOpen(false)}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 mb-2 ${
+              isActive('/admin/profilo')
+                ? 'bg-sidebar-primary text-sidebar-primary-foreground'
+                : 'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+            }`}
+          >
+            <Users className="w-5 h-5" />
+            <span className="text-sm font-medium">{user?.email}</span>
+          </Link>
         )}
         <button
           onClick={handleSignOut}

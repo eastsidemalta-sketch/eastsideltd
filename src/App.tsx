@@ -29,6 +29,7 @@ import AdminPages from "@/pages/admin/AdminPages";
 import AdminContacts from "@/pages/admin/AdminContacts";
 import AdminContactSettings from "@/pages/admin/AdminContactSettings";
 import AdminSocial from "@/pages/admin/AdminSocial";
+import AdminProfile from "@/pages/admin/AdminProfile";
 
 const queryClient = new QueryClient();
 
@@ -76,6 +77,7 @@ const AppRoutes = () => {
         <Route path="contatti" element={<AdminContacts />} />
         <Route path="contatti/impostazioni" element={<AdminContactSettings />} />
         <Route path="social" element={<AdminSocial />} />
+        <Route path="profilo" element={<AdminProfile />} />
       </Route>
       
       <Route path="*" element={<NotFound />} />
