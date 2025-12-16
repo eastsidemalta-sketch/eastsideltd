@@ -11,12 +11,13 @@ import {
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Language } from '@/i18n/translations';
 import logoEastside from '@/assets/logo-eastside.jpg';
+import 'flag-icons/css/flag-icons.min.css';
 
-const languageFlags: Record<Language, { flag: string; name: string }> = {
-  it: { flag: '🇮🇹', name: 'Italiano' },
-  en: { flag: '🇬🇧', name: 'English' },
-  fr: { flag: '🇫🇷', name: 'Français' },
-  es: { flag: '🇪🇸', name: 'Español' },
+const languageFlags: Record<Language, { code: string; name: string }> = {
+  it: { code: 'it', name: 'Italiano' },
+  en: { code: 'gb', name: 'English' },
+  fr: { code: 'fr', name: 'Français' },
+  es: { code: 'es', name: 'Español' },
 };
 
 const navLinks = [
@@ -62,8 +63,8 @@ export const Header: React.FC = () => {
             {/* Language Switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-2 hover:text-primary text-lg">
-                  <span>{languageFlags[language].flag}</span>
+                <Button variant="ghost" size="sm" className="px-2 hover:bg-muted">
+                  <span className={`fi fi-${languageFlags[language].code} text-lg`} style={{ width: '24px', height: '18px' }}></span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-[160px] bg-background border border-border shadow-lg">
@@ -71,9 +72,9 @@ export const Header: React.FC = () => {
                   <DropdownMenuItem
                     key={lang}
                     onClick={() => setLanguage(lang)}
-                    className={`font-medium flex items-center gap-3 ${language === lang ? 'text-primary bg-primary/5' : ''}`}
+                    className={`font-medium flex items-center gap-3 cursor-pointer ${language === lang ? 'text-primary bg-primary/5' : ''}`}
                   >
-                    <span className="text-lg">{languageFlags[lang].flag}</span>
+                    <span className={`fi fi-${languageFlags[lang].code}`} style={{ width: '24px', height: '18px' }}></span>
                     <span>{languageFlags[lang].name}</span>
                   </DropdownMenuItem>
                 ))}
