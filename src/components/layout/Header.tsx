@@ -37,7 +37,7 @@ export const Header: React.FC = () => {
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logoEastside} alt="East Side" className="h-16 w-auto" />
+            <img src={logoEastside} alt="East Side" className="h-20 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
