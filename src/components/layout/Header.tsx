@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -12,11 +12,11 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { Language } from '@/i18n/translations';
 import logoEastside from '@/assets/logo-eastside.jpg';
 
-const languageNames: Record<Language, string> = {
-  it: 'Italiano',
-  en: 'English',
-  fr: 'Français',
-  es: 'Español',
+const languageFlags: Record<Language, { flag: string; name: string }> = {
+  it: { flag: '🇮🇹', name: 'Italiano' },
+  en: { flag: '🇬🇧', name: 'English' },
+  fr: { flag: '🇫🇷', name: 'Français' },
+  es: { flag: '🇪🇸', name: 'Español' },
 };
 
 const navLinks = [
@@ -62,19 +62,19 @@ export const Header: React.FC = () => {
             {/* Language Switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-2 hover:text-primary">
-                  <Globe className="w-4 h-4" />
-                  <span className="hidden sm:inline uppercase font-medium text-xs">{language}</span>
+                <Button variant="ghost" size="sm" className="gap-2 hover:text-primary text-lg">
+                  <span>{languageFlags[language].flag}</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-[140px]">
+              <DropdownMenuContent align="end" className="min-w-[160px] bg-background border border-border shadow-lg">
                 {availableLanguages.map((lang) => (
                   <DropdownMenuItem
                     key={lang}
                     onClick={() => setLanguage(lang)}
-                    className={`font-medium ${language === lang ? 'text-primary bg-primary/5' : ''}`}
+                    className={`font-medium flex items-center gap-3 ${language === lang ? 'text-primary bg-primary/5' : ''}`}
                   >
-                    {languageNames[lang]}
+                    <span className="text-lg">{languageFlags[lang].flag}</span>
+                    <span>{languageFlags[lang].name}</span>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
