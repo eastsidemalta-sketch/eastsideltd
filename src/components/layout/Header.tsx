@@ -50,7 +50,7 @@ export const Header: React.FC = () => {
                 className={`text-sm font-medium transition-colors hover:text-primary ${
                   location.pathname === link.href 
                     ? 'text-primary' 
-                    : 'text-muted-foreground'
+                    : 'text-foreground'
                 }`}
               >
                 {link.label}
