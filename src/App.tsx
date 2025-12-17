@@ -14,6 +14,8 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import HomePage from "@/pages/HomePage";
 import AboutPage from "@/pages/AboutPage";
 import ServicesPage from "@/pages/ServicesPage";
+import WebDevelopmentPage from "@/pages/WebDevelopmentPage";
+import DigitalMarketingPage from "@/pages/DigitalMarketingPage";
 import ContactPage from "@/pages/ContactPage";
 import PagesListPage from "@/pages/PagesListPage";
 import DynamicPage from "@/pages/DynamicPage";
@@ -112,6 +114,8 @@ const AppRoutes = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/chi-siamo" element={<AboutPage />} />
         <Route path="/servizi" element={<ServicesPage />} />
+        <Route path="/sviluppo-web" element={<WebDevelopmentPage />} />
+        <Route path="/marketing-digitale" element={<DigitalMarketingPage />} />
         <Route path="/pagine" element={<PagesListPage />} />
         <Route path="/pagina/:slug" element={<DynamicPage />} />
         <Route path="/contatti" element={<ContactPage />} />
