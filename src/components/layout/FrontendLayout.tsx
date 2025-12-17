@@ -1,12 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CookieConsent } from '@/components/CookieConsent';
 import { usePageTracking } from '@/hooks/usePageTracking';
+import { MaintenancePage } from '@/components/MaintenancePage';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
 
 export const FrontendLayout: React.FC = () => {
   usePageTracking();
+  const { user, isSuperAdmin, isAdmin } = useAuth();
+  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkMaintenance = async () => {
+      const { data } = await supabase
+        .from('site_settings')
+        .select('maintenance_mode')
+        .single();
+      
+      setMaintenanceMode(data?.maintenance_mode || false);
+      setLoading(false);
+    };
+    checkMaintenance();
+  }, []);
+
+  // Show maintenance page only if maintenance mode is on AND user is not admin/super_admin
+  if (!loading && maintenanceMode && !(isSuperAdmin || isAdmin)) {
+    return <MaintenancePage />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
