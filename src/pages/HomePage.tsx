@@ -220,9 +220,9 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* CTA Section - Vesper Style */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-12 md:py-16 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
-          <div className="w-12 h-[2px] bg-red-600 mx-auto mb-8" />
+          <div className="w-12 h-[2px] bg-red-600 mx-auto mb-6" />
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black mb-6 tracking-tight">
             {t('ctaTitle')}
           </h2>
