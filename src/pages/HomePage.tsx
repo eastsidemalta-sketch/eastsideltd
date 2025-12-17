@@ -1,12 +1,41 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search, Database, Target, Smartphone, Zap, Shield } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { supabase } from '@/integrations/supabase/client';
 import heroImage from '@/assets/hero-homepage-white.jpg';
+
+interface PageMeta {
+  title_it: string | null;
+  title_en: string | null;
+  title_fr: string | null;
+  title_es: string | null;
+  meta_description_it: string | null;
+  meta_description_en: string | null;
+  meta_description_fr: string | null;
+  meta_description_es: string | null;
+  featured_image_url: string | null;
+}
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
+  const [pageMeta, setPageMeta] = useState<PageMeta | null>(null);
 
+  useEffect(() => {
+    const fetchMeta = async () => {
+      const { data } = await supabase
+        .from('pages')
+        .select('title_it, title_en, title_fr, title_es, meta_description_it, meta_description_en, meta_description_fr, meta_description_es, featured_image_url')
+        .eq('slug', 'home')
+        .single();
+      if (data) setPageMeta(data);
+    };
+    fetchMeta();
+  }, []);
+
+  const metaTitle = pageMeta?.[`title_${language}` as keyof PageMeta] as string || 'Performance Marketing & Realizzazione Siti';
+  const metaDescription = pageMeta?.[`meta_description_${language}` as keyof PageMeta] as string || '';
   const webServices = [
     {
       icon: Layout,
@@ -117,7 +146,12 @@ const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <Helmet>
+        <title>{metaTitle}</title>
+        {metaDescription && <meta name="description" content={metaDescription} />}
+      </Helmet>
+      <div className="min-h-screen bg-white">
       {/* Hero Section - Vesper Fashion Blog Style */}
       <section className="relative min-h-[80vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
         {/* Grid layout for editorial feel */}
@@ -272,6 +306,7 @@ const HomePage: React.FC = () => {
         </div>
       </section>
     </div>
+    </>
   );
 };
 
