@@ -51,12 +51,6 @@ const DigitalMarketingPage: React.FC = () => {
     }
   ];
 
-  const stats = [
-    { value: '500M+', label: t('messagesSent') },
-    { value: '98%', label: t('deliveryRate') },
-    { value: '150+', label: t('activeClients') },
-    { value: '12+', label: t('yearsExperience') }
-  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -96,24 +90,6 @@ const DigitalMarketingPage: React.FC = () => {
                 <div className="absolute top-6 right-6 w-24 h-24 bg-red-600/10" />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-black text-white">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="font-serif text-3xl md:text-4xl lg:text-5xl mb-2 text-white">
-                  {stat.value}
-                </div>
-                <div className="text-white/50 font-sans font-light uppercase tracking-[0.2em] text-[10px]">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
