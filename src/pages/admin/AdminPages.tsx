@@ -169,7 +169,15 @@ const AdminPages: React.FC = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string, slug: string) => {
+    if (slug === 'home') {
+      toast({
+        title: t('error'),
+        description: language === 'it' ? 'La pagina Home non può essere eliminata' : 'The Home page cannot be deleted',
+        variant: 'destructive'
+      });
+      return;
+    }
     if (!confirm(language === 'it' ? 'Sei sicuro di voler eliminare questa pagina?' : 'Are you sure you want to delete this page?')) return;
 
     try {
@@ -294,6 +302,11 @@ const AdminPages: React.FC = () => {
                         <span className="font-medium text-foreground">
                           {page[`title_${language}` as keyof Page] as string || page.title_it || page.slug}
                         </span>
+                        {page.slug === 'home' && (
+                          <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                            Home
+                          </Badge>
+                        )}
                       </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground font-mono text-sm">/{page.slug}</td>
@@ -315,14 +328,16 @@ const AdminPages: React.FC = () => {
                         <Button variant="ghost" size="sm" onClick={() => openEditor(page)}>
                           <Edit className="w-4 h-4" />
                         </Button>
-                        <Button 
-                          variant="ghost" 
-                          size="sm"
-                          onClick={() => handleDelete(page.id)}
-                          className="text-destructive hover:text-destructive"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
+                        {page.slug !== 'home' && (
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => handleDelete(page.id, page.slug)}
+                            className="text-destructive hover:text-destructive"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        )}
                       </div>
                     </td>
                   </tr>
