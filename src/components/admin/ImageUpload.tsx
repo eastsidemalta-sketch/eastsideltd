@@ -116,35 +116,36 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       />
 
       {value ? (
-        <div className="relative group">
+        <div className="space-y-3">
           <div className="relative w-full h-40 rounded-lg overflow-hidden border border-border bg-muted">
             <img
               src={value}
               alt="Uploaded"
               className="w-full h-full object-contain"
             />
-            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-              >
-                <Upload className="w-4 h-4 mr-1" />
-                {language === 'it' ? 'Cambia' : 'Change'}
-              </Button>
-              <Button
-                type="button"
-                variant="destructive"
-                size="sm"
-                onClick={handleRemove}
-                disabled={uploading}
-              >
-                <X className="w-4 h-4 mr-1" />
-                {language === 'it' ? 'Rimuovi' : 'Remove'}
-              </Button>
-            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              className="flex-1"
+            >
+              <Upload className="w-4 h-4 mr-2" />
+              {language === 'it' ? 'Cambia immagine' : 'Change image'}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              onClick={handleRemove}
+              disabled={uploading}
+            >
+              <X className="w-4 h-4 mr-1" />
+              {language === 'it' ? 'Rimuovi' : 'Remove'}
+            </Button>
           </div>
         </div>
       ) : (
