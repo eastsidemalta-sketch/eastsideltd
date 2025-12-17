@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import heroImage from '@/assets/hero-marketing-grayscale.jpg';
 
 const DigitalMarketingPage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -81,14 +82,15 @@ const DigitalMarketingPage: React.FC = () => {
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-            <div className="hidden lg:block relative">
-              <div className="aspect-square bg-gray-100 relative">
-                <span className="font-serif text-[10rem] font-bold text-black/[0.03] absolute right-0 top-1/2 -translate-y-1/2 leading-none select-none">
-                  ROI
-                </span>
-                <div className="absolute top-10 right-10 w-24 h-24 border-2 border-red-600/30" />
-                <div className="absolute top-6 right-6 w-24 h-24 bg-red-600/10" />
-              </div>
+            <div className="hidden lg:block relative overflow-hidden">
+              <img 
+                src={heroImage} 
+                alt="Digital marketing multichannel advertising"
+                className="w-full h-full object-cover aspect-square"
+              />
+              {/* Overlay accent */}
+              <div className="absolute top-10 right-10 w-24 h-24 border-2 border-red-600/50" />
+              <div className="absolute top-6 right-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>
