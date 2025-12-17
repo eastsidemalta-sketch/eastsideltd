@@ -64,7 +64,7 @@ export const Header: React.FC = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="px-2 hover:bg-muted">
-                  <span className={`fi fi-${languageFlags[language].code} text-lg`} style={{ width: '24px', height: '18px' }}></span>
+                  <span className={`fi fi-${languageFlags[language].code} text-lg rounded-full overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-[160px] bg-background border border-border shadow-lg">
@@ -74,7 +74,7 @@ export const Header: React.FC = () => {
                     onClick={() => setLanguage(lang)}
                     className={`font-medium flex items-center gap-3 cursor-pointer ${language === lang ? 'text-primary bg-primary/5' : ''}`}
                   >
-                    <span className={`fi fi-${languageFlags[lang].code}`} style={{ width: '24px', height: '18px' }}></span>
+                    <span className={`fi fi-${languageFlags[lang].code} overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
                     <span>{languageFlags[lang].name}</span>
                   </DropdownMenuItem>
                 ))}
