@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2, FileText, Globe, Sparkles, Loader2, Eye, Send } from 'lucide-react';
+import { Plus, Edit, Trash2, FileText, Globe, Eye, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -60,8 +60,6 @@ const AdminPages: React.FC = () => {
   const [editingPage, setEditingPage] = useState<Partial<Page> | null>(null);
   const [saving, setSaving] = useState(false);
   const [activeLang, setActiveLang] = useState<string>('it');
-  const [aiTopic, setAiTopic] = useState('');
-  const [aiGenerating, setAiGenerating] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'saved'>('all');
 
   const filteredPages = pages.filter(page => {
@@ -71,85 +69,6 @@ const AdminPages: React.FC = () => {
     return true;
   });
 
-  const generateAIContent = async (type: 'title' | 'meta' | 'content', targetLang: string) => {
-    if (!aiTopic.trim()) {
-      toast({
-        title: language === 'it' ? 'Argomento richiesto' : 'Topic required',
-        description: language === 'it' ? 'Inserisci un argomento per generare il contenuto' : 'Enter a topic to generate content',
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    setAiGenerating(`${type}_${targetLang}`);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('generate-content', {
-        body: { topic: aiTopic, type, targetLanguage: targetLang }
-      });
-
-      if (error) throw error;
-      if (data.error) throw new Error(data.error);
-
-      const fieldName = type === 'title' ? `title_${targetLang}` : type === 'meta' ? `meta_description_${targetLang}` : `content_${targetLang}`;
-      updateField(fieldName, data.content);
-
-      toast({
-        title: language === 'it' ? 'Contenuto generato' : 'Content generated',
-        description: language === 'it' ? 'Il contenuto AI è stato generato con successo' : 'AI content has been generated successfully'
-      });
-    } catch (error: any) {
-      console.error('AI generation error:', error);
-      toast({
-        title: language === 'it' ? 'Errore generazione' : 'Generation error',
-        description: error.message || (language === 'it' ? 'Errore nella generazione AI' : 'AI generation error'),
-        variant: 'destructive'
-      });
-    } finally {
-      setAiGenerating(null);
-    }
-  };
-
-  const generateAllLanguages = async (type: 'title' | 'meta' | 'content') => {
-    if (!aiTopic.trim()) {
-      toast({
-        title: language === 'it' ? 'Argomento richiesto' : 'Topic required',
-        description: language === 'it' ? 'Inserisci un argomento per generare il contenuto' : 'Enter a topic to generate content',
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    setAiGenerating(`${type}_all`);
-
-    try {
-      for (const lang of ['it', 'en', 'fr', 'es']) {
-        const { data, error } = await supabase.functions.invoke('generate-content', {
-          body: { topic: aiTopic, type, targetLanguage: lang }
-        });
-
-        if (error) throw error;
-        if (data.error) throw new Error(data.error);
-
-        const fieldName = type === 'title' ? `title_${lang}` : type === 'meta' ? `meta_description_${lang}` : `content_${lang}`;
-        updateField(fieldName, data.content);
-      }
-
-      toast({
-        title: language === 'it' ? 'Contenuti generati' : 'Content generated',
-        description: language === 'it' ? 'Contenuti generati per tutte le lingue' : 'Content generated for all languages'
-      });
-    } catch (error: any) {
-      console.error('AI generation error:', error);
-      toast({
-        title: language === 'it' ? 'Errore generazione' : 'Generation error',
-        description: error.message || (language === 'it' ? 'Errore nella generazione AI' : 'AI generation error'),
-        variant: 'destructive'
-      });
-    } finally {
-      setAiGenerating(null);
-    }
-  };
 
   useEffect(() => {
     fetchPages();
@@ -460,62 +379,6 @@ const AdminPages: React.FC = () => {
                 />
               </div>
 
-              {/* AI Generation Section */}
-              <div className="card-elevated p-4 bg-primary/5 border-primary/20">
-                <div className="flex items-center gap-2 mb-3">
-                  <Sparkles className="w-5 h-5 text-primary" />
-                  <h3 className="font-semibold text-foreground">
-                    {language === 'it' ? 'Generazione AI' : 'AI Generation'}
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    <Label>{language === 'it' ? 'Argomento' : 'Topic'}</Label>
-                    <Input
-                      value={aiTopic}
-                      onChange={(e) => setAiTopic(e.target.value)}
-                      placeholder={language === 'it' ? 'Es: Servizi di web design per aziende' : 'E.g. Web design services for businesses'}
-                      className="input-styled"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => generateAllLanguages('title')}
-                      disabled={!!aiGenerating}
-                      className="gap-1"
-                    >
-                      {aiGenerating === 'title_all' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                      {language === 'it' ? 'Genera Titoli' : 'Generate Titles'}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => generateAllLanguages('meta')}
-                      disabled={!!aiGenerating}
-                      className="gap-1"
-                    >
-                      {aiGenerating === 'meta_all' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                      {language === 'it' ? 'Genera Meta' : 'Generate Meta'}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => generateAllLanguages('content')}
-                      disabled={!!aiGenerating}
-                      className="gap-1"
-                    >
-                      {aiGenerating === 'content_all' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                      {language === 'it' ? 'Genera Contenuti' : 'Generate Content'}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-
               {/* Language Tabs */}
               <Tabs value={activeLang} onValueChange={setActiveLang}>
                 <TabsList className="w-full grid grid-cols-4">
@@ -536,20 +399,7 @@ const AdminPages: React.FC = () => {
                 {['it', 'en', 'fr', 'es'].map((lang) => (
                   <TabsContent key={lang} value={lang} className="space-y-4 mt-4">
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label>{language === 'it' ? 'Titolo' : 'Title'}</Label>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => generateAIContent('title', lang)}
-                          disabled={!!aiGenerating}
-                          className="h-7 px-2 text-xs gap-1"
-                        >
-                          {aiGenerating === `title_${lang}` ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                          AI
-                        </Button>
-                      </div>
+                      <Label>{language === 'it' ? 'Titolo' : 'Title'}</Label>
                       <Input
                         value={(editingPage[`title_${lang}` as keyof typeof editingPage] as string) || ''}
                         onChange={(e) => updateField(`title_${lang}`, e.target.value)}
@@ -557,20 +407,7 @@ const AdminPages: React.FC = () => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label>Meta Description</Label>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => generateAIContent('meta', lang)}
-                          disabled={!!aiGenerating}
-                          className="h-7 px-2 text-xs gap-1"
-                        >
-                          {aiGenerating === `meta_${lang}` ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                          AI
-                        </Button>
-                      </div>
+                      <Label>Meta Description</Label>
                       <Input
                         value={(editingPage[`meta_description_${lang}` as keyof typeof editingPage] as string) || ''}
                         onChange={(e) => updateField(`meta_description_${lang}`, e.target.value)}
@@ -579,20 +416,7 @@ const AdminPages: React.FC = () => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label>{language === 'it' ? 'Contenuto' : 'Content'}</Label>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => generateAIContent('content', lang)}
-                          disabled={!!aiGenerating}
-                          className="h-7 px-2 text-xs gap-1"
-                        >
-                          {aiGenerating === `content_${lang}` ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                          AI
-                        </Button>
-                      </div>
+                      <Label>{language === 'it' ? 'Contenuto' : 'Content'}</Label>
                       <ContentEditor
                         value={(editingPage[`content_${lang}` as keyof typeof editingPage] as string) || ''}
                         onChange={(value) => updateField(`content_${lang}`, value)}
