@@ -43,17 +43,41 @@ export const AdminLayout: React.FC = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { signOut, user } = useAuth();
+  const { signOut, user, userRole, isAdmin, isSuperAdmin } = useAuth();
   const { t, language, setLanguage, availableLanguages } = useLanguage();
 
+  // Check if user can access specific features based on role
+  const canAccessPages = userRole === 'editor' || isAdmin;
+  const canAccessSettings = isAdmin;
+  const canAccessAccounts = isAdmin;
+  const canAccessSocial = isAdmin;
+
+  // Build nav items based on permissions
   const navItems: NavItem[] = [
     { icon: <LayoutDashboard className="w-5 h-5" />, label: t('dashboard'), path: '/admin' },
-    { icon: <Settings className="w-5 h-5" />, label: t('settings'), path: '/admin/impostazioni' },
-    { icon: <Users className="w-5 h-5" />, label: t('accounts'), path: '/admin/account' },
-    { icon: <FileText className="w-5 h-5" />, label: t('pages'), path: '/admin/pagine' },
-    { icon: <Mail className="w-5 h-5" />, label: t('contacts'), path: '/admin/contatti/impostazioni' },
-    { icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' },
+    // Contacts - accessible to all roles (viewer, editor, admin, super_admin)
+    { icon: <Mail className="w-5 h-5" />, label: t('contacts'), path: '/admin/contatti' },
   ];
+
+  // Pages - accessible to editor, admin, super_admin
+  if (canAccessPages) {
+    navItems.push({ icon: <FileText className="w-5 h-5" />, label: t('pages'), path: '/admin/pagine' });
+  }
+
+  // Settings - accessible to admin, super_admin
+  if (canAccessSettings) {
+    navItems.push({ icon: <Settings className="w-5 h-5" />, label: t('settings'), path: '/admin/impostazioni' });
+  }
+
+  // Accounts - accessible to admin, super_admin
+  if (canAccessAccounts) {
+    navItems.push({ icon: <Users className="w-5 h-5" />, label: t('accounts'), path: '/admin/account' });
+  }
+
+  // Social - accessible to admin, super_admin
+  if (canAccessSocial) {
+    navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
+  }
 
   const handleSignOut = async () => {
     await signOut();
