@@ -4,15 +4,11 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import logoEastside from '@/assets/logo-eastside.jpg';
 
 export const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const services = [
-    { label: t('emailMarketing'), href: '/servizi/email-marketing' },
-    { label: t('smsAdvertising'), href: '/servizi/sms-advertising' },
-    { label: t('pushNotifications'), href: '/servizi/push-notifications' },
-    { label: t('nativeAds'), href: '/servizi/native-ads' },
-    { label: t('facebookAds'), href: '/servizi/facebook-ads' },
-    { label: t('googleAds'), href: '/servizi/google-ads' },
+    { label: language === 'it' ? 'Sviluppo Web' : 'Web Development', href: '/sviluppo-web' },
+    { label: language === 'it' ? 'Marketing Digitale' : 'Digital Marketing', href: '/marketing-digitale' },
   ];
 
   const company = [
@@ -25,7 +21,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-foreground text-background">
       <div className="premium-container py-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
           {/* Brand */}
           <div>
             <p className="text-background/60 max-w-md leading-relaxed">
