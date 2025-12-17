@@ -56,7 +56,7 @@ const WebDevelopmentPage: React.FC = () => {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[112px] md:pt-[84px] pb-16 md:pb-24">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[112px] md:pt-[84px] pb-8 md:pb-12">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
@@ -89,7 +89,7 @@ const WebDevelopmentPage: React.FC = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 md:py-32 bg-white">
+      <section className="py-10 md:py-16 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
             <div className="w-12 h-[2px] bg-red-600 mb-6" />
