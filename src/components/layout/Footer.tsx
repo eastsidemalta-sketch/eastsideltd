@@ -24,14 +24,11 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-foreground text-background">
-      <div className="premium-container py-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      <div className="premium-container py-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link to="/" className="inline-block">
-              <img src={logoEastside} alt="East Side" className="h-12 w-auto brightness-0 invert" />
-            </Link>
-            <p className="mt-6 text-background/60 max-w-md leading-relaxed">
+          <div>
+            <p className="text-background/60 max-w-md leading-relaxed">
               {t('footerDescription')}
             </p>
           </div>
