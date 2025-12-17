@@ -55,8 +55,8 @@ const WebDevelopmentPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-white -mt-20 md:-mt-16">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-2 md:pt-0 pb-16 md:pb-24">
+      <section className="relative bg-white -mt-10 md:-mt-6">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pb-16 md:pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="w-16 h-[2px] bg-red-600 mb-2" />
