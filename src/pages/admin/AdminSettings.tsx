@@ -10,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import ImageUpload from '@/components/admin/ImageUpload';
+import SaveConfirmationDialog from '@/components/admin/SaveConfirmationDialog';
 
 const timezones = [
   'Europe/Rome',
@@ -49,6 +50,7 @@ const AdminSettings: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
 
   useEffect(() => {
     fetchSettings();
@@ -82,9 +84,14 @@ const AdminSettings: React.FC = () => {
     }
   };
 
-  const handleSave = async () => {
+  const handleSaveClick = () => {
+    setShowConfirmDialog(true);
+  };
+
+  const handleConfirmSave = async () => {
     if (!settings) return;
     setSaving(true);
+    setShowConfirmDialog(false);
 
     try {
       const { error } = await supabase
@@ -150,7 +157,7 @@ const AdminSettings: React.FC = () => {
     <div className="animate-fade-in">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-display font-bold text-foreground">{t('settings')}</h1>
-        <Button onClick={handleSave} disabled={saving} className="btn-primary gap-2">
+        <Button onClick={handleSaveClick} disabled={saving} className="btn-primary gap-2">
           <Save className="w-4 h-4" />
           {saving ? t('loading') : t('save')}
         </Button>
@@ -291,6 +298,13 @@ const AdminSettings: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <SaveConfirmationDialog
+        open={showConfirmDialog}
+        onOpenChange={setShowConfirmDialog}
+        onConfirm={handleConfirmSave}
+        saving={saving}
+      />
     </div>
   );
 };
