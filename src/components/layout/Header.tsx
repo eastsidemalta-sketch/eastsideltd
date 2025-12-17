@@ -47,7 +47,7 @@ export const Header: React.FC = () => {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-[11px] font-medium tracking-[0.15em] uppercase transition-colors hover:text-red-600 ${
+                className={`text-sm font-medium tracking-[0.12em] uppercase transition-colors hover:text-red-600 ${
                   location.pathname === link.href 
                     ? 'text-red-600' 
                     : 'text-black'
