@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroImage from '@/assets/hero-marketing-grayscale.jpg';
+import heroImage from '@/assets/hero-marketing-new.jpg';
 
 const DigitalMarketingPage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -59,10 +59,6 @@ const DigitalMarketingPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[84px] pb-16 md:pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="w-16 h-[2px] bg-red-600 mb-2" />
-              <p className="text-red-600 font-medium tracking-[0.3em] uppercase text-xs mb-4">
-                {language === 'it' ? 'Marketing Digitale' : 'Digital Marketing'}
-              </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
                 {language === 'it' 
                   ? <>Performance<br /><span className="italic text-red-600">marketing</span> che converte</>
@@ -81,15 +77,12 @@ const DigitalMarketingPage: React.FC = () => {
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-            <div className="hidden lg:block relative overflow-hidden">
+            <div className="hidden lg:block relative overflow-hidden bg-white">
               <img 
                 src={heroImage} 
                 alt="Digital marketing multichannel advertising"
-                className="w-full h-full object-cover aspect-square"
+                className="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105"
               />
-              {/* Overlay accent */}
-              <div className="absolute top-10 right-10 w-24 h-24 border-2 border-red-600/50" />
-              <div className="absolute top-6 right-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>
@@ -99,10 +92,12 @@ const DigitalMarketingPage: React.FC = () => {
       <section className="py-20 md:py-32 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
-            <div className="w-12 h-[2px] bg-red-600 mb-6" />
-            <h2 className="font-serif text-3xl md:text-4xl text-black">
-              {language === 'it' ? 'I nostri canali' : 'Our channels'}
+            <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
+              {language === 'it' ? 'Dove il tuo brand prende vita' : 'Where your brand comes to life'}
             </h2>
+            <p className="text-black/70 text-lg">
+              {language === 'it' ? 'Campagne multicanale progettate per valorizzare il tuo brand e generare crescita misurabile' : 'Multichannel campaigns designed to enhance your brand and generate measurable growth'}
+            </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
