@@ -168,6 +168,14 @@ export const Footer: React.FC = () => {
             {copyrightText}
           </p>
           <div className="flex gap-6">
+            <button 
+              onClick={() => (window as any).openCookiePreferences?.()}
+              className="text-background/40 hover:text-background/60 transition-colors text-sm"
+            >
+              {language === 'it' ? 'Gestisci cookie' : 
+               language === 'en' ? 'Manage cookies' :
+               language === 'fr' ? 'Gérer les cookies' : 'Gestionar cookies'}
+            </button>
             <Link to="/admin" className="text-background/40 hover:text-background/60 transition-colors text-sm">
               Admin
             </Link>
