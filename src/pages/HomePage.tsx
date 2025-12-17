@@ -68,16 +68,13 @@ const HomePage: React.FC = () => {
             <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
               {t('heroLabel')}
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight">
-              {t('heroTitle')}
-            </h1>
             
             {/* Main Title with Serif Font */}
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl italic text-foreground/90 mb-10 leading-snug">
+            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl italic text-foreground/90 mb-10 leading-snug">
               {language === 'it' 
                 ? 'Performance Marketing & Realizzazione Siti' 
                 : 'Performance Marketing & Website Development'}
-            </h2>
+            </h1>
             
             {/* Description */}
             <div className="max-w-3xl mb-10">
