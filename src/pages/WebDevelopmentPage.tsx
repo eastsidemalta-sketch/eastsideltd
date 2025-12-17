@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code, Layout, Smartphone, Zap, Shield, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroImage from '@/assets/hero-webdev-grayscale.jpg';
+import heroImage from '@/assets/hero-webdev-new.jpg';
 
 const WebDevelopmentPage: React.FC = () => {
   const { language } = useLanguage();
@@ -59,10 +59,6 @@ const WebDevelopmentPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[112px] md:pt-[84px] pb-16 md:pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="w-16 h-[2px] bg-red-600 mb-2" />
-              <p className="text-red-600 font-medium tracking-[0.3em] uppercase text-xs mb-4">
-                {language === 'it' ? 'Sviluppo Web' : 'Web Development'}
-              </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
                 {language === 'it' 
                   ? <>Creiamo esperienze<br /><span className="italic text-red-600">digitali</span> memorabili</>
@@ -77,19 +73,16 @@ const WebDevelopmentPage: React.FC = () => {
                 to="/contatti" 
                 className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
               >
-                {language === 'it' ? 'Richiedi un preventivo' : 'Request a quote'}
+                {language === 'it' ? 'Richiedi una consulenza gratuita' : 'Request a free consultation'}
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-            <div className="hidden lg:block relative overflow-hidden">
+            <div className="hidden lg:block relative overflow-hidden bg-white">
               <img 
                 src={heroImage} 
                 alt="Web development workspace"
-                className="w-full h-full object-cover aspect-square grayscale"
+                className="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105"
               />
-              {/* Overlay accent */}
-              <div className="absolute bottom-10 left-10 w-24 h-24 border-2 border-red-600/50" />
-              <div className="absolute bottom-6 left-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>
