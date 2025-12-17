@@ -24,25 +24,25 @@ const translations = {
     title: 'Conferma salvataggio',
     description: 'Attenzione: una volta salvate le modifiche, non sarà possibile recuperare i dati precedenti. Sei sicuro di voler procedere?',
     cancel: 'Annulla',
-    confirm: 'Salva modifiche',
+    confirm: 'Conferma',
   },
   en: {
     title: 'Confirm save',
     description: 'Warning: once changes are saved, you will not be able to recover the previous data. Are you sure you want to proceed?',
     cancel: 'Cancel',
-    confirm: 'Save changes',
+    confirm: 'Confirm',
   },
   fr: {
     title: 'Confirmer la sauvegarde',
     description: 'Attention : une fois les modifications enregistrées, vous ne pourrez pas récupérer les données précédentes. Êtes-vous sûr de vouloir continuer ?',
     cancel: 'Annuler',
-    confirm: 'Enregistrer',
+    confirm: 'Confirmer',
   },
   es: {
     title: 'Confirmar guardado',
     description: 'Atención: una vez guardados los cambios, no podrás recuperar los datos anteriores. ¿Estás seguro de que deseas continuar?',
     cancel: 'Cancelar',
-    confirm: 'Guardar cambios',
+    confirm: 'Confirmar',
   },
 };
 
