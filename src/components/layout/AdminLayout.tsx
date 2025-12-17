@@ -52,21 +52,19 @@ export const AdminLayout: React.FC = () => {
   const canAccessAccounts = isAdmin;
   const canAccessSocial = isAdmin;
 
-  // Build nav items based on permissions
+  // Build nav items based on permissions - ordered: Dashboard, Settings, Pages, Accounts, Contacts
   const navItems: NavItem[] = [
     { icon: <LayoutDashboard className="w-5 h-5" />, label: t('dashboard'), path: '/admin' },
-    // Contacts - accessible to all roles (viewer, editor, admin, super_admin)
-    { icon: <Mail className="w-5 h-5" />, label: t('contacts'), path: '/admin/contatti' },
   ];
-
-  // Pages - accessible to editor, admin, super_admin
-  if (canAccessPages) {
-    navItems.push({ icon: <FileText className="w-5 h-5" />, label: t('pages'), path: '/admin/pagine' });
-  }
 
   // Settings - accessible to admin, super_admin
   if (canAccessSettings) {
     navItems.push({ icon: <Settings className="w-5 h-5" />, label: t('settings'), path: '/admin/impostazioni' });
+  }
+
+  // Pages - accessible to editor, admin, super_admin
+  if (canAccessPages) {
+    navItems.push({ icon: <FileText className="w-5 h-5" />, label: t('pages'), path: '/admin/pagine' });
   }
 
   // Accounts - accessible to admin, super_admin
@@ -74,10 +72,13 @@ export const AdminLayout: React.FC = () => {
     navItems.push({ icon: <Users className="w-5 h-5" />, label: t('accounts'), path: '/admin/account' });
   }
 
-  // Social - accessible to admin, super_admin
-  if (canAccessSocial) {
-    navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
-  }
+  // Contacts - accessible to all roles (viewer, editor, admin, super_admin)
+  navItems.push({ icon: <Mail className="w-5 h-5" />, label: t('contacts'), path: '/admin/contatti' });
+
+  // Social - accessible to admin, super_admin (hidden from main nav, accessible via settings or direct URL)
+  // if (canAccessSocial) {
+  //   navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
+  // }
 
   const handleSignOut = async () => {
     await signOut();

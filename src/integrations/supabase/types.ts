@@ -269,6 +269,7 @@ export type Database = {
           admin_email: string
           admin_url_slug: string
           created_at: string
+          default_language: Database["public"]["Enums"]["site_language"]
           id: string
           site_logo_url: string | null
           site_name: string
@@ -280,6 +281,7 @@ export type Database = {
           admin_email: string
           admin_url_slug?: string
           created_at?: string
+          default_language?: Database["public"]["Enums"]["site_language"]
           id?: string
           site_logo_url?: string | null
           site_name?: string
@@ -291,6 +293,7 @@ export type Database = {
           admin_email?: string
           admin_url_slug?: string
           created_at?: string
+          default_language?: Database["public"]["Enums"]["site_language"]
           id?: string
           site_logo_url?: string | null
           site_name?: string
