@@ -67,7 +67,7 @@ const HomePage: React.FC = () => {
         <div className="w-full">
           <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
             {/* Left content area */}
-            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0">
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0 pt-24 lg:pt-32">
               
               {/* Main Title - Bold editorial style */}
               
