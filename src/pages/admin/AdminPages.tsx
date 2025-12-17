@@ -449,7 +449,7 @@ const AdminPages: React.FC = () => {
                     <Button 
                       type="button"
                       variant="outline" 
-                      onClick={() => window.open(`/pagina/${editingPage.slug}`, '_blank')}
+                      onClick={() => window.open(editingPage.slug === 'home' ? '/' : `/pagina/${editingPage.slug}`, '_blank')}
                       className="gap-2"
                     >
                       <Eye className="w-4 h-4" />
