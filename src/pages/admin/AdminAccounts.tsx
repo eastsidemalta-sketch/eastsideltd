@@ -46,6 +46,7 @@ const translations = {
     errorLoadingUsers: 'Errore nel caricamento utenti',
     userCreated: 'Utente creato con successo',
     errorCreatingUser: 'Errore nella creazione utente',
+    emailAlreadyRegistered: 'Esiste già un utente con questo indirizzo email',
     passwordCopied: 'Password copiata',
     roleUpdated: 'Ruolo aggiornato con successo',
     errorUpdatingRole: 'Errore nell\'aggiornamento del ruolo',
@@ -78,6 +79,7 @@ const translations = {
     errorLoadingUsers: 'Error loading users',
     userCreated: 'User created successfully',
     errorCreatingUser: 'Error creating user',
+    emailAlreadyRegistered: 'A user with this email address already exists',
     passwordCopied: 'Password copied',
     roleUpdated: 'Role updated successfully',
     errorUpdatingRole: 'Error updating role',
@@ -110,6 +112,7 @@ const translations = {
     errorLoadingUsers: 'Erreur lors du chargement des utilisateurs',
     userCreated: 'Utilisateur créé avec succès',
     errorCreatingUser: 'Erreur lors de la création de l\'utilisateur',
+    emailAlreadyRegistered: 'Un utilisateur avec cette adresse email existe déjà',
     passwordCopied: 'Mot de passe copié',
     roleUpdated: 'Rôle mis à jour avec succès',
     errorUpdatingRole: 'Erreur lors de la mise à jour du rôle',
@@ -142,6 +145,7 @@ const translations = {
     errorLoadingUsers: 'Error al cargar usuarios',
     userCreated: 'Usuario creado con éxito',
     errorCreatingUser: 'Error al crear usuario',
+    emailAlreadyRegistered: 'Ya existe un usuario con esta dirección de email',
     passwordCopied: 'Contraseña copiada',
     roleUpdated: 'Rol actualizado con éxito',
     errorUpdatingRole: 'Error al actualizar el rol',
@@ -250,9 +254,12 @@ const AdminAccounts: React.FC = () => {
       fetchUsers();
     } catch (error: any) {
       console.error('Error creating user:', error);
+      const errorMessage = error.message?.includes('already been registered') 
+        ? tr('emailAlreadyRegistered') 
+        : (error.message || tr('errorCreatingUser'));
       toast({
         title: t('error'),
-        description: error.message || tr('errorCreatingUser'),
+        description: errorMessage,
         variant: 'destructive'
       });
     } finally {
