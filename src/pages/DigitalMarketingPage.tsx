@@ -59,39 +59,55 @@ const DigitalMarketingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[84px] pb-16 md:pb-24">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
+      <section className="relative min-h-[80vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
+        <div className="w-full">
+          <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
+            {/* Left content area */}
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0 pt-24 lg:pt-32">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
                 {language === 'it' 
-                  ? <>Performance<br /><span className="italic text-red-600">marketing</span> che converte</>
-                  : language === 'fr' ? <>Performance<br /><span className="italic text-red-600">marketing</span> qui convertit</>
-                  : language === 'es' ? <>Performance<br /><span className="italic text-red-600">marketing</span> que convierte</>
-                  : <>Performance<br /><span className="italic text-red-600">marketing</span> that converts</>}
+                  ? <>Performance<br /><span className="italic text-red-600">marketing</span><br />che converte</>
+                  : language === 'fr' ? <>Performance<br /><span className="italic text-red-600">marketing</span><br />qui convertit</>
+                  : language === 'es' ? <>Performance<br /><span className="italic text-red-600">marketing</span><br />que convierte</>
+                  : <>Performance<br /><span className="italic text-red-600">marketing</span><br />that converts</>}
               </h1>
-              <p className="text-black/70 text-lg leading-relaxed mb-8 max-w-lg">
-                {language === 'it'
-                  ? 'Strategie di acquisizione multi-canale per raggiungere il tuo pubblico ideale e trasformare ogni interazione in risultati misurabili.'
-                  : language === 'fr' ? "Stratégies d'acquisition multi-canal pour atteindre votre audience idéale et transformer chaque interaction en résultats mesurables."
-                  : language === 'es' ? 'Estrategias de adquisición multicanal para alcanzar tu audiencia ideal y transformar cada interacción en resultados medibles.'
-                  : 'Multi-channel acquisition strategies to reach your ideal audience and turn every interaction into measurable results.'}
-              </p>
-              <Link 
-                to="/contatti" 
-                className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
-              >
-                {language === 'it' ? 'Richiedi una consulenza' : 
-                 language === 'fr' ? 'Demander une consultation' :
-                 language === 'es' ? 'Solicitar una consulta' : 'Request a consultation'}
-                <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              
+              <div className="max-w-lg mb-10 space-y-4">
+                <p className="font-sans text-base md:text-lg text-black/80 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  {language === 'it'
+                    ? 'Strategie di acquisizione multi-canale per raggiungere il tuo pubblico ideale e trasformare ogni interazione in risultati misurabili.'
+                    : language === 'fr' ? "Stratégies d'acquisition multi-canal pour atteindre votre audience idéale et transformer chaque interaction en résultats mesurables."
+                    : language === 'es' ? 'Estrategias de adquisición multicanal para alcanzar tu audiencia ideal y transformar cada interacción en resultados medibles.'
+                    : 'Multi-channel acquisition strategies to reach your ideal audience and turn every interaction into measurable results.'}
+                </p>
+                <p className="font-serif text-xl md:text-2xl italic text-red-600 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  {language === 'it'
+                    ? 'Meno promesse. Più numeri.'
+                    : language === 'fr' ? 'Moins de promesses. Plus de chiffres.'
+                    : language === 'es' ? 'Menos promesas. Más números.'
+                    : 'Less promises. More numbers.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <Link 
+                  to="/contatti" 
+                  className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
+                >
+                  {language === 'it' ? 'Richiedi una consulenza' : 
+                   language === 'fr' ? 'Demander une consultation' :
+                   language === 'es' ? 'Solicitar una consulta' : 'Request a consultation'}
+                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
-            <div className="hidden lg:block relative overflow-hidden bg-white">
+
+            {/* Right side - image area */}
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-10 bg-white">
               <img 
                 src={heroImage} 
                 alt="Digital marketing multichannel advertising"
-                className="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105"
+                className="w-full h-full object-contain min-h-[75vh] scale-110 mix-blend-multiply brightness-105 contrast-105"
               />
             </div>
           </div>
@@ -99,10 +115,10 @@ const DigitalMarketingPage: React.FC = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="pt-4 md:pt-6 pb-20 md:pb-32 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight mb-4">
               {language === 'it' ? 'Dove il tuo brand prende vita' : 
                language === 'fr' ? 'Où votre marque prend vie' :
                language === 'es' ? 'Donde tu marca cobra vida' : 'Where your brand comes to life'}

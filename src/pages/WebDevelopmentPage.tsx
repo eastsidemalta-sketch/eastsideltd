@@ -81,39 +81,55 @@ const WebDevelopmentPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[112px] md:pt-[84px] pb-4 md:pb-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
+      <section className="relative min-h-[80vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
+        <div className="w-full">
+          <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
+            {/* Left content area */}
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0 pt-24 lg:pt-32">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
                 {language === 'it' 
-                  ? <>Creiamo esperienze<br /><span className="italic text-red-600">digitali</span> memorabili</>
-                  : language === 'fr' ? <>Nous créons des expériences<br /><span className="italic text-red-600">digitales</span> mémorables</>
-                  : language === 'es' ? <>Creamos experiencias<br /><span className="italic text-red-600">digitales</span> memorables</>
-                  : <>We create memorable<br /><span className="italic text-red-600">digital</span> experiences</>}
+                  ? <>Creiamo esperienze<br /><span className="italic text-red-600">digitali</span><br />memorabili</>
+                  : language === 'fr' ? <>Nous créons des<br />expériences <span className="italic text-red-600">digitales</span><br />mémorables</>
+                  : language === 'es' ? <>Creamos experiencias<br /><span className="italic text-red-600">digitales</span><br />memorables</>
+                  : <>We create memorable<br /><span className="italic text-red-600">digital</span><br />experiences</>}
               </h1>
-              <p className="text-black/70 text-lg leading-relaxed mb-8 max-w-lg">
-                {language === 'it'
-                  ? "Progettiamo e sviluppiamo siti web e applicazioni che combinano design elegante, performance eccellenti e tecnologie all'avanguardia."
-                  : language === 'fr' ? "Nous concevons et développons des sites web et applications qui combinent design élégant, performances excellentes et technologies de pointe."
-                  : language === 'es' ? "Diseñamos y desarrollamos sitios web y aplicaciones que combinan diseño elegante, rendimiento excelente y tecnologías de vanguardia."
-                  : 'We design and develop websites and applications that combine elegant design, excellent performance, and cutting-edge technologies.'}
-              </p>
-              <Link 
-                to="/contatti" 
-                className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
-              >
-                {language === 'it' ? 'Richiedi una consulenza gratuita' : 
-                 language === 'fr' ? 'Demander une consultation gratuite' :
-                 language === 'es' ? 'Solicita una consulta gratuita' : 'Request a free consultation'}
-                <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              
+              <div className="max-w-lg mb-10 space-y-4">
+                <p className="font-sans text-base md:text-lg text-black/80 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  {language === 'it'
+                    ? "Progettiamo e sviluppiamo siti web e applicazioni che combinano design elegante, performance eccellenti e tecnologie all'avanguardia."
+                    : language === 'fr' ? "Nous concevons et développons des sites web et applications qui combinent design élégant, performances excellentes et technologies de pointe."
+                    : language === 'es' ? "Diseñamos y desarrollamos sitios web y aplicaciones que combinan diseño elegante, rendimiento excelente y tecnologías de vanguardia."
+                    : 'We design and develop websites and applications that combine elegant design, excellent performance, and cutting-edge technologies.'}
+                </p>
+                <p className="font-serif text-xl md:text-2xl italic text-red-600 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  {language === 'it'
+                    ? 'Design che converte.'
+                    : language === 'fr' ? 'Design qui convertit.'
+                    : language === 'es' ? 'Diseño que convierte.'
+                    : 'Design that converts.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <Link 
+                  to="/contatti" 
+                  className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
+                >
+                  {language === 'it' ? 'Richiedi una consulenza gratuita' : 
+                   language === 'fr' ? 'Demander une consultation gratuite' :
+                   language === 'es' ? 'Solicita una consulta gratuita' : 'Request a free consultation'}
+                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
-            <div className="hidden lg:block relative overflow-hidden bg-white">
+
+            {/* Right side - image area */}
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-10 bg-white">
               <img 
                 src={heroImage} 
                 alt="Web development workspace"
-                className="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105"
+                className="w-full h-full object-contain min-h-[75vh] scale-110 mix-blend-multiply brightness-105 contrast-105"
               />
             </div>
           </div>
@@ -121,10 +137,10 @@ const WebDevelopmentPage: React.FC = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-6 md:py-10 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight mb-4">
               {language === 'it' ? 'Strategie che funzionano' : 
                language === 'fr' ? 'Des stratégies qui fonctionnent' :
                language === 'es' ? 'Estrategias que funcionan' : 'Strategies that work'}
