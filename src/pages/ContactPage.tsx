@@ -209,21 +209,27 @@ const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[128px] pb-16 lg:pb-24">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-8 leading-tight">
-              {content.title}
+      <section className="relative min-h-[50vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
+        <div className="w-full">
+          <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-24 lg:pt-32 pb-8">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              {language === 'it' ? <><span className="italic text-red-600">Contattaci</span></> :
+               language === 'en' ? <><span className="italic text-red-600">Contact</span> Us</> :
+               language === 'fr' ? <><span className="italic text-red-600">Contactez</span>-nous</> :
+               <><span className="italic text-red-600">Contáctanos</span></>}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground font-light tracking-wide leading-relaxed">
-              {content.subtitle}
-            </p>
+            
+            <div className="max-w-2xl">
+              <p className="font-sans text-base md:text-lg text-black/80 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                {content.subtitle}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="pb-32">
+      <section className="py-16 md:py-24">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-16">
             {/* Contact Info */}

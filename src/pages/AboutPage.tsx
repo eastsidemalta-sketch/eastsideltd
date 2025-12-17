@@ -42,93 +42,134 @@ const AboutPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[160px] pb-16 md:pb-24">
-          {/* Header */}
-          <div className="mb-20 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
-            {language === 'it' ? 'Chi Siamo' :
-             language === 'en' ? 'About Us' :
-             language === 'fr' ? 'À Propos' :
-             'Nosotros'}
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl font-light tracking-wide">
-            {language === 'it' ? 'Scopri la nostra storia, i nostri valori e la nostra missione.' :
-             language === 'en' ? 'Discover our story, values, and mission.' :
-             language === 'fr' ? 'Découvrez notre histoire, nos valeurs et notre mission.' :
-             'Descubre nuestra historia, valores y misión.'}
-          </p>
-        </div>
+      {/* Hero Section */}
+      <section className="relative min-h-[80vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
+        <div className="w-full">
+          <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
+            {/* Left content area */}
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0 pt-24 lg:pt-32">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
+                {language === 'it' ? <><span className="italic text-red-600">Chi</span><br />Siamo</> :
+                 language === 'en' ? <><span className="italic text-red-600">About</span><br />Us</> :
+                 language === 'fr' ? <><span className="italic text-red-600">À</span><br />Propos</> :
+                 <><span className="italic text-red-600">Sobre</span><br />Nosotros</>}
+              </h1>
+              
+              <div className="max-w-lg mb-10 space-y-4">
+                <p className="font-sans text-base md:text-lg text-black/80 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  {language === 'it' ? 'Siamo nati con l\'obiettivo di creare soluzioni web innovative e accessibili a tutti. La nostra esperienza nel settore ci permette di offrire prodotti di qualità superiore.' :
+                   language === 'en' ? 'We were born with the goal of creating innovative and accessible web solutions. Our industry experience allows us to offer superior quality products.' :
+                   language === 'fr' ? 'Nous sommes nés avec l\'objectif de créer des solutions web innovantes et accessibles à tous. Notre expérience dans le secteur nous permet d\'offrir des produits de qualité supérieure.' :
+                   'Nacimos con el objetivo de crear soluciones web innovadoras y accesibles para todos. Nuestra experiencia en el sector nos permite ofrecer productos de calidad superior.'}
+                </p>
+                <p className="font-serif text-xl md:text-2xl italic text-red-600 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  {language === 'it' ? 'Passione, qualità, risultati.' :
+                   language === 'fr' ? 'Passion, qualité, résultats.' :
+                   language === 'es' ? 'Pasión, calidad, resultados.' :
+                   'Passion, quality, results.'}
+                </p>
+              </div>
+            </div>
 
-        {/* Story Section */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
-          <div className="order-2 lg:order-1">
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
+            {/* Right side - logo area */}
+            <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden pt-10 bg-white items-center justify-center">
+              <div className="flex flex-col items-center justify-center p-8">
+                <img 
+                  src={logoEastside} 
+                  alt="EastSide Logo" 
+                  className="h-48 md:h-56 object-contain mb-6 mix-blend-multiply"
+                />
+                <div className="text-center">
+                  <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
+                  <p className="text-black/60 mt-4 text-sm uppercase tracking-widest font-medium">
+                    {language === 'it' ? 'Anni di esperienza' :
+                     language === 'en' ? 'Years of experience' :
+                     language === 'fr' ? 'Années d\'expérience' :
+                     'Años de experiencia'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story Section - Mobile only logo */}
+      <section className="py-16 md:py-24 bg-white lg:hidden">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-gray-100 to-gray-50 border border-gray-200">
+            <img 
+              src={logoEastside} 
+              alt="EastSide Logo" 
+              className="h-32 md:h-40 object-contain mb-6 mix-blend-multiply"
+            />
+            <div className="text-center">
+              <span className="text-5xl md:text-6xl font-serif italic text-red-600">10+</span>
+              <p className="text-black/60 mt-4 text-sm uppercase tracking-widest font-medium">
+                {language === 'it' ? 'Anni di esperienza' :
+                 language === 'en' ? 'Years of experience' :
+                 language === 'fr' ? 'Années d\'expérience' :
+                 'Años de experiencia'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight mb-4">
               {language === 'it' ? 'La Nostra Storia' :
                language === 'en' ? 'Our Story' :
                language === 'fr' ? 'Notre Histoire' :
                'Nuestra Historia'}
             </h2>
-            <div className="space-y-6 text-muted-foreground font-light leading-relaxed">
-              <p>
-                {language === 'it' ? 'Siamo nati con l\'obiettivo di creare soluzioni web innovative e accessibili a tutti. La nostra esperienza nel settore ci permette di offrire prodotti di qualità superiore.' :
-                 language === 'en' ? 'We were born with the goal of creating innovative and accessible web solutions. Our industry experience allows us to offer superior quality products.' :
-                 language === 'fr' ? 'Nous sommes nés avec l\'objectif de créer des solutions web innovantes et accessibles à tous. Notre expérience dans le secteur nous permet d\'offrir des produits de qualité supérieure.' :
-                 'Nacimos con el objetivo de crear soluciones web innovadoras y accesibles para todos. Nuestra experiencia en el sector nos permite ofrecer productos de calidad superior.'}
-              </p>
-              <p>
-                {language === 'it' ? 'Ogni progetto che realizziamo è frutto di dedizione, creatività e attenzione ai dettagli. Crediamo che ogni cliente meriti il meglio.' :
-                 language === 'en' ? 'Every project we create is the result of dedication, creativity, and attention to detail. We believe every client deserves the best.' :
-                 language === 'fr' ? 'Chaque projet que nous réalisons est le fruit de dévouement, de créativité et d\'attention aux détails. Nous croyons que chaque client mérite le meilleur.' :
-                 'Cada proyecto que realizamos es fruto de dedicación, creatividad y atención al detalle. Creemos que cada cliente merece lo mejor.'}
-              </p>
-            </div>
           </div>
-          <div className="order-1 lg:order-2">
-            <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-50 flex flex-col items-center justify-center border border-gray-200 p-8">
-              <img 
-                src={logoEastside} 
-                alt="EastSide Logo" 
-                className="h-48 md:h-56 object-contain mb-6 mix-blend-multiply"
-              />
-              <div className="text-center">
-                <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
-                <p className="text-muted-foreground mt-4 text-sm uppercase tracking-widest font-medium">
-                  {language === 'it' ? 'Anni di esperienza' :
-                   language === 'en' ? 'Years of experience' :
-                   language === 'fr' ? 'Années d\'expérience' :
-                   'Años de experiencia'}
-                </p>
-              </div>
-            </div>
+          <div className="max-w-3xl space-y-6 text-black/70 leading-relaxed">
+            <p>
+              {language === 'it' ? 'Siamo nati con l\'obiettivo di creare soluzioni web innovative e accessibili a tutti. La nostra esperienza nel settore ci permette di offrire prodotti di qualità superiore.' :
+               language === 'en' ? 'We were born with the goal of creating innovative and accessible web solutions. Our industry experience allows us to offer superior quality products.' :
+               language === 'fr' ? 'Nous sommes nés avec l\'objectif de créer des solutions web innovantes et accessibles à tous. Notre expérience dans le secteur nous permet d\'offrir des produits de qualité supérieure.' :
+               'Nacimos con el objetivo de crear soluciones web innovadoras y accesibles para todos. Nuestra experiencia en el sector nos permite ofrecer productos de calidad superior.'}
+            </p>
+            <p>
+              {language === 'it' ? 'Ogni progetto che realizziamo è frutto di dedizione, creatività e attenzione ai dettagli. Crediamo che ogni cliente meriti il meglio.' :
+               language === 'en' ? 'Every project we create is the result of dedication, creativity, and attention to detail. We believe every client deserves the best.' :
+               language === 'fr' ? 'Chaque projet que nous réalisons est le fruit de dévouement, de créativité et d\'attention aux détails. Nous croyons que chaque client mérite le meilleur.' :
+               'Cada proyecto que realizamos es fruto de dedicación, creatividad y atención al detalle. Creemos que cada cliente merece lo mejor.'}
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* Values Section */}
-        <div className="mb-12">
-          <div className="w-12 h-[2px] bg-red-600 mb-6" />
-          <h2 className="text-2xl md:text-3xl font-serif italic text-foreground">
-            {language === 'it' ? 'I Nostri Valori' :
-             language === 'en' ? 'Our Values' :
-             language === 'fr' ? 'Nos Valeurs' :
-             'Nuestros Valores'}
-          </h2>
-        </div>
+      {/* Values Section */}
+      <section className="py-16 md:py-24 bg-white border-t border-black/10">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
+              {language === 'it' ? 'I Nostri Valori' :
+               language === 'en' ? 'Our Values' :
+               language === 'fr' ? 'Nos Valeurs' :
+               'Nuestros Valores'}
+            </h2>
+          </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {values.map((value, index) => (
-            <div
-              key={index}
-              className="p-8 border border-gray-200 hover:border-red-600 transition-colors"
-            >
-              <div className="w-12 h-12 mb-6 border border-gray-300 text-red-600 flex items-center justify-center">
-                {value.icon}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-black/10">
+            {values.map((value, index) => (
+              <div
+                key={index}
+                className="p-8 md:p-10 border-r border-b border-black/10 group hover:bg-gray-50 transition-colors"
+              >
+                <div className="w-12 h-12 mb-6 border border-gray-300 text-red-600 flex items-center justify-center group-hover:border-red-600 transition-colors">
+                  {value.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-black mb-3">{value.title}</h3>
+                <p className="text-sm text-black/60 leading-relaxed">{value.description}</p>
               </div>
-              <h3 className="text-lg font-serif italic text-foreground mb-3">{value.title}</h3>
-              <p className="text-sm text-muted-foreground font-light leading-relaxed">{value.description}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
