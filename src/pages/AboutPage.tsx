@@ -41,8 +41,8 @@ const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white -mt-20 md:-mt-16">
-      <div className="container mx-auto px-6 md:px-12 lg:px-20 py-20 pt-6 md:pt-20">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24 -mt-20 md:-mt-16 pt-2 md:pt-8">
         {/* Header */}
         <div className="mb-20 animate-fade-in">
           <div className="w-16 h-[2px] bg-red-600 mb-6" />
