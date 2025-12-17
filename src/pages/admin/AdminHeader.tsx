@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import SaveConfirmationDialog from '@/components/admin/SaveConfirmationDialog';
 
 interface HeaderSettings {
   id: string;
@@ -48,6 +49,7 @@ const AdminHeader: React.FC = () => {
   const [editingItem, setEditingItem] = useState<Partial<MenuItem> | null>(null);
   const [saving, setSaving] = useState(false);
   const [activeLang, setActiveLang] = useState<string>('it');
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -86,9 +88,14 @@ const AdminHeader: React.FC = () => {
     }
   };
 
-  const handleSaveItem = async () => {
+  const handleSaveClick = () => {
+    setShowConfirmDialog(true);
+  };
+
+  const handleConfirmSave = async () => {
     if (!editingItem || !editingItem.label_it || !editingItem.url) return;
     setSaving(true);
+    setShowConfirmDialog(false);
 
     try {
       if (editingItem.id) {
@@ -304,12 +311,19 @@ const AdminHeader: React.FC = () => {
 
               <div className="flex justify-end gap-2 pt-4">
                 <Button variant="outline" onClick={() => setDialogOpen(false)}>{t('cancel')}</Button>
-                <Button onClick={handleSaveItem} disabled={saving}>{t('save')}</Button>
+                <Button onClick={handleSaveClick} disabled={saving}>{t('save')}</Button>
               </div>
             </div>
           )}
         </DialogContent>
       </Dialog>
+
+      <SaveConfirmationDialog
+        open={showConfirmDialog}
+        onOpenChange={setShowConfirmDialog}
+        onConfirm={handleConfirmSave}
+        saving={saving}
+      />
     </div>
   );
 };
