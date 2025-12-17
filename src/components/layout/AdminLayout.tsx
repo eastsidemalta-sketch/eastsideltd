@@ -12,7 +12,8 @@ import {
   X,
   ChevronRight,
   Globe,
-  ExternalLink
+  ExternalLink,
+  Palette
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -78,6 +79,11 @@ export const AdminLayout: React.FC = () => {
   // Social - accessible to admin, super_admin
   if (canAccessSocial) {
     navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
+  }
+
+  // Templates - accessible to admin, super_admin
+  if (isAdmin) {
+    navItems.push({ icon: <Palette className="w-5 h-5" />, label: 'Template', path: '/admin/template' });
   }
 
   const handleSignOut = async () => {
