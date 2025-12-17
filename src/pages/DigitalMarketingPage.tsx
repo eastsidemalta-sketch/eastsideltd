@@ -33,7 +33,11 @@ const DigitalMarketingPage: React.FC = () => {
       number: '04',
       icon: Layout,
       title: t('nativeAds'),
-      description: t('nativeAdsDesc'),
+      description: language === 'it' 
+        ? "Pubblicità integrata nei contenuti per un'esperienza utente non invasiva via Taboola, Outbrain e Mgid."
+        : language === 'fr' ? "Publicité intégrée au contenu pour une expérience utilisateur non invasive via Taboola, Outbrain et Mgid."
+        : language === 'es' ? "Publicidad integrada en el contenido para una experiencia de usuario no invasiva vía Taboola, Outbrain y Mgid."
+        : 'Advertising integrated into content for a non-invasive user experience via Taboola, Outbrain and Mgid.',
       slug: 'native-ads'
     },
     {
@@ -62,18 +66,24 @@ const DigitalMarketingPage: React.FC = () => {
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
                 {language === 'it' 
                   ? <>Performance<br /><span className="italic text-red-600">marketing</span> che converte</>
+                  : language === 'fr' ? <>Performance<br /><span className="italic text-red-600">marketing</span> qui convertit</>
+                  : language === 'es' ? <>Performance<br /><span className="italic text-red-600">marketing</span> que convierte</>
                   : <>Performance<br /><span className="italic text-red-600">marketing</span> that converts</>}
               </h1>
               <p className="text-black/70 text-lg leading-relaxed mb-8 max-w-lg">
                 {language === 'it'
                   ? 'Strategie di acquisizione multi-canale per raggiungere il tuo pubblico ideale e trasformare ogni interazione in risultati misurabili.'
+                  : language === 'fr' ? "Stratégies d'acquisition multi-canal pour atteindre votre audience idéale et transformer chaque interaction en résultats mesurables."
+                  : language === 'es' ? 'Estrategias de adquisición multicanal para alcanzar tu audiencia ideal y transformar cada interacción en resultados medibles.'
                   : 'Multi-channel acquisition strategies to reach your ideal audience and turn every interaction into measurable results.'}
               </p>
               <Link 
                 to="/contatti" 
                 className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
               >
-                {language === 'it' ? 'Richiedi una consulenza' : 'Request a consultation'}
+                {language === 'it' ? 'Richiedi una consulenza' : 
+                 language === 'fr' ? 'Demander une consultation' :
+                 language === 'es' ? 'Solicitar una consulta' : 'Request a consultation'}
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -93,10 +103,14 @@ const DigitalMarketingPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
-              {language === 'it' ? 'Dove il tuo brand prende vita' : 'Where your brand comes to life'}
+              {language === 'it' ? 'Dove il tuo brand prende vita' : 
+               language === 'fr' ? 'Où votre marque prend vie' :
+               language === 'es' ? 'Donde tu marca cobra vida' : 'Where your brand comes to life'}
             </h2>
             <p className="text-black/70 text-lg">
-              {language === 'it' ? 'Campagne multicanale progettate per valorizzare il tuo brand e generare crescita misurabile' : 'Multichannel campaigns designed to enhance your brand and generate measurable growth'}
+              {language === 'it' ? 'Campagne multicanale progettate per valorizzare il tuo brand e generare crescita misurabile' : 
+               language === 'fr' ? 'Campagnes multicanales conçues pour valoriser votre marque et générer une croissance mesurable' :
+               language === 'es' ? 'Campañas multicanal diseñadas para potenciar tu marca y generar crecimiento medible' : 'Multichannel campaigns designed to enhance your brand and generate measurable growth'}
             </p>
           </div>
           
@@ -131,18 +145,24 @@ const DigitalMarketingPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
           <div className="w-12 h-[2px] bg-red-600 mx-auto mb-8" />
           <h2 className="font-serif text-3xl md:text-4xl text-black mb-6">
-            {language === 'it' ? 'Pronto a scalare il tuo business?' : 'Ready to scale your business?'}
+            {language === 'it' ? 'Pronto a scalare il tuo business?' : 
+             language === 'fr' ? 'Prêt à développer votre entreprise?' :
+             language === 'es' ? '¿Listo para escalar tu negocio?' : 'Ready to scale your business?'}
           </h2>
           <p className="text-black/60 mb-10 max-w-xl mx-auto">
             {language === 'it'
               ? 'Contattaci per una consulenza gratuita. Analizzeremo insieme le migliori strategie per raggiungere i tuoi obiettivi.'
-              : 'Contact us for a free consultation. We\'ll analyze together the best strategies to achieve your goals.'}
+              : language === 'fr' ? 'Contactez-nous pour une consultation gratuite. Nous analyserons ensemble les meilleures stratégies pour atteindre vos objectifs.'
+              : language === 'es' ? 'Contáctanos para una consulta gratuita. Analizaremos juntos las mejores estrategias para alcanzar tus objetivos.'
+              : "Contact us for a free consultation. We'll analyze together the best strategies to achieve your goals."}
           </p>
           <Link 
             to="/contatti" 
             className="inline-flex items-center px-10 py-4 bg-red-600 text-white font-medium text-sm tracking-wider uppercase hover:bg-black transition-colors duration-300 group"
           >
-            {language === 'it' ? 'Richiedi una consulenza' : 'Request a consultation'}
+            {language === 'it' ? 'Richiedi una consulenza' : 
+             language === 'fr' ? 'Demander une consultation' :
+             language === 'es' ? 'Solicitar una consulta' : 'Request a consultation'}
             <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

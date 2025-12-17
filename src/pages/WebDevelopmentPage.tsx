@@ -11,49 +11,69 @@ const WebDevelopmentPage: React.FC = () => {
     {
       number: '01',
       icon: Layout,
-      title: language === 'it' ? 'Siti Web Corporate' : 'Corporate Websites',
+      title: language === 'it' ? 'Siti Web Corporate' : 
+             language === 'fr' ? 'Sites Web Corporate' :
+             language === 'es' ? 'Sitios Web Corporativos' : 'Corporate Websites',
       description: language === 'it' 
         ? 'Siti web professionali che rappresentano al meglio la tua azienda e i tuoi valori.'
+        : language === 'fr' ? 'Sites web professionnels qui représentent au mieux votre entreprise et vos valeurs.'
+        : language === 'es' ? 'Sitios web profesionales que representan mejor tu empresa y tus valores.'
         : 'Professional websites that best represent your company and values.'
     },
     {
       number: '02',
       icon: Database,
-      title: language === 'it' ? 'CRM' : 'CRM',
+      title: 'CRM',
       description: language === 'it'
         ? 'Applicativi per migliorare i tuoi processi aziendali.'
+        : language === 'fr' ? 'Applications pour améliorer vos processus métier.'
+        : language === 'es' ? 'Aplicaciones para mejorar tus procesos empresariales.'
         : 'Applications to improve your business processes.'
     },
     {
       number: '03',
       icon: Target,
-      title: language === 'it' ? 'Landing Page' : 'Landing Pages',
+      title: language === 'it' ? 'Landing Page' : 
+             language === 'fr' ? 'Pages de Destination' :
+             language === 'es' ? 'Páginas de Aterrizaje' : 'Landing Pages',
       description: language === 'it'
         ? 'Pagine di conversione per campagne marketing.'
+        : language === 'fr' ? 'Pages de conversion pour campagnes marketing.'
+        : language === 'es' ? 'Páginas de conversión para campañas de marketing.'
         : 'Conversion pages for marketing campaigns.'
     },
     {
       number: '04',
       icon: Smartphone,
-      title: language === 'it' ? 'Design Responsive' : 'Responsive Design',
+      title: language === 'it' ? 'Design Responsive' : 
+             language === 'fr' ? 'Design Responsive' :
+             language === 'es' ? 'Diseño Responsive' : 'Responsive Design',
       description: language === 'it'
         ? 'Interfacce ottimizzate per ogni dispositivo, dal desktop allo smartphone.'
+        : language === 'fr' ? 'Interfaces optimisées pour chaque appareil, du bureau au smartphone.'
+        : language === 'es' ? 'Interfaces optimizadas para cada dispositivo, desde escritorio hasta smartphone.'
         : 'Interfaces optimized for every device, from desktop to smartphone.'
     },
     {
       number: '05',
       icon: Zap,
-      title: language === 'it' ? 'Performance' : 'Performance',
+      title: 'Performance',
       description: language === 'it'
         ? 'Siti veloci e ottimizzati per garantire la migliore esperienza utente.'
+        : language === 'fr' ? 'Sites rapides et optimisés pour garantir la meilleure expérience utilisateur.'
+        : language === 'es' ? 'Sitios rápidos y optimizados para garantizar la mejor experiencia de usuario.'
         : 'Fast and optimized sites to ensure the best user experience.'
     },
     {
       number: '06',
       icon: Shield,
-      title: language === 'it' ? 'Sicurezza' : 'Security',
+      title: language === 'it' ? 'Sicurezza' : 
+             language === 'fr' ? 'Sécurité' :
+             language === 'es' ? 'Seguridad' : 'Security',
       description: language === 'it'
         ? 'Implementazioni sicure con le migliori pratiche di cybersecurity.'
+        : language === 'fr' ? 'Implémentations sécurisées avec les meilleures pratiques de cybersécurité.'
+        : language === 'es' ? 'Implementaciones seguras con las mejores prácticas de ciberseguridad.'
         : 'Secure implementations with cybersecurity best practices.'
     }
   ];
@@ -68,18 +88,24 @@ const WebDevelopmentPage: React.FC = () => {
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-black mb-6 leading-tight">
                 {language === 'it' 
                   ? <>Creiamo esperienze<br /><span className="italic text-red-600">digitali</span> memorabili</>
+                  : language === 'fr' ? <>Nous créons des expériences<br /><span className="italic text-red-600">digitales</span> mémorables</>
+                  : language === 'es' ? <>Creamos experiencias<br /><span className="italic text-red-600">digitales</span> memorables</>
                   : <>We create memorable<br /><span className="italic text-red-600">digital</span> experiences</>}
               </h1>
               <p className="text-black/70 text-lg leading-relaxed mb-8 max-w-lg">
                 {language === 'it'
-                  ? 'Progettiamo e sviluppiamo siti web e applicazioni che combinano design elegante, performance eccellenti e tecnologie all\'avanguardia.'
+                  ? "Progettiamo e sviluppiamo siti web e applicazioni che combinano design elegante, performance eccellenti e tecnologie all'avanguardia."
+                  : language === 'fr' ? "Nous concevons et développons des sites web et applications qui combinent design élégant, performances excellentes et technologies de pointe."
+                  : language === 'es' ? "Diseñamos y desarrollamos sitios web y aplicaciones que combinan diseño elegante, rendimiento excelente y tecnologías de vanguardia."
                   : 'We design and develop websites and applications that combine elegant design, excellent performance, and cutting-edge technologies.'}
               </p>
               <Link 
                 to="/contatti" 
                 className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group"
               >
-                {language === 'it' ? 'Richiedi una consulenza gratuita' : 'Request a free consultation'}
+                {language === 'it' ? 'Richiedi una consulenza gratuita' : 
+                 language === 'fr' ? 'Demander une consultation gratuite' :
+                 language === 'es' ? 'Solicita una consulta gratuita' : 'Request a free consultation'}
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -99,10 +125,14 @@ const WebDevelopmentPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
-              {language === 'it' ? 'Strategie che funzionano' : 'Strategies that work'}
+              {language === 'it' ? 'Strategie che funzionano' : 
+               language === 'fr' ? 'Des stratégies qui fonctionnent' :
+               language === 'es' ? 'Estrategias que funcionan' : 'Strategies that work'}
             </h2>
             <p className="text-black/70 text-lg">
-              {language === 'it' ? 'Tutto ciò che serve per far crescere il tuo brand online' : 'Everything you need to grow your brand online'}
+              {language === 'it' ? 'Tutto ciò che serve per far crescere il tuo brand online' : 
+               language === 'fr' ? 'Tout ce dont vous avez besoin pour développer votre marque en ligne' :
+               language === 'es' ? 'Todo lo que necesitas para hacer crecer tu marca en línea' : 'Everything you need to grow your brand online'}
             </p>
           </div>
           
@@ -137,18 +167,24 @@ const WebDevelopmentPage: React.FC = () => {
         <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
           <div className="w-12 h-[2px] bg-red-600 mx-auto mb-8" />
           <h2 className="font-serif text-3xl md:text-4xl text-black mb-6">
-            {language === 'it' ? 'Hai un progetto in mente?' : 'Have a project in mind?'}
+            {language === 'it' ? 'Hai un progetto in mente?' : 
+             language === 'fr' ? 'Vous avez un projet en tête?' :
+             language === 'es' ? '¿Tienes un proyecto en mente?' : 'Have a project in mind?'}
           </h2>
           <p className="text-black/60 mb-10 max-w-xl mx-auto">
             {language === 'it'
               ? 'Raccontaci la tua idea e insieme troveremo la soluzione migliore per realizzarla.'
-              : 'Tell us your idea and together we\'ll find the best solution to make it happen.'}
+              : language === 'fr' ? 'Parlez-nous de votre idée et ensemble nous trouverons la meilleure solution pour la réaliser.'
+              : language === 'es' ? 'Cuéntanos tu idea y juntos encontraremos la mejor solución para realizarla.'
+              : "Tell us your idea and together we'll find the best solution to make it happen."}
           </p>
           <Link 
             to="/contatti" 
             className="inline-flex items-center px-10 py-4 bg-red-600 text-white font-medium text-sm tracking-wider uppercase hover:bg-black transition-colors duration-300 group"
           >
-            {language === 'it' ? 'Contattaci' : 'Contact us'}
+            {language === 'it' ? 'Contattaci' : 
+             language === 'fr' ? 'Contactez-nous' :
+             language === 'es' ? 'Contáctanos' : 'Contact us'}
             <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
