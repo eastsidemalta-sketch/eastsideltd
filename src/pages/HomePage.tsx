@@ -1,54 +1,89 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
+import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search, Database, Target, Smartphone, Zap, Shield } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import heroImage from '@/assets/hero-homepage-white.jpg';
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
 
-  const services = [
+  const webServices = [
     {
-      number: '01',
-      title: t('emailMarketing'),
-      description: t('emailMarketingDesc'),
-      icon: Mail,
-      slug: 'email-marketing'
-    },
-    {
-      number: '02',
-      title: t('smsAdvertising'),
-      description: t('smsAdvertisingDesc'),
-      icon: MessageSquare,
-      slug: 'sms-advertising'
-    },
-    {
-      number: '03',
-      title: t('pushNotifications'),
-      description: t('pushNotificationsDesc'),
-      icon: Bell,
-      slug: 'push-notifications'
-    },
-    {
-      number: '04',
-      title: t('nativeAds'),
-      description: t('nativeAdsDesc'),
       icon: Layout,
-      slug: 'native-ads'
+      title: language === 'it' ? 'Siti Web Corporate' : 'Corporate Websites',
+      description: language === 'it' 
+        ? 'Siti web professionali che rappresentano al meglio la tua azienda e i tuoi valori.'
+        : 'Professional websites that best represent your company and values.'
     },
     {
-      number: '05',
-      title: t('facebookAds'),
-      description: t('facebookAdsDesc'),
+      icon: Database,
+      title: language === 'it' ? 'CRM' : 'CRM',
+      description: language === 'it'
+        ? 'Applicativi per migliorare i tuoi processi aziendali.'
+        : 'Applications to improve your business processes.'
+    },
+    {
+      icon: Target,
+      title: language === 'it' ? 'Landing Page' : 'Landing Pages',
+      description: language === 'it'
+        ? 'Pagine di conversione per campagne marketing.'
+        : 'Conversion pages for marketing campaigns.'
+    },
+    {
+      icon: Smartphone,
+      title: language === 'it' ? 'Design Responsive' : 'Responsive Design',
+      description: language === 'it'
+        ? 'Interfacce ottimizzate per ogni dispositivo, dal desktop allo smartphone.'
+        : 'Interfaces optimized for every device, from desktop to smartphone.'
+    },
+    {
+      icon: Zap,
+      title: language === 'it' ? 'Performance' : 'Performance',
+      description: language === 'it'
+        ? 'Siti veloci e ottimizzati per garantire la migliore esperienza utente.'
+        : 'Fast and optimized sites to ensure the best user experience.'
+    },
+    {
+      icon: Shield,
+      title: language === 'it' ? 'Sicurezza' : 'Security',
+      description: language === 'it'
+        ? 'Implementazioni sicure con le migliori pratiche di cybersecurity.'
+        : 'Secure implementations with cybersecurity best practices.'
+    }
+  ];
+
+  const marketingServices = [
+    {
+      icon: Mail,
+      title: t('emailMarketing'),
+      description: t('emailMarketingDesc')
+    },
+    {
+      icon: MessageSquare,
+      title: t('smsAdvertising'),
+      description: t('smsAdvertisingDesc')
+    },
+    {
+      icon: Bell,
+      title: t('pushNotifications'),
+      description: t('pushNotificationsDesc')
+    },
+    {
+      icon: Layout,
+      title: t('nativeAds'),
+      description: language === 'it' 
+        ? "Pubblicità integrata nei contenuti per un'esperienza utente non invasiva via Taboola, Outbrain e Mgid."
+        : 'Advertising integrated into content for a non-invasive user experience via Taboola, Outbrain and Mgid.'
+    },
+    {
       icon: Facebook,
-      slug: 'facebook-ads'
+      title: t('facebookAds'),
+      description: t('facebookAdsDesc')
     },
     {
-      number: '06',
-      title: t('googleAds'),
-      description: t('googleAdsDesc'),
       icon: Search,
-      slug: 'google-ads'
+      title: t('googleAds'),
+      description: t('googleAdsDesc')
     }
   ];
 
@@ -112,49 +147,85 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Services Section - Vesper Style */}
+      {/* Strategies Section */}
       <section className="py-24 md:py-32 bg-white border-t border-black/10">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+          <div className="mb-16 text-center">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black tracking-tight mb-4">
+              {language === 'it' ? 'Strategie che funzionano' : 'Strategies that work'}
+            </h2>
+            <p className="text-black/70 text-lg max-w-2xl mx-auto">
+              {language === 'it' 
+                ? 'Strategie digitali integrate per crescita reale e misurabile.'
+                : 'Integrated digital strategies for real and measurable growth.'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Web Development Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
             <div>
-              <div className="w-12 h-[2px] bg-red-600 mb-6" />
-              <p className="text-red-600 font-medium tracking-[0.4em] uppercase text-[10px] mb-4">
-                {t('servicesLabel')}
-              </p>
-              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black tracking-tight">
-                {t('whatWeDo')}
+              <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
+                {language === 'it' ? 'Sviluppo Web' : 'Web Development'}
               </h2>
             </div>
-            <Link to="/servizi" className="mt-6 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
-              {t('allServices')}
+            <Link to="/sviluppo-web" className="mt-4 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
+              {language === 'it' ? 'Scopri di più' : 'Learn more'}
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
-            {services.map((service, index) => (
-              <Link
-                key={service.slug}
-                to={`/servizi/${service.slug}`}
-                className="p-8 md:p-10 bg-white border-r border-b border-black/10 group transition-all duration-300 hover:bg-gray-50"
+            {webServices.map((service, index) => (
+              <div
+                key={index}
+                className="p-8 md:p-10 border-r border-b border-black/10 group hover:bg-gray-50 transition-colors"
               >
-                <span className="font-serif text-5xl text-black/10 group-hover:text-red-600/30 transition-colors">{service.number}</span>
-                <div className="mt-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <service.icon className="w-5 h-5 text-red-600" />
-                    <h3 className="text-lg font-sans font-semibold text-black">
-                      {service.title}
-                    </h3>
-                  </div>
-                  <p className="text-black/60 leading-relaxed text-sm">
-                    {service.description}
-                  </p>
-                  <div className="mt-6 flex items-center text-xs font-medium tracking-wider uppercase text-red-600 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    {t('learnMore')}
-                    <ArrowRight className="ml-2 w-3 h-3" />
-                  </div>
-                </div>
-              </Link>
+                <service.icon className="w-8 h-8 text-red-600 mb-6" />
+                <h3 className="text-lg font-semibold text-black mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-black/60 text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Marketing Digitale Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+            <div>
+              <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
+                {language === 'it' ? 'Marketing Digitale' : 'Digital Marketing'}
+              </h2>
+            </div>
+            <Link to="/marketing-digitale" className="mt-4 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
+              {language === 'it' ? 'Scopri di più' : 'Learn more'}
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
+            {marketingServices.map((service, index) => (
+              <div
+                key={index}
+                className="p-8 md:p-10 border-r border-b border-black/10 group hover:bg-gray-50 transition-colors"
+              >
+                <service.icon className="w-8 h-8 text-red-600 mb-6" />
+                <h3 className="text-lg font-semibold text-black mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-black/60 text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
