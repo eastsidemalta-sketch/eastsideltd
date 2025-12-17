@@ -2,27 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search, Globe, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroImage from '@/assets/hero-homepage.jpg';
+import heroServicesImage from '@/assets/hero-services-collage.jpg';
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
-
-  const mainServices = [
-    {
-      icon: Globe,
-      title: language === 'it' ? 'Realizzazione Siti' : 'Website Development',
-      description: language === 'it' 
-        ? 'Con la piattaforma Webixxo possiamo creare dei siti e aggiungere tutte le funzioni possibili sulla base delle esigenze dei clienti.'
-        : 'With the Webixxo platform we can create websites and add all possible features based on customer needs.'
-    },
-    {
-      icon: TrendingUp,
-      title: 'Performance Marketing',
-      description: language === 'it'
-        ? 'Specializzati in strategie di acquisizione multi-canale. Trasformiamo ogni touchpoint in un\'opportunità di crescita per il tuo business.'
-        : 'Specialized in multi-channel acquisition strategies. We transform every touchpoint into a growth opportunity for your business.'
-    }
-  ];
 
   const services = [
     {
@@ -78,64 +61,78 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Image */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroImage} 
-            alt="Digital Marketing & Web Development" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/40" />
-        </div>
-
-        <div className="premium-container w-full py-20 relative z-10">
-          <div className="max-w-3xl">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6 animate-fade-in">
-              {t('heroLabel')}
-            </p>
-            <h1 className="premium-heading text-foreground mb-8">
-              {t('heroTitle')}
-              <br />
-              <span className="text-muted-foreground">{t('heroSubtitle')}</span>
-            </h1>
-            <p className="premium-subheading mb-12">
-              {t('heroDescription')}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contatti" className="premium-button group">
-                {t('startNow')}
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link to="/servizi" className="premium-button-outline">
-                {t('ourServices')}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Services Highlight */}
-      <section className="py-24 bg-background">
-        <div className="premium-container">
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
-            {mainServices.map((service, index) => (
-              <div 
-                key={index} 
-                className="group p-8 lg:p-12 border border-border hover:border-primary/50 transition-all duration-300 bg-card"
-              >
-                <div className="w-14 h-14 border border-primary/30 flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors">
-                  <service.icon className="w-7 h-7 text-primary" />
+      {/* Hero Section - Text Left, Image Right */}
+      <section className="min-h-[90vh] flex items-center bg-background">
+        <div className="premium-container w-full py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left Side - Text Content */}
+            <div className="order-2 lg:order-1">
+              <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6 animate-fade-in">
+                {t('heroLabel')}
+              </p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-8 leading-tight">
+                {t('heroTitle')}
+              </h1>
+              
+              {/* Main Services Description */}
+              <div className="space-y-8 mb-10">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
+                    <Globe className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-display font-semibold mb-2">
+                      {language === 'it' ? 'Realizzazione Siti' : 'Website Development'}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {language === 'it' 
+                        ? 'Con la piattaforma Webixxo possiamo creare dei siti e aggiungere tutte le funzioni possibili sulla base delle esigenze dei clienti.'
+                        : 'With the Webixxo platform we can create websites and add all possible features based on customer needs.'}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-2xl lg:text-3xl font-display font-semibold mb-4">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  {service.description}
-                </p>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
+                    <TrendingUp className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-display font-semibold mb-2">
+                      Performance Marketing
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {language === 'it'
+                        ? "Specializzati in strategie di acquisizione multi-canale. Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business."
+                        : 'Specialized in multi-channel acquisition strategies. We transform every touchpoint into a growth opportunity for your business.'}
+                    </p>
+                  </div>
+                </div>
               </div>
-            ))}
+
+              <div className="flex flex-wrap gap-4">
+                <Link to="/contatti" className="premium-button group">
+                  {t('startNow')}
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link to="/servizi" className="premium-button-outline">
+                  {t('ourServices')}
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Side - Image */}
+            <div className="order-1 lg:order-2">
+              <div className="relative">
+                <img 
+                  src={heroServicesImage} 
+                  alt="Digital Marketing Services - Taboola, MGID, Outbrain, Facebook, Google" 
+                  className="w-full h-auto rounded-lg shadow-2xl"
+                />
+                {/* Decorative elements */}
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/10 -z-10 rounded-lg" />
+                <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/5 -z-10 rounded-lg" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
