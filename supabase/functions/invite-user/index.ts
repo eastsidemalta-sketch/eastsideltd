@@ -40,16 +40,16 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Check if requesting user is super_admin
+    // Check if requesting user is admin or super_admin
     const { data: roleData } = await supabaseAdmin
       .from('user_roles')
       .select('role')
       .eq('user_id', requestingUser.id)
       .single();
 
-    if (roleData?.role !== 'super_admin') {
+    if (roleData?.role !== 'super_admin' && roleData?.role !== 'admin') {
       return new Response(
-        JSON.stringify({ error: 'Only super admins can invite users' }),
+        JSON.stringify({ error: 'Only admins can invite users' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -88,6 +88,19 @@ Deno.serve(async (req) => {
         JSON.stringify({ error: createError.message }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
+    }
+
+    // Manually create profile (in case trigger doesn't fire with admin API)
+    const { error: profileError } = await supabaseAdmin
+      .from('profiles')
+      .upsert({ 
+        id: newUser.user.id, 
+        email: email,
+        full_name: fullName || null
+      }, { onConflict: 'id' });
+
+    if (profileError) {
+      console.error('Error creating profile:', profileError);
     }
 
     // Assign role to the new user
