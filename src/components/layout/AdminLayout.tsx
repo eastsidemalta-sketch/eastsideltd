@@ -13,7 +13,9 @@ import {
   ChevronRight,
   Globe,
   ExternalLink,
-  Palette
+  Palette,
+  PanelTop,
+  PanelBottom
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -84,6 +86,16 @@ export const AdminLayout: React.FC = () => {
   // Templates - accessible to admin, super_admin
   if (isAdmin) {
     navItems.push({ icon: <Palette className="w-5 h-5" />, label: 'Template', path: '/admin/template' });
+  }
+
+  // Header - accessible to admin, super_admin
+  if (isAdmin) {
+    navItems.push({ icon: <PanelTop className="w-5 h-5" />, label: 'Header', path: '/admin/header' });
+  }
+
+  // Footer - accessible to admin, super_admin
+  if (isAdmin) {
+    navItems.push({ icon: <PanelBottom className="w-5 h-5" />, label: 'Footer', path: '/admin/footer' });
   }
 
   const handleSignOut = async () => {

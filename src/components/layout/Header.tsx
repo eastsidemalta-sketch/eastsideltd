@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Language } from '@/i18n/translations';
+import { supabase } from '@/integrations/supabase/client';
 import logoEastside from '@/assets/logo-eastside.jpg';
 import 'flag-icons/css/flag-icons.min.css';
 
@@ -20,12 +21,49 @@ const languageFlags: Record<Language, { code: string; name: string }> = {
   es: { code: 'es', name: 'Español' },
 };
 
+interface HeaderSettings {
+  show_language_selector: boolean;
+  logo_url: string | null;
+}
+
+interface MenuItem {
+  id: string;
+  label_it: string;
+  label_en: string | null;
+  label_fr: string | null;
+  label_es: string | null;
+  url: string;
+  display_order: number;
+  is_visible: boolean;
+}
+
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const { t, language, setLanguage, availableLanguages } = useLanguage();
+  const [settings, setSettings] = useState<HeaderSettings | null>(null);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
 
-  const navLinks = [
+  useEffect(() => {
+    const fetchData = async () => {
+      const [settingsRes, itemsRes] = await Promise.all([
+        supabase.from('header_settings').select('*').single(),
+        supabase.from('header_menu_items').select('*').eq('is_visible', true).order('display_order')
+      ]);
+
+      if (settingsRes.data) setSettings(settingsRes.data);
+      if (itemsRes.data) setMenuItems(itemsRes.data);
+    };
+    fetchData();
+  }, []);
+
+  const navLinks = menuItems.map(item => ({
+    href: item.url,
+    label: (item[`label_${language}` as keyof MenuItem] as string) || item.label_it
+  }));
+
+  // Fallback to hardcoded links if no menu items loaded
+  const fallbackLinks = [
     { href: '/', label: t('home') },
     { href: '/sviluppo-web', label: t('webDevelopment') },
     { href: '/marketing-digitale', label: t('digitalMarketing') },
@@ -33,18 +71,21 @@ export const Header: React.FC = () => {
     { href: '/contatti', label: t('contact') },
   ];
 
+  const displayLinks = navLinks.length > 0 ? navLinks : fallbackLinks;
+  const showLanguageSelector = settings?.show_language_selector ?? true;
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="premium-container">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logoEastside} alt="East Side" className="h-20 w-auto" />
+            <img src={settings?.logo_url || logoEastside} alt="East Side" className="h-20 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {displayLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
@@ -62,25 +103,27 @@ export const Header: React.FC = () => {
           {/* Actions */}
           <div className="flex items-center gap-4">
             {/* Language Switcher */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="px-2 hover:bg-muted">
-                  <span className={`fi fi-${languageFlags[language].code} text-lg rounded-full overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-[160px] bg-background border border-border shadow-lg">
-                {availableLanguages.map((lang) => (
-                  <DropdownMenuItem
-                    key={lang}
-                    onClick={() => setLanguage(lang)}
-                    className={`font-medium flex items-center gap-3 cursor-pointer ${language === lang ? 'text-primary bg-primary/5' : ''}`}
-                  >
-                    <span className={`fi fi-${languageFlags[lang].code} overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
-                    <span>{languageFlags[lang].name}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            {showLanguageSelector && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="px-2 hover:bg-muted">
+                    <span className={`fi fi-${languageFlags[language].code} text-lg rounded-full overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-[160px] bg-background border border-border shadow-lg">
+                  {availableLanguages.map((lang) => (
+                    <DropdownMenuItem
+                      key={lang}
+                      onClick={() => setLanguage(lang)}
+                      className={`font-medium flex items-center gap-3 cursor-pointer ${language === lang ? 'text-primary bg-primary/5' : ''}`}
+                    >
+                      <span className={`fi fi-${languageFlags[lang].code} overflow-hidden`} style={{ width: '24px', height: '18px', borderRadius: '9px' }}></span>
+                      <span>{languageFlags[lang].name}</span>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
 
             {/* Mobile Menu Button */}
             <button
@@ -97,7 +140,7 @@ export const Header: React.FC = () => {
         {isOpen && (
           <div className="md:hidden py-6 border-t border-border">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+              {displayLinks.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}

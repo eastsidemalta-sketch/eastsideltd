@@ -131,6 +131,191 @@ export type Database = {
         }
         Relationships: []
       }
+      footer_columns: {
+        Row: {
+          column_number: number
+          content_type: string
+          created_at: string
+          id: string
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          title_it: string | null
+          updated_at: string
+        }
+        Insert: {
+          column_number: number
+          content_type?: string
+          created_at?: string
+          id?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          title_it?: string | null
+          updated_at?: string
+        }
+        Update: {
+          column_number?: number
+          content_type?: string
+          created_at?: string
+          id?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          title_it?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      footer_links: {
+        Row: {
+          column_id: string | null
+          created_at: string
+          display_order: number | null
+          id: string
+          is_visible: boolean | null
+          label_en: string | null
+          label_es: string | null
+          label_fr: string | null
+          label_it: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          column_id?: string | null
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_visible?: boolean | null
+          label_en?: string | null
+          label_es?: string | null
+          label_fr?: string | null
+          label_it: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          column_id?: string | null
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_visible?: boolean | null
+          label_en?: string | null
+          label_es?: string | null
+          label_fr?: string | null
+          label_it?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "footer_links_column_id_fkey"
+            columns: ["column_id"]
+            isOneToOne: false
+            referencedRelation: "footer_columns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      footer_settings: {
+        Row: {
+          columns_count: number | null
+          copyright_text_en: string | null
+          copyright_text_es: string | null
+          copyright_text_fr: string | null
+          copyright_text_it: string | null
+          created_at: string
+          id: string
+          show_social_links: boolean | null
+          updated_at: string
+        }
+        Insert: {
+          columns_count?: number | null
+          copyright_text_en?: string | null
+          copyright_text_es?: string | null
+          copyright_text_fr?: string | null
+          copyright_text_it?: string | null
+          created_at?: string
+          id?: string
+          show_social_links?: boolean | null
+          updated_at?: string
+        }
+        Update: {
+          columns_count?: number | null
+          copyright_text_en?: string | null
+          copyright_text_es?: string | null
+          copyright_text_fr?: string | null
+          copyright_text_it?: string | null
+          created_at?: string
+          id?: string
+          show_social_links?: boolean | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      header_menu_items: {
+        Row: {
+          created_at: string
+          display_order: number | null
+          id: string
+          is_visible: boolean | null
+          label_en: string | null
+          label_es: string | null
+          label_fr: string | null
+          label_it: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_visible?: boolean | null
+          label_en?: string | null
+          label_es?: string | null
+          label_fr?: string | null
+          label_it: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_visible?: boolean | null
+          label_en?: string | null
+          label_es?: string | null
+          label_fr?: string | null
+          label_it?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      header_settings: {
+        Row: {
+          created_at: string
+          id: string
+          logo_url: string | null
+          show_language_selector: boolean | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          show_language_selector?: boolean | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          show_language_selector?: boolean | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           created_at: string
