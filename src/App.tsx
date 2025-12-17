@@ -51,6 +51,35 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   return <>{children}</>;
 };
 
+// Role-based route protection
+const RoleProtectedRoute: React.FC<{ 
+  children: React.ReactNode; 
+  allowedRoles: string[];
+}> = ({ children, allowedRoles }) => {
+  const { userRole, loading, isAdmin } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-muted-foreground">Caricamento...</div>
+      </div>
+    );
+  }
+  
+  // Super admin and admin have access to everything
+  if (isAdmin) {
+    return <>{children}</>;
+  }
+  
+  // Check if user's role is in the allowed roles
+  if (userRole && allowedRoles.includes(userRole)) {
+    return <>{children}</>;
+  }
+  
+  // Redirect to dashboard if not authorized
+  return <Navigate to="/admin" replace />;
+};
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -71,12 +100,18 @@ const AppRoutes = () => {
       {/* Admin Routes */}
       <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
         <Route index element={<AdminDashboard />} />
-        <Route path="impostazioni" element={<AdminSettings />} />
-        <Route path="account" element={<AdminAccounts />} />
-        <Route path="pagine" element={<AdminPages />} />
+        {/* Contacts - accessible to all roles */}
         <Route path="contatti" element={<AdminContacts />} />
-        <Route path="contatti/impostazioni" element={<AdminContactSettings />} />
-        <Route path="social" element={<AdminSocial />} />
+        <Route path="contatti/impostazioni" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminContactSettings /></RoleProtectedRoute>} />
+        {/* Pages - accessible to editor, admin, super_admin */}
+        <Route path="pagine" element={<RoleProtectedRoute allowedRoles={['editor', 'admin', 'super_admin']}><AdminPages /></RoleProtectedRoute>} />
+        {/* Settings - accessible to admin, super_admin */}
+        <Route path="impostazioni" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminSettings /></RoleProtectedRoute>} />
+        {/* Accounts - accessible to admin, super_admin */}
+        <Route path="account" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminAccounts /></RoleProtectedRoute>} />
+        {/* Social - accessible to admin, super_admin */}
+        <Route path="social" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminSocial /></RoleProtectedRoute>} />
+        {/* Profile - accessible to all */}
         <Route path="profilo" element={<AdminProfile />} />
       </Route>
       

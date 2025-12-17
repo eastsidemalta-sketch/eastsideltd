@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 import { it, enUS, fr, es } from 'date-fns/locale';
@@ -27,6 +28,7 @@ const locales = { it, en: enUS, fr, es };
 const AdminContacts: React.FC = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
+  const { isAdmin } = useAuth();
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedSubmission, setSelectedSubmission] = useState<ContactSubmission | null>(null);
@@ -129,12 +131,14 @@ const AdminContacts: React.FC = () => {
             </Badge>
           )}
         </div>
-        <Link to="/admin/contatti/impostazioni">
-          <Button variant="outline" className="gap-2">
-            <Settings className="w-4 h-4" />
-            {language === 'it' ? 'Impostazioni Form' : 'Form Settings'}
-          </Button>
-        </Link>
+        {isAdmin && (
+          <Link to="/admin/contatti/impostazioni">
+            <Button variant="outline" className="gap-2">
+              <Settings className="w-4 h-4" />
+              {language === 'it' ? 'Impostazioni Form' : 'Form Settings'}
+            </Button>
+          </Link>
+        )}
       </div>
 
       {/* Search */}
