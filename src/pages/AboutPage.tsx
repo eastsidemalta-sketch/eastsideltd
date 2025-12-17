@@ -43,7 +43,7 @@ const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 pt-[68px] md:pt-[160px] pb-16 md:pb-24">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[160px] pb-16 md:pb-24">
           {/* Header */}
           <div className="mb-20 animate-fade-in">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">

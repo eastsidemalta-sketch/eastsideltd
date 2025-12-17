@@ -273,7 +273,7 @@ const DynamicPage: React.FC = () => {
   if (loading) {
     return (
       <div className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="animate-pulse space-y-4 max-w-4xl mx-auto">
             <div className="h-10 bg-muted rounded w-3/4"></div>
             <div className="h-4 bg-muted rounded w-1/4"></div>
@@ -292,7 +292,7 @@ const DynamicPage: React.FC = () => {
   if (notFound || !page) {
     return (
       <div className="py-20">
-        <div className="container mx-auto px-4 text-center">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto text-center">
           <h1 className="text-4xl font-display font-bold text-foreground mb-4">
             {language === 'it' ? 'Pagina non trovata' :
              language === 'en' ? 'Page not found' :
@@ -332,7 +332,7 @@ const DynamicPage: React.FC = () => {
       </Helmet>
 
       <article className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="max-w-4xl mx-auto">
             {/* Back button */}
             <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8">

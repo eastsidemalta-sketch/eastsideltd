@@ -210,7 +210,7 @@ const ContactPage: React.FC = () => {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative bg-white -mt-[80px] md:-mt-20">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 pt-[68px] md:pt-[128px] pb-16 lg:pb-24">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[128px] pb-16 lg:pb-24">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-8 leading-tight">
               {content.title}
@@ -224,7 +224,7 @@ const ContactPage: React.FC = () => {
 
       {/* Contact Section */}
       <section className="pb-32">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-16">
             {/* Contact Info */}
             <div className="space-y-10">
