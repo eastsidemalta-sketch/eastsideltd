@@ -42,15 +42,15 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
+                className={`text-[11px] font-medium tracking-[0.15em] uppercase transition-colors hover:text-red-600 ${
                   location.pathname === link.href 
-                    ? 'text-primary' 
-                    : 'text-foreground'
+                    ? 'text-red-600' 
+                    : 'text-black'
                 }`}
               >
                 {link.label}
