@@ -92,10 +92,12 @@ const WebDevelopmentPage: React.FC = () => {
       <section className="py-6 md:py-10 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
-            <div className="w-12 h-[2px] bg-red-600 mb-6" />
-            <h2 className="font-serif text-3xl md:text-4xl text-black">
-              {language === 'it' ? 'I nostri servizi' : 'Our services'}
+            <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
+              {language === 'it' ? 'Strategie che funzionano' : 'Strategies that work'}
             </h2>
+            <p className="text-black/70 text-lg">
+              {language === 'it' ? 'Tutto ciò che serve per far crescere il tuo brand online' : 'Everything you need to grow your brand online'}
+            </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
