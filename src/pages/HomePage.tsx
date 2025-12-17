@@ -62,7 +62,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section - Vesper Fashion Blog Style */}
-      <section className="relative min-h-[80vh] flex items-center bg-white -mt-10 md:-mt-6">
+      <section className="relative min-h-[80vh] flex items-center bg-white -mt-14 md:-mt-10">
         {/* Grid layout for editorial feel */}
         <div className="w-full">
           <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
