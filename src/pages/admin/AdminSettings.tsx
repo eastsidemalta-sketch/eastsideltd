@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Globe, Clock, Languages } from 'lucide-react';
+import { Save, Globe, Clock, Languages, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -41,6 +43,11 @@ interface SiteSettings {
   timezone: string;
   active_languages: SiteLanguage[];
   default_language: SiteLanguage;
+  maintenance_mode: boolean;
+  maintenance_message_it: string | null;
+  maintenance_message_en: string | null;
+  maintenance_message_fr: string | null;
+  maintenance_message_es: string | null;
 }
 
 const AdminSettings: React.FC = () => {
@@ -69,7 +76,12 @@ const AdminSettings: React.FC = () => {
         setSettings({
           ...data,
           active_languages: data.active_languages || ['it'],
-          default_language: data.default_language || 'it'
+          default_language: data.default_language || 'it',
+          maintenance_mode: data.maintenance_mode || false,
+          maintenance_message_it: data.maintenance_message_it || '',
+          maintenance_message_en: data.maintenance_message_en || '',
+          maintenance_message_fr: data.maintenance_message_fr || '',
+          maintenance_message_es: data.maintenance_message_es || ''
         });
       }
     } catch (error) {
@@ -103,7 +115,12 @@ const AdminSettings: React.FC = () => {
           admin_url_slug: settings.admin_url_slug,
           timezone: settings.timezone,
           active_languages: settings.active_languages,
-          default_language: settings.default_language
+          default_language: settings.default_language,
+          maintenance_mode: settings.maintenance_mode,
+          maintenance_message_it: settings.maintenance_message_it,
+          maintenance_message_en: settings.maintenance_message_en,
+          maintenance_message_fr: settings.maintenance_message_fr,
+          maintenance_message_es: settings.maintenance_message_es
         })
         .eq('id', settings.id);
 
@@ -295,6 +312,98 @@ const AdminSettings: React.FC = () => {
                   ))}
               </SelectContent>
             </Select>
+          </div>
+        </div>
+
+        {/* Maintenance Mode */}
+        <div className="card-elevated p-6">
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Wrench className="w-5 h-5 text-primary" />
+            {language === 'it' ? 'Modalità Manutenzione' : 
+             language === 'fr' ? 'Mode Maintenance' :
+             language === 'es' ? 'Modo Mantenimiento' : 'Maintenance Mode'}
+          </h2>
+          
+          <div className="flex items-center justify-between mb-6 p-4 rounded-lg border border-border">
+            <div>
+              <Label className="text-base font-medium">
+                {language === 'it' ? 'Attiva modalità manutenzione' : 
+                 language === 'fr' ? 'Activer le mode maintenance' :
+                 language === 'es' ? 'Activar modo mantenimiento' : 'Enable maintenance mode'}
+              </Label>
+              <p className="text-sm text-muted-foreground mt-1">
+                {language === 'it' ? 'Il sito sarà accessibile solo agli amministratori' : 
+                 language === 'fr' ? 'Le site sera accessible uniquement aux administrateurs' :
+                 language === 'es' ? 'El sitio solo será accesible para administradores' : 'The site will only be accessible to administrators'}
+              </p>
+            </div>
+            <Switch
+              checked={settings.maintenance_mode}
+              onCheckedChange={(checked) => setSettings({ ...settings, maintenance_mode: checked })}
+            />
+          </div>
+
+          <div className="space-y-4">
+            <Label className="text-base font-medium">
+              {language === 'it' ? 'Messaggi di manutenzione' : 
+               language === 'fr' ? 'Messages de maintenance' :
+               language === 'es' ? 'Mensajes de mantenimiento' : 'Maintenance messages'}
+            </Label>
+            
+            <div className="grid gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="msg-it" className="text-sm flex items-center gap-2">
+                  <span className="fi fi-it rounded" style={{ width: '20px', height: '14px' }}></span>
+                  Italiano
+                </Label>
+                <Textarea
+                  id="msg-it"
+                  value={settings.maintenance_message_it || ''}
+                  onChange={(e) => setSettings({ ...settings, maintenance_message_it: e.target.value })}
+                  rows={2}
+                  className="input-styled"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="msg-en" className="text-sm flex items-center gap-2">
+                  <span className="fi fi-gb rounded" style={{ width: '20px', height: '14px' }}></span>
+                  English
+                </Label>
+                <Textarea
+                  id="msg-en"
+                  value={settings.maintenance_message_en || ''}
+                  onChange={(e) => setSettings({ ...settings, maintenance_message_en: e.target.value })}
+                  rows={2}
+                  className="input-styled"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="msg-fr" className="text-sm flex items-center gap-2">
+                  <span className="fi fi-fr rounded" style={{ width: '20px', height: '14px' }}></span>
+                  Français
+                </Label>
+                <Textarea
+                  id="msg-fr"
+                  value={settings.maintenance_message_fr || ''}
+                  onChange={(e) => setSettings({ ...settings, maintenance_message_fr: e.target.value })}
+                  rows={2}
+                  className="input-styled"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="msg-es" className="text-sm flex items-center gap-2">
+                  <span className="fi fi-es rounded" style={{ width: '20px', height: '14px' }}></span>
+                  Español
+                </Label>
+                <Textarea
+                  id="msg-es"
+                  value={settings.maintenance_message_es || ''}
+                  onChange={(e) => setSettings({ ...settings, maintenance_message_es: e.target.value })}
+                  rows={2}
+                  className="input-styled"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

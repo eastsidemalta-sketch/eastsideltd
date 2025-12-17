@@ -456,6 +456,11 @@ export type Database = {
           created_at: string
           default_language: Database["public"]["Enums"]["site_language"]
           id: string
+          maintenance_message_en: string | null
+          maintenance_message_es: string | null
+          maintenance_message_fr: string | null
+          maintenance_message_it: string | null
+          maintenance_mode: boolean | null
           site_logo_url: string | null
           site_name: string
           timezone: string
@@ -468,6 +473,11 @@ export type Database = {
           created_at?: string
           default_language?: Database["public"]["Enums"]["site_language"]
           id?: string
+          maintenance_message_en?: string | null
+          maintenance_message_es?: string | null
+          maintenance_message_fr?: string | null
+          maintenance_message_it?: string | null
+          maintenance_mode?: boolean | null
           site_logo_url?: string | null
           site_name?: string
           timezone?: string
@@ -480,6 +490,11 @@ export type Database = {
           created_at?: string
           default_language?: Database["public"]["Enums"]["site_language"]
           id?: string
+          maintenance_message_en?: string | null
+          maintenance_message_es?: string | null
+          maintenance_message_fr?: string | null
+          maintenance_message_it?: string | null
+          maintenance_mode?: boolean | null
           site_logo_url?: string | null
           site_name?: string
           timezone?: string
