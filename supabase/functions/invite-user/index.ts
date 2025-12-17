@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
       );
     }
 
-    const { email, fullName, role } = await req.json();
+    const { email, firstName, lastName, role } = await req.json();
 
     if (!email || !role) {
       return new Response(
@@ -76,11 +76,12 @@ Deno.serve(async (req) => {
     const tempPassword = crypto.randomUUID().slice(0, 12) + 'Aa1!';
 
     // Create the user
+    const fullName = [firstName, lastName].filter(Boolean).join(' ') || null;
     const { data: newUser, error: createError } = await supabaseAdmin.auth.admin.createUser({
       email,
       password: tempPassword,
       email_confirm: true,
-      user_metadata: { full_name: fullName }
+      user_metadata: { full_name: fullName, first_name: firstName, last_name: lastName }
     });
 
     if (createError) {
@@ -96,7 +97,9 @@ Deno.serve(async (req) => {
       .upsert({ 
         id: newUser.user.id, 
         email: email,
-        full_name: fullName || null
+        full_name: fullName,
+        first_name: firstName || null,
+        last_name: lastName || null
       }, { onConflict: 'id' });
 
     if (profileError) {

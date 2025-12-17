@@ -14,7 +14,8 @@ import { supabase } from '@/integrations/supabase/client';
 interface UserWithRole {
   id: string;
   email: string;
-  full_name: string | null;
+  first_name: string | null;
+  last_name: string | null;
   role: string | null;
   created_at: string;
 }
@@ -33,8 +34,10 @@ const translations = {
     userCreatedSuccess: 'Utente creato con successo!',
     sharePassword: 'Condividi questa password temporanea con l\'utente. Dovrà cambiarla al primo accesso.',
     close: 'Chiudi',
-    fullName: 'Nome completo',
-    namePlaceholder: 'Mario Rossi',
+    firstName: 'Nome',
+    lastName: 'Cognome',
+    firstNamePlaceholder: 'Mario',
+    lastNamePlaceholder: 'Rossi',
     emailPlaceholder: 'email@esempio.com',
     role: 'Ruolo',
     createUser: 'Crea Utente',
@@ -69,8 +72,10 @@ const translations = {
     userCreatedSuccess: 'User created successfully!',
     sharePassword: 'Share this temporary password with the user. They should change it on first login.',
     close: 'Close',
-    fullName: 'Full name',
-    namePlaceholder: 'John Doe',
+    firstName: 'First name',
+    lastName: 'Last name',
+    firstNamePlaceholder: 'John',
+    lastNamePlaceholder: 'Doe',
     emailPlaceholder: 'email@example.com',
     role: 'Role',
     createUser: 'Create User',
@@ -105,8 +110,10 @@ const translations = {
     userCreatedSuccess: 'Utilisateur créé avec succès !',
     sharePassword: 'Partagez ce mot de passe temporaire avec l\'utilisateur. Il devra le changer lors de sa première connexion.',
     close: 'Fermer',
-    fullName: 'Nom complet',
-    namePlaceholder: 'Jean Dupont',
+    firstName: 'Prénom',
+    lastName: 'Nom',
+    firstNamePlaceholder: 'Jean',
+    lastNamePlaceholder: 'Dupont',
     emailPlaceholder: 'email@exemple.fr',
     role: 'Rôle',
     createUser: 'Créer l\'utilisateur',
@@ -141,8 +148,10 @@ const translations = {
     userCreatedSuccess: '¡Usuario creado con éxito!',
     sharePassword: 'Comparte esta contraseña temporal con el usuario. Deberá cambiarla en su primer inicio de sesión.',
     close: 'Cerrar',
-    fullName: 'Nombre completo',
-    namePlaceholder: 'Juan García',
+    firstName: 'Nombre',
+    lastName: 'Apellido',
+    firstNamePlaceholder: 'Juan',
+    lastNamePlaceholder: 'García',
     emailPlaceholder: 'email@ejemplo.es',
     role: 'Rol',
     createUser: 'Crear Usuario',
@@ -187,7 +196,8 @@ const AdminAccounts: React.FC = () => {
   
   // New user form state
   const [newUserEmail, setNewUserEmail] = useState('');
-  const [newUserName, setNewUserName] = useState('');
+  const [newUserFirstName, setNewUserFirstName] = useState('');
+  const [newUserLastName, setNewUserLastName] = useState('');
   const [newUserRole, setNewUserRole] = useState<string>('viewer');
   const [creating, setCreating] = useState(false);
   const [createdPassword, setCreatedPassword] = useState<string | null>(null);
@@ -212,7 +222,7 @@ const AdminAccounts: React.FC = () => {
     try {
       const { data: profiles, error: profilesError } = await supabase
         .from('profiles')
-        .select('id, email, full_name, created_at');
+        .select('id, email, first_name, last_name, created_at');
 
       if (profilesError) throw profilesError;
 
@@ -248,7 +258,8 @@ const AdminAccounts: React.FC = () => {
       const { data, error } = await supabase.functions.invoke('invite-user', {
         body: {
           email: newUserEmail,
-          fullName: newUserName,
+          firstName: newUserFirstName,
+          lastName: newUserLastName,
           role: newUserRole
         }
       });
@@ -282,7 +293,8 @@ const AdminAccounts: React.FC = () => {
   const handleCloseCreateDialog = () => {
     setCreateDialogOpen(false);
     setNewUserEmail('');
-    setNewUserName('');
+    setNewUserFirstName('');
+    setNewUserLastName('');
     setNewUserRole('viewer');
     setCreatedPassword(null);
     setShowPassword(false);
@@ -414,10 +426,11 @@ const AdminAccounts: React.FC = () => {
 
   const handleImpersonate = (user: UserWithRole) => {
     if (realUserRole === 'super_admin' && user.role) {
+      const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ') || null;
       startImpersonation({
         id: user.id,
         email: user.email,
-        full_name: user.full_name,
+        full_name: fullName,
         role: user.role
       });
       toast({
@@ -494,15 +507,27 @@ const AdminAccounts: React.FC = () => {
                       className="input-styled"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="newName">{tr('fullName')}</Label>
-                    <Input
-                      id="newName"
-                      value={newUserName}
-                      onChange={(e) => setNewUserName(e.target.value)}
-                      placeholder={tr('namePlaceholder')}
-                      className="input-styled"
-                    />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="newFirstName">{tr('firstName')}</Label>
+                      <Input
+                        id="newFirstName"
+                        value={newUserFirstName}
+                        onChange={(e) => setNewUserFirstName(e.target.value)}
+                        placeholder={tr('firstNamePlaceholder')}
+                        className="input-styled"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="newLastName">{tr('lastName')}</Label>
+                      <Input
+                        id="newLastName"
+                        value={newUserLastName}
+                        onChange={(e) => setNewUserLastName(e.target.value)}
+                        placeholder={tr('lastNamePlaceholder')}
+                        className="input-styled"
+                      />
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <Label>{tr('role')} *</Label>
@@ -567,7 +592,7 @@ const AdminAccounts: React.FC = () => {
                         <User className="w-4 h-4 text-primary" />
                       </div>
                       <span className="font-medium text-foreground">
-                        {user.full_name || tr('noName')}
+                        {[user.first_name, user.last_name].filter(Boolean).join(' ') || tr('noName')}
                       </span>
                     </div>
                   </td>

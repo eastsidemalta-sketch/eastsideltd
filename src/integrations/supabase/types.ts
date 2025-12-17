@@ -417,8 +417,10 @@ export type Database = {
           avatar_url: string | null
           created_at: string
           email: string
+          first_name: string | null
           full_name: string | null
           id: string
+          last_name: string | null
           preferred_language:
             | Database["public"]["Enums"]["site_language"]
             | null
@@ -428,8 +430,10 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string
           email: string
+          first_name?: string | null
           full_name?: string | null
           id: string
+          last_name?: string | null
           preferred_language?:
             | Database["public"]["Enums"]["site_language"]
             | null
@@ -439,8 +443,10 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string
           email?: string
+          first_name?: string | null
           full_name?: string | null
           id?: string
+          last_name?: string | null
           preferred_language?:
             | Database["public"]["Enums"]["site_language"]
             | null
