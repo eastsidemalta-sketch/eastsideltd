@@ -1,7 +1,7 @@
 import React from 'react';
 import { Users, Target, Award, Heart } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-
+import logoEastside from '@/assets/logo-eastside-main.jpg';
 const AboutPage: React.FC = () => {
   const { language } = useLanguage();
 
@@ -85,7 +85,12 @@ const AboutPage: React.FC = () => {
             </div>
           </div>
           <div className="order-1 lg:order-2">
-            <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center border border-gray-200">
+            <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-50 flex flex-col items-center justify-center border border-gray-200 p-8">
+              <img 
+                src={logoEastside} 
+                alt="EastSide Logo" 
+                className="h-16 md:h-20 object-contain mb-6"
+              />
               <div className="text-center">
                 <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
                 <p className="text-muted-foreground mt-4 text-sm uppercase tracking-widest font-medium">
