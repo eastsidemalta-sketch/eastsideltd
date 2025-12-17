@@ -55,8 +55,8 @@ const DigitalMarketingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-white -mt-[80px] md:-mt-16">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pb-16 md:pb-24">
+      <section className="relative bg-white -mt-[80px] md:-mt-20">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto pt-[68px] md:pt-[84px] pb-16 md:pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="w-16 h-[2px] bg-red-600 mb-2" />
