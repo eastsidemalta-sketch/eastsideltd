@@ -120,20 +120,20 @@ const WebDevelopmentPage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-32 bg-black text-white">
+      <section className="py-20 md:py-32 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
           <div className="w-12 h-[2px] bg-red-600 mx-auto mb-8" />
-          <h2 className="font-serif text-3xl md:text-4xl mb-6">
+          <h2 className="font-serif text-3xl md:text-4xl text-black mb-6">
             {language === 'it' ? 'Hai un progetto in mente?' : 'Have a project in mind?'}
           </h2>
-          <p className="text-white/60 mb-10 max-w-xl mx-auto">
+          <p className="text-black/60 mb-10 max-w-xl mx-auto">
             {language === 'it'
               ? 'Raccontaci la tua idea e insieme troveremo la soluzione migliore per realizzarla.'
               : 'Tell us your idea and together we\'ll find the best solution to make it happen.'}
           </p>
           <Link 
             to="/contatti" 
-            className="inline-flex items-center px-10 py-4 bg-red-600 text-white font-medium text-sm tracking-wider uppercase hover:bg-white hover:text-black transition-colors duration-300 group"
+            className="inline-flex items-center px-10 py-4 bg-red-600 text-white font-medium text-sm tracking-wider uppercase hover:bg-black transition-colors duration-300 group"
           >
             {language === 'it' ? 'Contattaci' : 'Contact us'}
             <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
