@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import heroImage from '@/assets/hero-homepage-grayscale.jpg';
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -103,21 +104,16 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right side - decorative area */}
-            <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-gray-50 to-gray-100 items-center justify-center relative overflow-hidden">
-              {/* Large decorative number */}
-              <span className="font-serif text-[20rem] xl:text-[28rem] font-bold text-black/[0.03] absolute -right-20 -top-20 leading-none select-none">
-                ES
-              </span>
-              {/* Vertical text */}
-              <div className="absolute right-8 top-1/2 -translate-y-1/2">
-                <span className="font-sans text-xs tracking-[0.5em] uppercase text-black/30 writing-mode-vertical transform rotate-180" style={{ writingMode: 'vertical-rl' }}>
-                  East Side Marketing
-                </span>
-              </div>
-              {/* Decorative accent */}
-              <div className="absolute bottom-20 left-20 w-32 h-32 border-2 border-red-600/20" />
-              <div className="absolute bottom-16 left-16 w-32 h-32 bg-red-600/10" />
+            {/* Right side - image area */}
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden">
+              <img 
+                src={heroImage} 
+                alt="Digital marketing agency workspace"
+                className="w-full h-full object-cover min-h-[80vh] grayscale"
+              />
+              {/* Overlay accent */}
+              <div className="absolute bottom-10 left-10 w-24 h-24 border-2 border-red-600/50" />
+              <div className="absolute bottom-6 left-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>

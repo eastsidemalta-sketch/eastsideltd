@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code, Layout, Smartphone, Zap, Shield, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import heroImage from '@/assets/hero-webdev-grayscale.jpg';
 
 const WebDevelopmentPage: React.FC = () => {
   const { language } = useLanguage();
@@ -80,14 +81,15 @@ const WebDevelopmentPage: React.FC = () => {
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-            <div className="hidden lg:block relative">
-              <div className="aspect-square bg-gray-100 relative">
-                <span className="font-serif text-[12rem] font-bold text-black/[0.03] absolute -right-10 top-1/2 -translate-y-1/2 leading-none select-none">
-                  &lt;/&gt;
-                </span>
-                <div className="absolute bottom-10 left-10 w-24 h-24 border-2 border-red-600/30" />
-                <div className="absolute bottom-6 left-6 w-24 h-24 bg-red-600/10" />
-              </div>
+            <div className="hidden lg:block relative overflow-hidden">
+              <img 
+                src={heroImage} 
+                alt="Web development workspace"
+                className="w-full h-full object-cover aspect-square grayscale"
+              />
+              {/* Overlay accent */}
+              <div className="absolute bottom-10 left-10 w-24 h-24 border-2 border-red-600/50" />
+              <div className="absolute bottom-6 left-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>
