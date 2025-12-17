@@ -61,12 +61,12 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section - Vesper Fashion Blog Style */}
-      <section className="relative min-h-[90vh] flex items-center bg-white">
+      <section className="relative min-h-[80vh] flex items-center bg-white -mt-10">
         {/* Grid layout for editorial feel */}
         <div className="w-full">
-          <div className="grid lg:grid-cols-12 gap-0 min-h-[90vh]">
+          <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
             {/* Left content area */}
-            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-2 pb-8 lg:py-0">
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0">
               {/* Top accent line */}
               <div className="w-16 h-[2px] bg-red-600 mb-2 animate-fade-in" />
               
