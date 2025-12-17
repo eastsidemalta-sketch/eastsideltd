@@ -105,7 +105,7 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right side - image area */}
-            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden">
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-20">
               <img 
                 src={heroImage} 
                 alt="Digital marketing agency workspace"
