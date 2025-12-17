@@ -89,7 +89,7 @@ const DigitalMarketingPage: React.FC = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="pt-8 md:pt-12 pb-20 md:pb-32 bg-white">
+      <section className="pt-4 md:pt-6 pb-20 md:pb-32 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-black mb-4">
