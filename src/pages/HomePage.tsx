@@ -219,26 +219,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section - Vesper Style */}
-      <section className="py-24 md:py-32 bg-black text-white relative">
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-red-600" />
-        
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center group">
-                <div className="font-serif text-4xl md:text-5xl lg:text-6xl mb-3 text-white group-hover:text-red-500 transition-colors duration-300">
-                  {stat.value}
-                </div>
-                <div className="text-white/50 font-sans font-light uppercase tracking-[0.2em] text-[10px]">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section - Vesper Style */}
       <section className="py-24 md:py-32 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
