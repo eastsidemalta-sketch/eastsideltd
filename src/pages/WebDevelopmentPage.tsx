@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code, Layout, Smartphone, Zap, Shield, Search } from 'lucide-react';
+import { ArrowRight, Layout, Database, Target, Smartphone, Zap, Shield } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import heroImage from '@/assets/hero-webdev-new.jpg';
 
@@ -16,11 +16,18 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Professional websites that best represent your company and values.'
     },
     {
-      icon: Code,
-      title: language === 'it' ? 'Web Application' : 'Web Applications',
+      icon: Database,
+      title: language === 'it' ? 'CRM' : 'CRM',
       description: language === 'it'
-        ? 'Applicazioni web su misura per automatizzare e ottimizzare i processi aziendali.'
-        : 'Custom web applications to automate and optimize business processes.'
+        ? 'Applicativi per migliorare i tuoi processi aziendali.'
+        : 'Applications to improve your business processes.'
+    },
+    {
+      icon: Target,
+      title: language === 'it' ? 'Landing Page' : 'Landing Pages',
+      description: language === 'it'
+        ? 'Pagine di conversione per campagne marketing.'
+        : 'Conversion pages for marketing campaigns.'
     },
     {
       icon: Smartphone,
@@ -42,13 +49,6 @@ const WebDevelopmentPage: React.FC = () => {
       description: language === 'it'
         ? 'Implementazioni sicure con le migliori pratiche di cybersecurity.'
         : 'Secure implementations with cybersecurity best practices.'
-    },
-    {
-      icon: Search,
-      title: language === 'it' ? 'SEO Tecnico' : 'Technical SEO',
-      description: language === 'it'
-        ? 'Ottimizzazione tecnica per migliorare il posizionamento sui motori di ricerca.'
-        : 'Technical optimization to improve search engine rankings.'
     }
   ];
 
