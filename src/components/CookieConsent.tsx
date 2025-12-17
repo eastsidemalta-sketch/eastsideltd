@@ -251,7 +251,7 @@ export const CookieConsent: React.FC = () => {
 
       {/* Detailed Preferences Dialog */}
       <Dialog open={showDetails} onOpenChange={setShowDetails}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="w-[95vw] max-w-md sm:max-w-lg mx-auto max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Cookie className="w-5 h-5" />
