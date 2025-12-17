@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroImage from '@/assets/hero-marketing-new.jpg';
+import heroImage from '@/assets/hero-marketing-dashboard.jpg';
 
 const DigitalMarketingPage: React.FC = () => {
   const { t, language } = useLanguage();
