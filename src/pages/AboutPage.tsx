@@ -41,17 +41,18 @@ const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="py-20">
-      <div className="container mx-auto px-4">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-6 md:px-12 lg:px-20 py-20">
         {/* Header */}
-        <div className="text-center mb-16 animate-slide-up">
-          <h1 className="text-4xl font-display font-bold text-foreground mb-4">
+        <div className="mb-20 animate-fade-in">
+          <div className="w-16 h-[2px] bg-red-600 mb-6" />
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
             {language === 'it' ? 'Chi Siamo' :
              language === 'en' ? 'About Us' :
              language === 'fr' ? 'À Propos' :
              'Nosotros'}
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl font-light tracking-wide">
             {language === 'it' ? 'Scopri la nostra storia, i nostri valori e la nostra missione.' :
              language === 'en' ? 'Discover our story, values, and mission.' :
              language === 'fr' ? 'Découvrez notre histoire, nos valeurs et notre mission.' :
@@ -60,15 +61,15 @@ const AboutPage: React.FC = () => {
         </div>
 
         {/* Story Section */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
           <div className="order-2 lg:order-1">
-            <h2 className="text-3xl font-display font-bold text-foreground mb-6">
+            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
               {language === 'it' ? 'La Nostra Storia' :
                language === 'en' ? 'Our Story' :
                language === 'fr' ? 'Notre Histoire' :
                'Nuestra Historia'}
             </h2>
-            <div className="space-y-4 text-muted-foreground">
+            <div className="space-y-6 text-muted-foreground font-light leading-relaxed">
               <p>
                 {language === 'it' ? 'Siamo nati con l\'obiettivo di creare soluzioni web innovative e accessibili a tutti. La nostra esperienza nel settore ci permette di offrire prodotti di qualità superiore.' :
                  language === 'en' ? 'We were born with the goal of creating innovative and accessible web solutions. Our industry experience allows us to offer superior quality products.' :
@@ -84,10 +85,10 @@ const AboutPage: React.FC = () => {
             </div>
           </div>
           <div className="order-1 lg:order-2">
-            <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl flex items-center justify-center">
+            <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center border border-gray-200">
               <div className="text-center">
-                <span className="text-6xl font-display font-bold gradient-text">10+</span>
-                <p className="text-muted-foreground mt-2">
+                <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
+                <p className="text-muted-foreground mt-4 text-sm uppercase tracking-widest font-medium">
                   {language === 'it' ? 'Anni di esperienza' :
                    language === 'en' ? 'Years of experience' :
                    language === 'fr' ? 'Années d\'expérience' :
@@ -99,8 +100,9 @@ const AboutPage: React.FC = () => {
         </div>
 
         {/* Values Section */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-display font-bold text-foreground mb-4">
+        <div className="mb-12">
+          <div className="w-12 h-[2px] bg-red-600 mb-6" />
+          <h2 className="text-2xl md:text-3xl font-serif italic text-foreground">
             {language === 'it' ? 'I Nostri Valori' :
              language === 'en' ? 'Our Values' :
              language === 'fr' ? 'Nos Valeurs' :
@@ -108,17 +110,17 @@ const AboutPage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {values.map((value, index) => (
             <div
               key={index}
-              className="card-elevated p-6 text-center"
+              className="p-8 border border-gray-200 hover:border-red-600 transition-colors"
             >
-              <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+              <div className="w-12 h-12 mb-6 border border-gray-300 text-red-600 flex items-center justify-center">
                 {value.icon}
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">{value.title}</h3>
-              <p className="text-sm text-muted-foreground">{value.description}</p>
+              <h3 className="text-lg font-serif italic text-foreground mb-3">{value.title}</h3>
+              <p className="text-sm text-muted-foreground font-light leading-relaxed">{value.description}</p>
             </div>
           ))}
         </div>
