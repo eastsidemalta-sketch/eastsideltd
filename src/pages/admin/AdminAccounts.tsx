@@ -38,7 +38,7 @@ const translations = {
     emailPlaceholder: 'email@esempio.com',
     role: 'Ruolo',
     createUser: 'Crea Utente',
-    superAdminOnly: 'Solo i Super Admin possono gestire i ruoli degli utenti.',
+    superAdminOnly: 'Solo Admin e Super Admin possono gestire gli utenti.',
     user: 'Utente',
     actions: 'Azioni',
     noName: 'Senza nome',
@@ -70,7 +70,7 @@ const translations = {
     emailPlaceholder: 'email@example.com',
     role: 'Role',
     createUser: 'Create User',
-    superAdminOnly: 'Only Super Admins can manage user roles.',
+    superAdminOnly: 'Only Admins and Super Admins can manage users.',
     user: 'User',
     actions: 'Actions',
     noName: 'No name',
@@ -102,7 +102,7 @@ const translations = {
     emailPlaceholder: 'email@exemple.fr',
     role: 'Rôle',
     createUser: 'Créer l\'utilisateur',
-    superAdminOnly: 'Seuls les Super Admins peuvent gérer les rôles des utilisateurs.',
+    superAdminOnly: 'Seuls les Admins et Super Admins peuvent gérer les utilisateurs.',
     user: 'Utilisateur',
     actions: 'Actions',
     noName: 'Sans nom',
@@ -134,7 +134,7 @@ const translations = {
     emailPlaceholder: 'email@ejemplo.es',
     role: 'Rol',
     createUser: 'Crear Usuario',
-    superAdminOnly: 'Solo los Super Admins pueden gestionar los roles de usuarios.',
+    superAdminOnly: 'Solo los Admins y Super Admins pueden gestionar usuarios.',
     user: 'Usuario',
     actions: 'Acciones',
     noName: 'Sin nombre',
@@ -225,7 +225,7 @@ const AdminAccounts: React.FC = () => {
   };
 
   const handleCreateUser = async () => {
-    if (!newUserEmail || !newUserRole || !isSuperAdmin) return;
+    if (!newUserEmail || !newUserRole || !canManageUsers) return;
     setCreating(true);
 
     try {
@@ -290,7 +290,7 @@ const AdminAccounts: React.FC = () => {
   };
 
   const handleUpdateRole = async () => {
-    if (!selectedUser || !isSuperAdmin) return;
+    if (!selectedUser || !canManageUsers) return;
 
     try {
       const { data: existingRole } = await supabase
@@ -330,7 +330,7 @@ const AdminAccounts: React.FC = () => {
   };
 
   const handleDeleteRole = async (userId: string) => {
-    if (!isSuperAdmin) return;
+    if (!canManageUsers) return;
 
     try {
       const { error } = await supabase
@@ -401,7 +401,7 @@ const AdminAccounts: React.FC = () => {
     <div className="animate-fade-in">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-display font-bold text-foreground">{t('accounts')}</h1>
-        {isSuperAdmin && (
+        {canManageUsers && (
           <Dialog open={createDialogOpen} onOpenChange={(open) => {
             if (!open) handleCloseCreateDialog();
             else setCreateDialogOpen(true);
@@ -616,8 +616,8 @@ const AdminAccounts: React.FC = () => {
                           </Dialog>
                         )}
 
-                        {/* Role Management - Only for super_admin */}
-                        {isSuperAdmin && user.role !== 'super_admin' && (
+                        {/* Role Management - Available to admin and super_admin */}
+                        {canManageUsers && user.role !== 'super_admin' && (
                           <>
                             <Dialog open={dialogOpen && selectedUser?.id === user.id} onOpenChange={(open) => {
                               setDialogOpen(open);
