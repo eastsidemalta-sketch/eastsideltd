@@ -23,7 +23,10 @@ const languageFlags: Record<Language, { code: string; name: string }> = {
 
 interface HeaderSettings {
   show_language_selector: boolean;
-  logo_url: string | null;
+}
+
+interface SiteSettings {
+  site_logo_url: string | null;
 }
 
 interface MenuItem {
@@ -42,16 +45,19 @@ export const Header: React.FC = () => {
   const location = useLocation();
   const { t, language, setLanguage, availableLanguages } = useLanguage();
   const [settings, setSettings] = useState<HeaderSettings | null>(null);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      const [settingsRes, itemsRes] = await Promise.all([
-        supabase.from('header_settings').select('*').single(),
+      const [settingsRes, siteSettingsRes, itemsRes] = await Promise.all([
+        supabase.from('header_settings').select('show_language_selector').single(),
+        supabase.from('site_settings').select('site_logo_url').maybeSingle(),
         supabase.from('header_menu_items').select('*').eq('is_visible', true).order('display_order')
       ]);
 
       if (settingsRes.data) setSettings(settingsRes.data);
+      if (siteSettingsRes.data) setSiteSettings(siteSettingsRes.data);
       if (itemsRes.data) setMenuItems(itemsRes.data);
     };
     fetchData();
@@ -80,7 +86,7 @@ export const Header: React.FC = () => {
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={settings?.logo_url || logoEastside} alt="East Side" className="h-20 w-auto" />
+            <img src={siteSettings?.site_logo_url || logoEastside} alt="East Side" className="h-20 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
