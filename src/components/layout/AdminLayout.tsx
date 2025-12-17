@@ -15,7 +15,8 @@ import {
   ExternalLink,
   Palette,
   PanelTop,
-  PanelBottom
+  PanelBottom,
+  UserCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -58,7 +59,7 @@ export const AdminLayout: React.FC = () => {
   const [userFullName, setUserFullName] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const { signOut, user, userRole, isAdmin, isSuperAdmin } = useAuth();
+  const { signOut, user, userRole, isAdmin, isSuperAdmin, isImpersonating, impersonatedUser, stopImpersonation, realUserRole } = useAuth();
   const { t, language, setLanguage, availableLanguages } = useLanguage();
 
   // Fetch user profile to get full_name
@@ -209,11 +210,31 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Impersonation Banner */}
+      {isImpersonating && impersonatedUser && (
+        <div className="fixed top-0 left-0 right-0 z-50 bg-amber-500 text-amber-950 px-4 py-2 flex items-center justify-center gap-4">
+          <UserCheck className="w-5 h-5" />
+          <span className="font-medium">
+            {language === 'it' 
+              ? `Stai visualizzando come: ${impersonatedUser.full_name || impersonatedUser.email} (${impersonatedUser.role})`
+              : `Viewing as: ${impersonatedUser.full_name || impersonatedUser.email} (${impersonatedUser.role})`
+            }
+          </span>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={stopImpersonation}
+            className="bg-amber-100 hover:bg-amber-200 text-amber-950"
+          >
+            {language === 'it' ? 'Esci dalla simulazione' : 'Exit impersonation'}
+          </Button>
+        </div>
+      )}
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col fixed left-0 top-0 h-full bg-sidebar transition-all duration-300 z-40 ${
+        className={`hidden lg:flex flex-col fixed left-0 h-full bg-sidebar transition-all duration-300 z-40 ${
           sidebarOpen ? 'w-64' : 'w-20'
-        }`}
+        } ${isImpersonating ? 'top-10' : 'top-0'}`}
       >
         <SidebarContent />
         
@@ -236,15 +257,15 @@ export const AdminLayout: React.FC = () => {
 
       {/* Mobile Sidebar */}
       <aside
-        className={`lg:hidden fixed left-0 top-0 h-full w-64 bg-sidebar z-50 transform transition-transform duration-300 ${
+        className={`lg:hidden fixed left-0 h-full w-64 bg-sidebar z-50 transform transition-transform duration-300 ${
           mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } ${isImpersonating ? 'top-10' : 'top-0'}`}
       >
         <SidebarContent />
       </aside>
 
       {/* Main Content */}
-      <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'}`}>
+      <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'} ${isImpersonating ? 'pt-10' : ''}`}>
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-card/80 backdrop-blur-lg border-b border-border">
           <div className="flex items-center justify-between h-16 px-4">

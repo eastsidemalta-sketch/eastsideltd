@@ -2,6 +2,13 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
+interface ImpersonatedUser {
+  id: string;
+  email: string;
+  full_name: string | null;
+  role: string;
+}
+
 interface AuthContextType {
   user: User | null;
   session: Session | null;
@@ -12,6 +19,12 @@ interface AuthContextType {
   isAdmin: boolean;
   isSuperAdmin: boolean;
   userRole: string | null;
+  realUserRole: string | null;
+  // Impersonation
+  isImpersonating: boolean;
+  impersonatedUser: ImpersonatedUser | null;
+  startImpersonation: (user: ImpersonatedUser) => void;
+  stopImpersonation: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -20,7 +33,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<string | null>(null);
+  const [realUserRole, setRealUserRole] = useState<string | null>(null);
+  
+  // Impersonation state
+  const [impersonatedUser, setImpersonatedUser] = useState<ImpersonatedUser | null>(null);
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
@@ -32,7 +48,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           fetchUserRole(session.user.id);
         }, 0);
       } else {
-        setUserRole(null);
+        setRealUserRole(null);
+        setImpersonatedUser(null);
       }
     });
 
@@ -56,7 +73,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       .maybeSingle();
 
     if (!error && data) {
-      setUserRole(data.role);
+      setRealUserRole(data.role);
     }
   };
 
@@ -79,9 +96,24 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const signOut = async () => {
+    setImpersonatedUser(null);
     await supabase.auth.signOut();
   };
 
+  // Impersonation functions
+  const startImpersonation = (targetUser: ImpersonatedUser) => {
+    if (realUserRole === 'super_admin') {
+      setImpersonatedUser(targetUser);
+    }
+  };
+
+  const stopImpersonation = () => {
+    setImpersonatedUser(null);
+  };
+
+  // Use impersonated role if active, otherwise real role
+  const isImpersonating = impersonatedUser !== null;
+  const userRole = isImpersonating ? impersonatedUser.role : realUserRole;
   const isAdmin = userRole === 'admin' || userRole === 'super_admin';
   const isSuperAdmin = userRole === 'super_admin';
 
@@ -95,7 +127,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       signOut,
       isAdmin,
       isSuperAdmin,
-      userRole
+      userRole,
+      realUserRole,
+      isImpersonating,
+      impersonatedUser,
+      startImpersonation,
+      stopImpersonation
     }}>
       {children}
     </AuthContext.Provider>
