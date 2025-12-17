@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Globe, Clock } from 'lucide-react';
+import { Save, Globe, Clock, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -39,6 +39,7 @@ interface SiteSettings {
   admin_url_slug: string;
   timezone: string;
   active_languages: SiteLanguage[];
+  default_language: SiteLanguage;
 }
 
 const AdminSettings: React.FC = () => {
@@ -65,7 +66,8 @@ const AdminSettings: React.FC = () => {
       if (data) {
         setSettings({
           ...data,
-          active_languages: data.active_languages || ['it']
+          active_languages: data.active_languages || ['it'],
+          default_language: data.default_language || 'it'
         });
       }
     } catch (error) {
@@ -93,7 +95,8 @@ const AdminSettings: React.FC = () => {
           admin_email: settings.admin_email,
           admin_url_slug: settings.admin_url_slug,
           timezone: settings.timezone,
-          active_languages: settings.active_languages
+          active_languages: settings.active_languages,
+          default_language: settings.default_language
         })
         .eq('id', settings.id);
 
@@ -123,7 +126,14 @@ const AdminSettings: React.FC = () => {
       : [...current, langCode];
     
     if (updated.length === 0) return; // At least one language required
-    setSettings({ ...settings, active_languages: updated });
+    
+    // If removing the default language, set a new default
+    let newDefault = settings.default_language;
+    if (!updated.includes(settings.default_language)) {
+      newDefault = updated[0];
+    }
+    
+    setSettings({ ...settings, active_languages: updated, default_language: newDefault });
   };
 
   if (loading) {
@@ -226,9 +236,12 @@ const AdminSettings: React.FC = () => {
 
         {/* Languages */}
         <div className="card-elevated p-6">
-          <h2 className="text-lg font-semibold mb-4">{t('activeLanguages')}</h2>
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Languages className="w-5 h-5 text-primary" />
+            {t('activeLanguages')}
+          </h2>
           
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {languageOptions.map((lang) => (
               <div
                 key={lang.code}
@@ -244,6 +257,37 @@ const AdminSettings: React.FC = () => {
                 </Label>
               </div>
             ))}
+          </div>
+
+          {/* Default Language */}
+          <div className="pt-4 border-t border-border">
+            <h3 className="text-md font-medium mb-3">
+              {language === 'it' ? 'Lingua di Default' : 
+               language === 'fr' ? 'Langue par Défaut' :
+               language === 'es' ? 'Idioma Predeterminado' : 'Default Language'}
+            </h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              {language === 'it' 
+                ? 'Questa lingua verrà usata quando la lingua del browser non è nella lista delle lingue attive.'
+                : language === 'fr' ? "Cette langue sera utilisée lorsque la langue du navigateur n'est pas dans la liste des langues actives."
+                : language === 'es' ? 'Este idioma se usará cuando el idioma del navegador no esté en la lista de idiomas activos.'
+                : "This language will be used when the browser language is not in the list of active languages."}
+            </p>
+            <Select
+              value={settings.default_language}
+              onValueChange={(value: SiteLanguage) => setSettings({ ...settings, default_language: value })}
+            >
+              <SelectTrigger className="w-full max-w-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {languageOptions
+                  .filter(lang => settings.active_languages.includes(lang.code))
+                  .map((lang) => (
+                    <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>
