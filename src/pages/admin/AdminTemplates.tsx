@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface Template {
   id: string;
@@ -130,6 +131,7 @@ const templates: Template[] = [
 const AdminTemplates: React.FC = () => {
   const { language } = useLanguage();
   const { toast } = useToast();
+  const { isSuperAdmin } = useAuth();
   const [filter, setFilter] = useState<string>('all');
 
   const categories = ['all', ...new Set(templates.map(t => t.category))];
@@ -218,38 +220,42 @@ const AdminTemplates: React.FC = () => {
                 {template.remixes.toLocaleString()} {language === 'it' ? 'remix' : 'remixes'}
               </p>
             </CardContent>
-            <CardFooter className="p-4 pt-0">
-              <Button 
-                onClick={() => handleRemix(template.slug)}
-                className="w-full gap-2"
-                variant="outline"
-              >
-                <Copy className="w-4 h-4" />
-                {language === 'it' ? 'Usa Template' : 'Use Template'}
-              </Button>
-            </CardFooter>
+            {isSuperAdmin && (
+              <CardFooter className="p-4 pt-0">
+                <Button 
+                  onClick={() => handleRemix(template.slug)}
+                  className="w-full gap-2"
+                  variant="outline"
+                >
+                  <Copy className="w-4 h-4" />
+                  {language === 'it' ? 'Usa Template' : 'Use Template'}
+                </Button>
+              </CardFooter>
+            )}
           </Card>
         ))}
       </div>
 
-      {/* Info Box */}
-      <div className="mt-8 p-6 bg-primary/5 border border-primary/20 rounded-lg">
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-primary" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground">
-              {language === 'it' ? 'Come usare i template' : 'How to use templates'}
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              {language === 'it' 
-                ? 'Clicca su "Usa Template" per aprire Lovable e creare una copia del progetto. Potrai personalizzarlo liberamente con il tuo contenuto e design.'
-                : 'Click "Use Template" to open Lovable and create a copy of the project. You can freely customize it with your own content and design.'}
-            </p>
+      {/* Info Box - Solo per Super Admin */}
+      {isSuperAdmin && (
+        <div className="mt-8 p-6 bg-primary/5 border border-primary/20 rounded-lg">
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground">
+                {language === 'it' ? 'Come usare i template' : 'How to use templates'}
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                {language === 'it' 
+                  ? 'Clicca su "Usa Template" per aprire Lovable e creare una copia del progetto. Potrai personalizzarlo liberamente con il tuo contenuto e design.'
+                  : 'Click "Use Template" to open Lovable and create a copy of the project. You can freely customize it with your own content and design.'}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
