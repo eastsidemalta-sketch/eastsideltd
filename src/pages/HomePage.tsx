@@ -59,97 +59,113 @@ const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section - Full Width with Gradient Background */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-gradient-to-b from-background via-background to-secondary/30">
-        {/* Subtle decorative elements */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-secondary/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-secondary/40 to-transparent" />
-        
-        <div className="premium-container w-full py-8 lg:py-12 relative z-10">
-          <div className="max-w-4xl">
-            <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-6 animate-fade-in">
-              {t('heroLabel')}
-            </p>
-            
-            {/* Main Title with Editorial Font */}
-            <h1 className="font-editorial text-5xl md:text-6xl lg:text-8xl text-foreground mb-8 leading-[1.1] animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              {language === 'it' 
-                ? <>Performance Marketing<br /><span className="italic">&</span> Realizzazione Siti</>
-                : <>Performance Marketing<br /><span className="italic">&</span> Website Development</>}
-            </h1>
-            
-            {/* Description */}
-            <div className="max-w-2xl mb-10 space-y-5">
-              <p className="font-display text-xl md:text-2xl font-medium text-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section - Vesper Fashion Blog Style */}
+      <section className="relative min-h-[90vh] flex items-center bg-white">
+        {/* Grid layout for editorial feel */}
+        <div className="w-full">
+          <div className="grid lg:grid-cols-12 gap-0 min-h-[90vh]">
+            {/* Left content area */}
+            <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 py-16 lg:py-0">
+              {/* Top accent line */}
+              <div className="w-16 h-[2px] bg-red-600 mb-8 animate-fade-in" />
+              
+              <p className="text-red-600 font-medium tracking-[0.4em] uppercase text-[10px] mb-6 animate-fade-in">
+                {t('heroLabel')}
+              </p>
+              
+              {/* Main Title - Bold editorial style */}
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
                 {language === 'it' 
-                  ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
-                  : 'Sites, strategies and performance: everything to grow your business.'}
-              </p>
-              <p className="font-serif text-base md:text-lg italic text-muted-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                {language === 'it'
-                  ? 'Dalla strategia alla conversione, ogni progetto è ottimizzato per ottenere risultati misurabili.'
-                  : 'From strategy to conversion, every project is optimized for measurable results.'}
-              </p>
-              <p className="font-editorial text-3xl md:text-4xl text-primary mt-8 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-                {language === 'it'
-                  ? 'Meno promesse. Più numeri.'
-                  : 'Less promises. More numbers.'}
-              </p>
+                  ? <>Performance<br />Marketing <span className="italic text-red-600">&</span><br />Realizzazione Siti</>
+                  : <>Performance<br />Marketing <span className="italic text-red-600">&</span><br />Website Development</>}
+              </h1>
+              
+              {/* Description */}
+              <div className="max-w-lg mb-10 space-y-4">
+                <p className="font-sans text-base md:text-lg text-black/80 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  {language === 'it' 
+                    ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
+                    : 'Sites, strategies and performance: everything to grow your business.'}
+                </p>
+                <p className="font-serif text-xl md:text-2xl italic text-red-600 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  {language === 'it'
+                    ? 'Meno promesse. Più numeri.'
+                    : 'Less promises. More numbers.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <Link to="/contatti" className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group">
+                  {t('startNow')}
+                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link to="/servizi" className="inline-flex items-center px-8 py-4 border-2 border-black text-black font-medium text-sm tracking-wider uppercase hover:bg-black hover:text-white transition-colors duration-300">
+                  {t('ourServices')}
+                </Link>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
-              <Link to="/contatti" className="premium-button group">
-                {t('startNow')}
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link to="/servizi" className="premium-button-outline">
-                {t('ourServices')}
-              </Link>
+            {/* Right side - decorative area */}
+            <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-gray-50 to-gray-100 items-center justify-center relative overflow-hidden">
+              {/* Large decorative number */}
+              <span className="font-serif text-[20rem] xl:text-[28rem] font-bold text-black/[0.03] absolute -right-20 -top-20 leading-none select-none">
+                ES
+              </span>
+              {/* Vertical text */}
+              <div className="absolute right-8 top-1/2 -translate-y-1/2">
+                <span className="font-sans text-xs tracking-[0.5em] uppercase text-black/30 writing-mode-vertical transform rotate-180" style={{ writingMode: 'vertical-rl' }}>
+                  East Side Marketing
+                </span>
+              </div>
+              {/* Decorative accent */}
+              <div className="absolute bottom-20 left-20 w-32 h-32 border-2 border-red-600/20" />
+              <div className="absolute bottom-16 left-16 w-32 h-32 bg-red-600/10" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="py-32 bg-secondary/50">
-        <div className="premium-container">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-20">
+      {/* Services Section - Vesper Style */}
+      <section className="py-24 md:py-32 bg-white border-t border-black/10">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
             <div>
-              <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4">
+              <div className="w-12 h-[2px] bg-red-600 mb-6" />
+              <p className="text-red-600 font-medium tracking-[0.4em] uppercase text-[10px] mb-4">
                 {t('servicesLabel')}
               </p>
-              <h2 className="font-editorial text-4xl md:text-5xl">
+              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black tracking-tight">
                 {t('whatWeDo')}
               </h2>
             </div>
-            <Link to="/servizi" className="premium-link mt-4 md:mt-0">
+            <Link to="/servizi" className="mt-6 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
               {t('allServices')}
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
             {services.map((service, index) => (
               <Link
                 key={service.slug}
                 to={`/servizi/${service.slug}`}
-                className="premium-card bg-background group transition-all duration-300 hover:bg-primary/5 hover:shadow-lg"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="p-8 md:p-10 bg-white border-r border-b border-black/10 group transition-all duration-300 hover:bg-gray-50"
               >
-                <span className="service-number font-editorial text-5xl text-primary/20 group-hover:text-primary/40 transition-colors">{service.number}</span>
+                <span className="font-serif text-5xl text-black/10 group-hover:text-red-600/30 transition-colors">{service.number}</span>
                 <div className="mt-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <service.icon className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-display font-semibold">
+                    <service.icon className="w-5 h-5 text-red-600" />
+                    <h3 className="text-lg font-sans font-semibold text-black">
                       {service.title}
                     </h3>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-black/60 leading-relaxed text-sm">
                     {service.description}
                   </p>
-                  <div className="mt-6 flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-0 group-hover:translate-x-2">
+                  <div className="mt-6 flex items-center text-xs font-medium tracking-wider uppercase text-red-600 opacity-0 group-hover:opacity-100 transition-all duration-300">
                     {t('learnMore')}
-                    <ArrowRight className="ml-2 w-4 h-4" />
+                    <ArrowRight className="ml-2 w-3 h-3" />
                   </div>
                 </div>
               </Link>
@@ -158,19 +174,18 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-32 bg-foreground text-background relative overflow-hidden">
-        {/* Decorative element */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent" />
+      {/* Stats Section - Vesper Style */}
+      <section className="py-24 md:py-32 bg-black text-white relative">
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-red-600" />
         
-        <div className="premium-container">
+        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center group">
-                <div className="font-editorial text-5xl md:text-6xl lg:text-7xl mb-2 group-hover:text-primary transition-colors duration-300">
+                <div className="font-serif text-4xl md:text-5xl lg:text-6xl mb-3 text-white group-hover:text-red-500 transition-colors duration-300">
                   {stat.value}
                 </div>
-                <div className="text-background/60 font-light uppercase tracking-wider text-sm">
+                <div className="text-white/50 font-sans font-light uppercase tracking-[0.2em] text-[10px]">
                   {stat.label}
                 </div>
               </div>
@@ -179,22 +194,20 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 to-transparent" />
-        <div className="premium-container relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-editorial text-4xl md:text-5xl lg:text-6xl mb-6">
-              {t('ctaTitle')}
-            </h2>
-            <p className="font-elegant text-xl md:text-2xl italic text-muted-foreground mx-auto mb-12">
-              {t('ctaDescription')}
-            </p>
-            <Link to="/contatti" className="premium-button group">
-              {t('requestConsultation')}
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+      {/* CTA Section - Vesper Style */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="px-6 md:px-12 lg:px-20 max-w-4xl mx-auto text-center">
+          <div className="w-12 h-[2px] bg-red-600 mx-auto mb-8" />
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black mb-6 tracking-tight">
+            {t('ctaTitle')}
+          </h2>
+          <p className="font-serif text-lg md:text-xl italic text-black/60 mx-auto mb-10 max-w-2xl">
+            {t('ctaDescription')}
+          </p>
+          <Link to="/contatti" className="inline-flex items-center px-10 py-4 bg-red-600 text-white font-medium text-sm tracking-wider uppercase hover:bg-black transition-colors duration-300 group">
+            {t('requestConsultation')}
+            <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
     </div>
