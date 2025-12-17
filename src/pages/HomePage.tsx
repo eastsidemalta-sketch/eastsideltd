@@ -192,7 +192,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Marketing Digitale Section */}
-      <section className="pt-8 md:pt-12 pb-16 md:pb-24 bg-white">
+      <section className="pt-4 md:pt-6 pb-16 md:pb-24 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="mb-12">
             <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
