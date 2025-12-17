@@ -148,7 +148,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Strategies Section */}
-      <section className="pt-24 md:pt-32 pb-8 md:pb-12 bg-white border-t border-black/10">
+      <section className="pt-24 md:pt-32 pb-4 md:pb-6 bg-white border-t border-black/10">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
           <div className="text-center">
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-black tracking-tight mb-4">
