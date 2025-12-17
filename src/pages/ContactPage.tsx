@@ -207,18 +207,16 @@ const ContactPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="py-20 lg:py-32">
-        <div className="premium-container">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-3xl">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6">
-              {t('contact')}
-            </p>
-            <h1 className="premium-heading text-foreground mb-8">
+            <div className="w-16 h-[2px] bg-red-600 mb-6" />
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-8 leading-tight">
               {content.title}
             </h1>
-            <p className="premium-subheading">
+            <p className="text-lg md:text-xl text-muted-foreground font-light tracking-wide leading-relaxed">
               {content.subtitle}
             </p>
           </div>
@@ -227,45 +225,45 @@ const ContactPage: React.FC = () => {
 
       {/* Contact Section */}
       <section className="pb-32">
-        <div className="premium-container">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="grid lg:grid-cols-3 gap-16">
             {/* Contact Info */}
-            <div className="space-y-8">
+            <div className="space-y-10">
               <div className="group">
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
-                    <Mail className="w-5 h-5 text-primary" />
+                  <div className="w-12 h-12 border border-gray-300 flex items-center justify-center group-hover:border-red-600 transition-colors">
+                    <Mail className="w-5 h-5 text-red-600" />
                   </div>
-                  <h3 className="font-display font-semibold text-lg">Email</h3>
+                  <h3 className="font-serif italic text-lg">Email</h3>
                 </div>
-                <p className="text-muted-foreground pl-16">info@eastside.agency</p>
+                <p className="text-muted-foreground pl-16 font-light">info@eastside.agency</p>
               </div>
 
               <div className="group">
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
-                    <Phone className="w-5 h-5 text-primary" />
+                  <div className="w-12 h-12 border border-gray-300 flex items-center justify-center group-hover:border-red-600 transition-colors">
+                    <Phone className="w-5 h-5 text-red-600" />
                   </div>
-                  <h3 className="font-display font-semibold text-lg">{t('phone')}</h3>
+                  <h3 className="font-serif italic text-lg">{t('phone')}</h3>
                 </div>
-                <p className="text-muted-foreground pl-16">+39 02 1234567</p>
+                <p className="text-muted-foreground pl-16 font-light">+39 02 1234567</p>
               </div>
 
               <div className="group">
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 border border-border flex items-center justify-center group-hover:border-primary transition-colors">
-                    <MapPin className="w-5 h-5 text-primary" />
+                  <div className="w-12 h-12 border border-gray-300 flex items-center justify-center group-hover:border-red-600 transition-colors">
+                    <MapPin className="w-5 h-5 text-red-600" />
                   </div>
-                  <h3 className="font-display font-semibold text-lg">{content.address}</h3>
+                  <h3 className="font-serif italic text-lg">{content.address}</h3>
                 </div>
-                <p className="text-muted-foreground pl-16">Via Roma 123<br />00100 Roma, Italia</p>
+                <p className="text-muted-foreground pl-16 font-light">Via Roma 123<br />00100 Roma, Italia</p>
               </div>
             </div>
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
-              <div className="border border-border p-8 md:p-12">
-                <h2 className="text-2xl font-display font-semibold mb-8">{content.formTitle}</h2>
+              <div className="border border-gray-200 p-8 md:p-12">
+                <h2 className="text-2xl font-serif italic mb-8">{content.formTitle}</h2>
                 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Honeypot */}
