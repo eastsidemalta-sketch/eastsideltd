@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Shield, Mail, User, Copy, Eye, EyeOff, Key } from 'lucide-react';
+import { Plus, Trash2, Shield, Mail, User, Copy, Eye, EyeOff, Key, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -59,6 +59,9 @@ const translations = {
     resetPasswordBtn: 'Reimposta Password',
     passwordResetSuccessToast: 'Password reimpostata con successo',
     errorResettingPassword: 'Errore nel reimpostare la password',
+    impersonate: 'Simula utente',
+    impersonateTitle: 'Simulazione utente avviata',
+    impersonateDescription: 'Stai visualizzando l\'admin come questo utente',
   },
   en: {
     newUser: 'New User',
@@ -92,6 +95,9 @@ const translations = {
     resetPasswordBtn: 'Reset Password',
     passwordResetSuccessToast: 'Password reset successfully',
     errorResettingPassword: 'Error resetting password',
+    impersonate: 'Impersonate',
+    impersonateTitle: 'Impersonation started',
+    impersonateDescription: 'You are now viewing admin as this user',
   },
   fr: {
     newUser: 'Nouvel utilisateur',
@@ -125,6 +131,9 @@ const translations = {
     resetPasswordBtn: 'Réinitialiser',
     passwordResetSuccessToast: 'Mot de passe réinitialisé avec succès',
     errorResettingPassword: 'Erreur lors de la réinitialisation du mot de passe',
+    impersonate: 'Simuler l\'utilisateur',
+    impersonateTitle: 'Simulation démarrée',
+    impersonateDescription: 'Vous visualisez l\'admin comme cet utilisateur',
   },
   es: {
     newUser: 'Nuevo Usuario',
@@ -158,13 +167,16 @@ const translations = {
     resetPasswordBtn: 'Restablecer',
     passwordResetSuccessToast: 'Contraseña restablecida con éxito',
     errorResettingPassword: 'Error al restablecer la contraseña',
+    impersonate: 'Simular usuario',
+    impersonateTitle: 'Simulación iniciada',
+    impersonateDescription: 'Estás viendo el admin como este usuario',
   },
 };
 
 const AdminAccounts: React.FC = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const { isSuperAdmin, isAdmin, user: currentUser, session } = useAuth();
+  const { isSuperAdmin, isAdmin, user: currentUser, session, realUserRole, startImpersonation } = useAuth();
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -400,6 +412,21 @@ const AdminAccounts: React.FC = () => {
     setShowResetPassword(false);
   };
 
+  const handleImpersonate = (user: UserWithRole) => {
+    if (realUserRole === 'super_admin' && user.role) {
+      startImpersonation({
+        id: user.id,
+        email: user.email,
+        full_name: user.full_name,
+        role: user.role
+      });
+      toast({
+        title: tr('impersonateTitle'),
+        description: tr('impersonateDescription')
+      });
+    }
+  };
+
   if (loading) {
     return <div className="animate-pulse">{t('loading')}</div>;
   }
@@ -557,6 +584,18 @@ const AdminAccounts: React.FC = () => {
                   <td className="px-4 py-3 text-right">
                     {user.id !== currentUser?.id && (
                       <div className="flex items-center justify-end gap-2">
+                        {/* Impersonate Button - Only for super_admin */}
+                        {realUserRole === 'super_admin' && user.role && user.role !== 'super_admin' && (
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            title={tr('impersonate')}
+                            onClick={() => handleImpersonate(user)}
+                          >
+                            <UserCheck className="w-4 h-4" />
+                          </Button>
+                        )}
+                        
                         {/* Reset Password Button - Available to both admin and super_admin */}
                         {canManageUsers && (
                           <Dialog open={resetPasswordDialogOpen && selectedUser?.id === user.id} onOpenChange={(open) => {
