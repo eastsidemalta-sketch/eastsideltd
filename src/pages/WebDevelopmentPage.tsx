@@ -9,6 +9,7 @@ const WebDevelopmentPage: React.FC = () => {
 
   const services = [
     {
+      number: '01',
       icon: Layout,
       title: language === 'it' ? 'Siti Web Corporate' : 'Corporate Websites',
       description: language === 'it' 
@@ -16,6 +17,7 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Professional websites that best represent your company and values.'
     },
     {
+      number: '02',
       icon: Database,
       title: language === 'it' ? 'CRM' : 'CRM',
       description: language === 'it'
@@ -23,6 +25,7 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Applications to improve your business processes.'
     },
     {
+      number: '03',
       icon: Target,
       title: language === 'it' ? 'Landing Page' : 'Landing Pages',
       description: language === 'it'
@@ -30,6 +33,7 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Conversion pages for marketing campaigns.'
     },
     {
+      number: '04',
       icon: Smartphone,
       title: language === 'it' ? 'Design Responsive' : 'Responsive Design',
       description: language === 'it'
@@ -37,6 +41,7 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Interfaces optimized for every device, from desktop to smartphone.'
     },
     {
+      number: '05',
       icon: Zap,
       title: language === 'it' ? 'Performance' : 'Performance',
       description: language === 'it'
@@ -44,6 +49,7 @@ const WebDevelopmentPage: React.FC = () => {
         : 'Fast and optimized sites to ensure the best user experience.'
     },
     {
+      number: '06',
       icon: Shield,
       title: language === 'it' ? 'Sicurezza' : 'Security',
       description: language === 'it'
@@ -106,13 +112,20 @@ const WebDevelopmentPage: React.FC = () => {
                 key={index}
                 className="p-8 md:p-10 border-r border-b border-black/10 group hover:bg-gray-50 transition-colors"
               >
-                <service.icon className="w-8 h-8 text-red-600 mb-6" />
-                <h3 className="text-lg font-semibold text-black mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-black/60 text-sm leading-relaxed">
-                  {service.description}
-                </p>
+                <span className="font-serif text-4xl text-black/10 group-hover:text-red-600/30 transition-colors">
+                  {service.number}
+                </span>
+                <div className="mt-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <service.icon className="w-5 h-5 text-red-600" />
+                    <h3 className="text-lg font-semibold text-black">
+                      {service.title}
+                    </h3>
+                  </div>
+                  <p className="text-black/60 text-sm leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
