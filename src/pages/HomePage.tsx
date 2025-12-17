@@ -68,12 +68,8 @@ const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-0 min-h-[80vh]">
             {/* Left content area */}
             <div className="lg:col-span-7 flex flex-col justify-center px-6 md:px-12 lg:px-20 pb-8 lg:py-0">
-              {/* Top accent line */}
-              <div className="w-16 h-[2px] bg-red-600 mb-2 animate-fade-in" />
               
-              <p className="text-red-600 font-medium tracking-[0.3em] uppercase text-xs md:text-sm mb-6 animate-fade-in">
-                {t('heroLabel')}
-              </p>
+              {/* Main Title - Bold editorial style */}
               
               {/* Main Title - Bold editorial style */}
               <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl xl:text-8xl text-black mb-8 leading-[1.05] tracking-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
