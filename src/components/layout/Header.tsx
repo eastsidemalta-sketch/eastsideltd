@@ -27,7 +27,8 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { href: '/', label: t('home') },
-    { href: '/servizi', label: t('services') },
+    { href: '/sviluppo-web', label: t('webDevelopment') },
+    { href: '/marketing-digitale', label: t('digitalMarketing') },
     { href: '/chi-siamo', label: t('about') },
     { href: '/contatti', label: t('contact') },
   ];
