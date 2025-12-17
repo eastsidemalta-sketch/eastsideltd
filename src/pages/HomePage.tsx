@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search, Globe, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroServicesCollage from '@/assets/hero-services-collage.jpg';
+
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -61,74 +61,60 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section - Text Left, Logos Right */}
-      <section className="min-h-[90vh] flex items-center bg-background">
-        <div className="premium-container w-full py-16 lg:py-24">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Side - Text Content */}
-            <div className="order-2 lg:order-1">
-              <p className="text-primary font-medium tracking-widest uppercase text-sm mb-6 animate-fade-in">
-                {t('heroLabel')}
-              </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-8 leading-tight">
-                {t('heroTitle')}
-              </h1>
-              
-              {/* Main Services Description */}
-              <div className="space-y-8 mb-10">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
-                    <Globe className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-display font-semibold mb-2">
-                      {language === 'it' ? 'Realizzazione Siti' : 'Website Development'}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {language === 'it' 
-                        ? 'Con la piattaforma Webixxo possiamo creare dei siti e aggiungere tutte le funzioni possibili sulla base delle esigenze dei clienti.'
-                        : 'With the Webixxo platform we can create websites and add all possible features based on customer needs.'}
-                    </p>
-                  </div>
+      {/* Hero Section - Full Width Text */}
+      <section className="min-h-[70vh] flex items-center bg-background">
+        <div className="premium-container w-full py-8 lg:py-12">
+          <div className="max-w-4xl">
+            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
+              {t('heroLabel')}
+            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-8 leading-tight">
+              {t('heroTitle')}
+            </h1>
+            
+            {/* Main Services Description */}
+            <div className="space-y-8 mb-10">
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
+                  <Globe className="w-6 h-6 text-primary" />
                 </div>
-                
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-display font-semibold mb-2">
-                      Performance Marketing
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {language === 'it'
-                        ? "Specializzati in strategie di acquisizione multi-canale. Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business."
-                        : 'Specialized in multi-channel acquisition strategies. We transform every touchpoint into a growth opportunity for your business.'}
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="text-xl font-display font-semibold mb-2">
+                    {language === 'it' ? 'Realizzazione Siti' : 'Website Development'}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {language === 'it' 
+                      ? 'Con la piattaforma Webixxo possiamo creare dei siti e aggiungere tutte le funzioni possibili sulla base delle esigenze dei clienti.'
+                      : 'With the Webixxo platform we can create websites and add all possible features based on customer needs.'}
+                  </p>
                 </div>
               </div>
-
-              <div className="flex flex-wrap gap-4">
-                <Link to="/contatti" className="premium-button group">
-                  {t('startNow')}
-                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link to="/servizi" className="premium-button-outline">
-                  {t('ourServices')}
-                </Link>
+              
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-display font-semibold mb-2">
+                    Performance Marketing
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {language === 'it'
+                      ? "Specializzati in strategie di acquisizione multi-canale. Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business. Gestiamo campagne su Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS e Push Notifications per massimizzare il ROI delle tue attività pubblicitarie."
+                      : 'Specialized in multi-channel acquisition strategies. We transform every touchpoint into a growth opportunity for your business. We manage campaigns on Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS and Push Notifications to maximize the ROI of your advertising activities.'}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right Side - Services Image */}
-            <div className="order-1 lg:order-2">
-              <div className="rounded-2xl overflow-hidden shadow-xl">
-                <img 
-                  src={heroServicesCollage} 
-                  alt={language === 'it' ? 'Realizzazione siti e pubblicità digitale' : 'Website development and digital advertising'}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contatti" className="premium-button group">
+                {t('startNow')}
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link to="/servizi" className="premium-button-outline">
+                {t('ourServices')}
+              </Link>
             </div>
           </div>
         </div>
