@@ -22,6 +22,7 @@ export default {
         display: ['Outfit', 'sans-serif'],
         body: ['Space Grotesk', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
+        elegant: ['Cormorant Garamond', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
