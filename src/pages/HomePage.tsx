@@ -77,16 +77,26 @@ const HomePage: React.FC = () => {
             </h1>
             
             {/* Description */}
-            <div className="max-w-3xl mb-10">
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-6">
+            <div className="max-w-3xl mb-10 space-y-4">
+              <p className="font-serif text-2xl md:text-3xl italic text-foreground/80 leading-relaxed">
                 {language === 'it' 
-                  ? 'Con la piattaforma Webixxo creiamo siti web su misura con tutte le funzionalità necessarie per il tuo business.'
-                  : 'With the Webixxo platform we create custom websites with all the features your business needs.'}
+                  ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
+                  : 'Sites, strategies and performance: everything to grow your business.'}
               </p>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                 {language === 'it'
-                  ? "Specializzati in strategie di acquisizione multi-canale, trasformiamo ogni touchpoint in un'opportunità di crescita. Gestiamo campagne su Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS e Push Notifications per massimizzare il ROI delle tue attività pubblicitarie."
-                  : 'Specialized in multi-channel acquisition strategies, we transform every touchpoint into a growth opportunity. We manage campaigns on Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS and Push Notifications to maximize the ROI of your advertising activities.'}
+                  ? 'Dalla strategia alla conversione, ogni progetto è ottimizzato per ottenere risultati misurabili.'
+                  : 'From strategy to conversion, every project is optimized for measurable results.'}
+              </p>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                {language === 'it'
+                  ? 'Siti web performanti e campagne data-driven progettati per trasformare il traffico in clienti.'
+                  : 'High-performing websites and data-driven campaigns designed to turn traffic into customers.'}
+              </p>
+              <p className="font-serif text-xl md:text-2xl italic text-primary mt-6">
+                {language === 'it'
+                  ? 'Meno promesse. Più numeri.'
+                  : 'Less promises. More numbers.'}
               </p>
             </div>
 
