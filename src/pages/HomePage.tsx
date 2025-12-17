@@ -166,16 +166,10 @@ const HomePage: React.FC = () => {
       {/* Web Development Section */}
       <section className="py-16 md:py-24 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
-            <div>
-              <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
-                {language === 'it' ? 'Sviluppo Web' : 'Web Development'}
-              </h2>
-            </div>
-            <Link to="/sviluppo-web" className="mt-4 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
-              {language === 'it' ? 'Scopri di più' : 'Learn more'}
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
+              {language === 'it' ? 'Sviluppo Web' : 'Web Development'}
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
@@ -200,16 +194,10 @@ const HomePage: React.FC = () => {
       {/* Marketing Digitale Section */}
       <section className="py-16 md:py-24 bg-white">
         <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
-            <div>
-              <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
-                {language === 'it' ? 'Marketing Digitale' : 'Digital Marketing'}
-              </h2>
-            </div>
-            <Link to="/marketing-digitale" className="mt-4 md:mt-0 inline-flex items-center text-sm font-medium tracking-wider uppercase text-black hover:text-red-600 transition-colors group">
-              {language === 'it' ? 'Scopri di più' : 'Learn more'}
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+          <div className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-black tracking-tight">
+              {language === 'it' ? 'Marketing Digitale' : 'Digital Marketing'}
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-black/10">
