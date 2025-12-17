@@ -70,7 +70,7 @@ const HomePage: React.FC = () => {
             </p>
             
             {/* Main Title with Serif Font */}
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl italic text-foreground/90 mb-10 leading-snug">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl italic text-foreground/90 mb-10 leading-snug">
               {language === 'it' 
                 ? 'Performance Marketing & Realizzazione Siti' 
                 : 'Performance Marketing & Website Development'}
