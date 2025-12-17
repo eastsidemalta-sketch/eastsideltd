@@ -46,7 +46,6 @@ const AboutPage: React.FC = () => {
         <div className="container mx-auto px-6 md:px-12 lg:px-20 pt-[68px] md:pt-[128px] pb-16 md:pb-24">
           {/* Header */}
           <div className="mb-20 animate-fade-in">
-            <div className="w-16 h-[2px] bg-red-600 mb-2" />
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
             {language === 'it' ? 'Chi Siamo' :
              language === 'en' ? 'About Us' :
