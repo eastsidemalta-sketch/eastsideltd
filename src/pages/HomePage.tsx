@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search, Globe, TrendingUp } from 'lucide-react';
+import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 
@@ -64,47 +64,33 @@ const HomePage: React.FC = () => {
       {/* Hero Section - Full Width Text */}
       <section className="min-h-[70vh] flex items-center bg-background">
         <div className="premium-container w-full py-8 lg:py-12">
-          <div className="max-w-4xl">
+          <div className="max-w-5xl">
             <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
               {t('heroLabel')}
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-8 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight">
               {t('heroTitle')}
             </h1>
             
-            {/* Main Services Description */}
-            <div className="space-y-8 mb-10">
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
-                  <Globe className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-display font-semibold mb-2">
-                    {language === 'it' ? 'Realizzazione Siti' : 'Website Development'}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {language === 'it' 
-                      ? 'Con la piattaforma Webixxo possiamo creare dei siti e aggiungere tutte le funzioni possibili sulla base delle esigenze dei clienti.'
-                      : 'With the Webixxo platform we can create websites and add all possible features based on customer needs.'}
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 border border-primary/30 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-display font-semibold mb-2">
-                    Performance Marketing
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {language === 'it'
-                      ? "Specializzati in strategie di acquisizione multi-canale. Trasformiamo ogni touchpoint in un'opportunità di crescita per il tuo business. Gestiamo campagne su Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS e Push Notifications per massimizzare il ROI delle tue attività pubblicitarie."
-                      : 'Specialized in multi-channel acquisition strategies. We transform every touchpoint into a growth opportunity for your business. We manage campaigns on Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS and Push Notifications to maximize the ROI of your advertising activities.'}
-                  </p>
-                </div>
-              </div>
+            {/* Main Title with Serif Font */}
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl italic text-foreground/90 mb-10 leading-snug">
+              {language === 'it' 
+                ? 'Performance Marketing & Realizzazione Siti' 
+                : 'Performance Marketing & Website Development'}
+            </h2>
+            
+            {/* Description */}
+            <div className="max-w-3xl mb-10">
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-6">
+                {language === 'it' 
+                  ? 'Con la piattaforma Webixxo creiamo siti web su misura con tutte le funzionalità necessarie per il tuo business.'
+                  : 'With the Webixxo platform we create custom websites with all the features your business needs.'}
+              </p>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                {language === 'it'
+                  ? "Specializzati in strategie di acquisizione multi-canale, trasformiamo ogni touchpoint in un'opportunità di crescita. Gestiamo campagne su Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS e Push Notifications per massimizzare il ROI delle tue attività pubblicitarie."
+                  : 'Specialized in multi-channel acquisition strategies, we transform every touchpoint into a growth opportunity. We manage campaigns on Google Ads, Facebook Ads, Native Advertising (Taboola, Outbrain, MGID), Email Marketing, SMS and Push Notifications to maximize the ROI of your advertising activities.'}
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-4">
