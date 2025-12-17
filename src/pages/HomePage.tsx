@@ -101,11 +101,11 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right side - image area */}
-            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-20 bg-white">
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-10 bg-white">
               <img 
                 src={heroImage} 
                 alt="Digital marketing agency workspace"
-                className="w-full h-full object-contain min-h-[60vh] mix-blend-multiply brightness-105 contrast-105"
+                className="w-full h-full object-contain min-h-[75vh] scale-110 mix-blend-multiply brightness-105 contrast-105"
               />
             </div>
           </div>
