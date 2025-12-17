@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import ImageUpload from '@/components/admin/ImageUpload';
 import ContentEditor from '@/components/admin/ContentEditor';
+import SaveConfirmationDialog from '@/components/admin/SaveConfirmationDialog';
 
 interface Page {
   id: string;
@@ -61,6 +62,8 @@ const AdminPages: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [activeLang, setActiveLang] = useState<string>('it');
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'saved'>('all');
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [pendingPublish, setPendingPublish] = useState(false);
 
   const filteredPages = pages.filter(page => {
     if (statusFilter === 'all') return true;
@@ -95,9 +98,15 @@ const AdminPages: React.FC = () => {
     }
   };
 
-  const handleSave = async () => {
+  const handleSaveClick = (publish: boolean = false) => {
+    setPendingPublish(publish);
+    setShowConfirmDialog(true);
+  };
+
+  const handleConfirmSave = async () => {
     if (!editingPage || !editingPage.slug) return;
     setSaving(true);
+    setShowConfirmDialog(false);
 
     try {
       if (editingPage.id) {
@@ -119,7 +128,7 @@ const AdminPages: React.FC = () => {
             meta_description_fr: editingPage.meta_description_fr,
             meta_description_es: editingPage.meta_description_es,
             featured_image_url: editingPage.featured_image_url,
-            is_published: editingPage.is_published,
+            is_published: pendingPublish ? true : editingPage.is_published,
           })
           .eq('id', editingPage.id);
 
@@ -143,7 +152,7 @@ const AdminPages: React.FC = () => {
             meta_description_fr: editingPage.meta_description_fr,
             meta_description_es: editingPage.meta_description_es,
             featured_image_url: editingPage.featured_image_url,
-            is_published: editingPage.is_published,
+            is_published: pendingPublish ? true : editingPage.is_published,
           });
 
         if (error) throw error;
@@ -151,11 +160,14 @@ const AdminPages: React.FC = () => {
 
       toast({
         title: t('success'),
-        description: language === 'it' ? 'Pagina salvata con successo' : 'Page saved successfully'
+        description: pendingPublish 
+          ? (language === 'it' ? 'Pagina pubblicata con successo' : 'Page published successfully')
+          : (language === 'it' ? 'Pagina salvata con successo' : 'Page saved successfully')
       });
 
       setDialogOpen(false);
       setEditingPage(null);
+      setPendingPublish(false);
       fetchPages();
     } catch (error: any) {
       console.error('Error saving page:', error);
@@ -461,24 +473,11 @@ const AdminPages: React.FC = () => {
                   <Button variant="outline" onClick={() => setDialogOpen(false)}>
                     {t('cancel')}
                   </Button>
-                  <Button onClick={handleSave} disabled={saving} variant="secondary">
+                  <Button onClick={() => handleSaveClick(false)} disabled={saving} variant="secondary">
                     {saving ? t('loading') : t('save')}
                   </Button>
                   <Button 
-                    onClick={async () => {
-                      await handleSave();
-                      if (editingPage.slug) {
-                        await supabase
-                          .from('pages')
-                          .update({ is_published: true })
-                          .eq('slug', editingPage.slug);
-                        fetchPages();
-                        toast({
-                          title: language === 'it' ? 'Pubblicato!' : 'Published!',
-                          description: language === 'it' ? 'La pagina è ora visibile' : 'The page is now visible'
-                        });
-                      }
-                    }} 
+                    onClick={() => handleSaveClick(true)}
                     disabled={saving || !editingPage.slug}
                     className="btn-primary gap-2"
                   >
@@ -491,6 +490,13 @@ const AdminPages: React.FC = () => {
           )}
         </DialogContent>
       </Dialog>
+
+      <SaveConfirmationDialog
+        open={showConfirmDialog}
+        onOpenChange={setShowConfirmDialog}
+        onConfirm={handleConfirmSave}
+        saving={saving}
+      />
     </div>
   );
 };

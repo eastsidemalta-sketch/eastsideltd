@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import SaveConfirmationDialog from '@/components/admin/SaveConfirmationDialog';
 
 interface FooterSettings {
   id: string;
@@ -57,6 +58,8 @@ const AdminFooter: React.FC = () => {
   const [editingLink, setEditingLink] = useState<Partial<FooterLink> | null>(null);
   const [saving, setSaving] = useState(false);
   const [activeLang, setActiveLang] = useState<string>('it');
+  const [showColumnConfirm, setShowColumnConfirm] = useState(false);
+  const [showLinkConfirm, setShowLinkConfirm] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -97,9 +100,14 @@ const AdminFooter: React.FC = () => {
     }
   };
 
-  const handleSaveColumn = async () => {
+  const handleSaveColumnClick = () => {
+    setShowColumnConfirm(true);
+  };
+
+  const handleConfirmSaveColumn = async () => {
     if (!editingColumn) return;
     setSaving(true);
+    setShowColumnConfirm(false);
 
     try {
       if (editingColumn.id) {
@@ -141,9 +149,14 @@ const AdminFooter: React.FC = () => {
     }
   };
 
-  const handleSaveLink = async () => {
+  const handleSaveLinkClick = () => {
+    setShowLinkConfirm(true);
+  };
+
+  const handleConfirmSaveLink = async () => {
     if (!editingLink || !editingLink.label_it || !editingLink.url || !editingLink.column_id) return;
     setSaving(true);
+    setShowLinkConfirm(false);
 
     try {
       if (editingLink.id) {
@@ -408,7 +421,7 @@ const AdminFooter: React.FC = () => {
 
               <div className="flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setColumnDialogOpen(false)}>{t('cancel')}</Button>
-                <Button onClick={handleSaveColumn} disabled={saving}>{t('save')}</Button>
+                <Button onClick={handleSaveColumnClick} disabled={saving}>{t('save')}</Button>
               </div>
             </div>
           )}
@@ -467,12 +480,26 @@ const AdminFooter: React.FC = () => {
 
               <div className="flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setLinkDialogOpen(false)}>{t('cancel')}</Button>
-                <Button onClick={handleSaveLink} disabled={saving}>{t('save')}</Button>
+                <Button onClick={handleSaveLinkClick} disabled={saving}>{t('save')}</Button>
               </div>
             </div>
           )}
         </DialogContent>
       </Dialog>
+
+      <SaveConfirmationDialog
+        open={showColumnConfirm}
+        onOpenChange={setShowColumnConfirm}
+        onConfirm={handleConfirmSaveColumn}
+        saving={saving}
+      />
+
+      <SaveConfirmationDialog
+        open={showLinkConfirm}
+        onOpenChange={setShowLinkConfirm}
+        onConfirm={handleConfirmSaveLink}
+        saving={saving}
+      />
     </div>
   );
 };
