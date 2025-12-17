@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { supabase } from '@/integrations/supabase/client';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,13 +42,42 @@ interface NavItem {
   path: string;
 }
 
+// Helper function to get initials from full name
+const getInitials = (fullName: string | null): string => {
+  if (!fullName) return 'U';
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+  return fullName.substring(0, 2).toUpperCase();
+};
+
 export const AdminLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [userFullName, setUserFullName] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { signOut, user, userRole, isAdmin, isSuperAdmin } = useAuth();
   const { t, language, setLanguage, availableLanguages } = useLanguage();
+
+  // Fetch user profile to get full_name
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (user?.id) {
+        const { data } = await supabase
+          .from('profiles')
+          .select('full_name')
+          .eq('id', user.id)
+          .single();
+        
+        if (data) {
+          setUserFullName(data.full_name);
+        }
+      }
+    };
+    fetchProfile();
+  }, [user?.id]);
 
   // Check if user can access specific features based on role
   const canAccessPages = userRole === 'editor' || isAdmin;
@@ -116,7 +146,9 @@ export const AdminLayout: React.FC = () => {
       <div className="p-4 border-b border-sidebar-border">
         <Link to="/admin" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-sidebar-primary flex items-center justify-center">
-            <span className="text-sidebar-primary-foreground font-bold text-sm">A</span>
+            <span className="text-sidebar-primary-foreground font-bold text-sm">
+              {getInitials(userFullName)}
+            </span>
           </div>
           {sidebarOpen && (
             <span className="font-display font-semibold text-lg">Admin</span>
