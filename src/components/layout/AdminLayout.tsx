@@ -75,10 +75,10 @@ export const AdminLayout: React.FC = () => {
   // Contacts - accessible to all roles (viewer, editor, admin, super_admin)
   navItems.push({ icon: <Mail className="w-5 h-5" />, label: t('contacts'), path: '/admin/contatti' });
 
-  // Social - accessible to admin, super_admin (hidden from main nav, accessible via settings or direct URL)
-  // if (canAccessSocial) {
-  //   navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
-  // }
+  // Social - accessible to admin, super_admin
+  if (canAccessSocial) {
+    navItems.push({ icon: <Share2 className="w-5 h-5" />, label: t('social'), path: '/admin/social' });
+  }
 
   const handleSignOut = async () => {
     await signOut();
