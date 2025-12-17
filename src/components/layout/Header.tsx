@@ -102,10 +102,10 @@ export const Header: React.FC = () => {
                   key={link.href}
                   to={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`text-lg font-medium py-2 ${
+                  className={`text-sm font-medium tracking-[0.12em] uppercase py-2 transition-colors hover:text-red-600 ${
                     location.pathname === link.href 
-                      ? 'text-primary' 
-                      : 'text-muted-foreground'
+                      ? 'text-red-600' 
+                      : 'text-black'
                   }`}
                 >
                   {link.label}
