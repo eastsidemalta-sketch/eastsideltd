@@ -97,11 +97,8 @@ const HomePage: React.FC = () => {
 
               <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                 <Link to="/contatti" className="inline-flex items-center px-8 py-4 bg-black text-white font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-colors duration-300 group">
-                  {t('startNow')}
+                  {t('startGettingResults')}
                   <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link to="/servizi" className="inline-flex items-center px-8 py-4 border-2 border-black text-black font-medium text-sm tracking-wider uppercase hover:bg-black hover:text-white transition-colors duration-300">
-                  {t('ourServices')}
                 </Link>
               </div>
             </div>
