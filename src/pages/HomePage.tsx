@@ -81,7 +81,7 @@ const HomePage: React.FC = () => {
             
             {/* Description */}
             <div className="max-w-2xl mb-10 space-y-5">
-              <p className="font-display text-xl md:text-2xl font-medium text-foreground/90 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <p className="font-serif text-xl md:text-2xl italic text-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 {language === 'it' 
                   ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
                   : 'Sites, strategies and performance: everything to grow your business.'}
