@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, Bell, Layout, Facebook, Search } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-
+import heroImage from '@/assets/hero-homepage.jpg';
 
 const HomePage: React.FC = () => {
   const { t, language } = useLanguage();
@@ -61,46 +61,51 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section - Full Width Text */}
-      <section className="min-h-[70vh] flex items-center bg-background">
-        <div className="premium-container w-full py-8 lg:py-12">
-          <div className="max-w-5xl">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
+      {/* Hero Section - Full Width with Background Image */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={heroImage} 
+            alt="Performance Marketing" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/40" />
+        </div>
+        
+        <div className="premium-container w-full py-8 lg:py-12 relative z-10">
+          <div className="max-w-4xl">
+            <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-6 animate-fade-in">
               {t('heroLabel')}
             </p>
             
-            {/* Main Title with Serif Font */}
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl italic text-foreground/90 mb-10 leading-snug">
+            {/* Main Title with Editorial Font */}
+            <h1 className="font-editorial text-5xl md:text-6xl lg:text-8xl text-foreground mb-8 leading-[1.1] animate-fade-in" style={{ animationDelay: '0.1s' }}>
               {language === 'it' 
-                ? 'Performance Marketing & Realizzazione Siti' 
-                : 'Performance Marketing & Website Development'}
+                ? <>Performance Marketing<br /><span className="italic">&</span> Realizzazione Siti</>
+                : <>Performance Marketing<br /><span className="italic">&</span> Website Development</>}
             </h1>
             
             {/* Description */}
-            <div className="max-w-3xl mb-10 space-y-4">
-              <p className="font-elegant text-2xl md:text-3xl italic text-foreground/80 leading-relaxed">
+            <div className="max-w-2xl mb-10 space-y-4">
+              <p className="font-elegant text-xl md:text-2xl italic text-foreground/70 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 {language === 'it' 
                   ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
                   : 'Sites, strategies and performance: everything to grow your business.'}
               </p>
-              <p className="font-elegant text-xl md:text-2xl text-muted-foreground leading-relaxed">
+              <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.3s' }}>
                 {language === 'it'
                   ? 'Dalla strategia alla conversione, ogni progetto è ottimizzato per ottenere risultati misurabili.'
                   : 'From strategy to conversion, every project is optimized for measurable results.'}
               </p>
-              <p className="font-elegant text-lg md:text-xl text-muted-foreground leading-relaxed">
-                {language === 'it'
-                  ? 'Siti web performanti e campagne data-driven progettati per trasformare il traffico in clienti.'
-                  : 'High-performing websites and data-driven campaigns designed to turn traffic into customers.'}
-              </p>
-              <p className="font-serif text-2xl md:text-4xl font-bold italic text-primary mt-8">
+              <p className="font-editorial text-3xl md:text-4xl text-primary mt-8 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                 {language === 'it'
                   ? 'Meno promesse. Più numeri.'
                   : 'Less promises. More numbers.'}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
               <Link to="/contatti" className="premium-button group">
                 {t('startNow')}
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -118,10 +123,10 @@ const HomePage: React.FC = () => {
         <div className="premium-container">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-20">
             <div>
-              <p className="text-primary font-medium tracking-widest uppercase text-sm mb-4">
+              <p className="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4">
                 {t('servicesLabel')}
               </p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">
+              <h2 className="font-editorial text-4xl md:text-5xl">
                 {t('whatWeDo')}
               </h2>
             </div>
@@ -131,13 +136,14 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
-            {services.map((service) => (
+            {services.map((service, index) => (
               <Link
                 key={service.slug}
                 to={`/servizi/${service.slug}`}
-                className="premium-card bg-background group"
+                className="premium-card bg-background group transition-all duration-300 hover:bg-primary/5 hover:shadow-lg"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <span className="service-number">{service.number}</span>
+                <span className="service-number font-editorial text-5xl text-primary/20 group-hover:text-primary/40 transition-colors">{service.number}</span>
                 <div className="mt-6">
                   <div className="flex items-center gap-3 mb-4">
                     <service.icon className="w-5 h-5 text-primary" />
@@ -148,7 +154,7 @@ const HomePage: React.FC = () => {
                   <p className="text-muted-foreground leading-relaxed">
                     {service.description}
                   </p>
-                  <div className="mt-6 flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-6 flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-0 group-hover:translate-x-2">
                     {t('learnMore')}
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </div>
@@ -160,15 +166,18 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-32 bg-foreground text-background">
+      <section className="py-32 bg-foreground text-background relative overflow-hidden">
+        {/* Decorative element */}
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent" />
+        
         <div className="premium-container">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-2">
+              <div key={index} className="text-center group">
+                <div className="font-editorial text-5xl md:text-6xl lg:text-7xl mb-2 group-hover:text-primary transition-colors duration-300">
                   {stat.value}
                 </div>
-                <div className="text-background/60 font-light">
+                <div className="text-background/60 font-light uppercase tracking-wider text-sm">
                   {stat.label}
                 </div>
               </div>
@@ -178,13 +187,14 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-32">
-        <div className="premium-container">
+      <section className="py-32 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 to-transparent" />
+        <div className="premium-container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="premium-heading mb-6">
+            <h2 className="font-editorial text-4xl md:text-5xl lg:text-6xl mb-6">
               {t('ctaTitle')}
             </h2>
-            <p className="premium-subheading mx-auto mb-12">
+            <p className="font-elegant text-xl md:text-2xl italic text-muted-foreground mx-auto mb-12">
               {t('ctaDescription')}
             </p>
             <Link to="/contatti" className="premium-button group">

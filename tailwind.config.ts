@@ -23,6 +23,7 @@ export default {
         body: ['Space Grotesk', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
         elegant: ['Cormorant Garamond', 'Georgia', 'serif'],
+        editorial: ['DM Serif Display', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
