@@ -78,22 +78,22 @@ const HomePage: React.FC = () => {
             
             {/* Description */}
             <div className="max-w-3xl mb-10 space-y-4">
-              <p className="font-serif text-2xl md:text-3xl italic text-foreground/80 leading-relaxed">
+              <p className="font-elegant text-2xl md:text-3xl italic text-foreground/80 leading-relaxed">
                 {language === 'it' 
                   ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
                   : 'Sites, strategies and performance: everything to grow your business.'}
               </p>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+              <p className="font-elegant text-xl md:text-2xl text-muted-foreground leading-relaxed">
                 {language === 'it'
                   ? 'Dalla strategia alla conversione, ogni progetto è ottimizzato per ottenere risultati misurabili.'
                   : 'From strategy to conversion, every project is optimized for measurable results.'}
               </p>
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="font-elegant text-lg md:text-xl text-muted-foreground leading-relaxed">
                 {language === 'it'
                   ? 'Siti web performanti e campagne data-driven progettati per trasformare il traffico in clienti.'
                   : 'High-performing websites and data-driven campaigns designed to turn traffic into customers.'}
               </p>
-              <p className="font-serif text-xl md:text-2xl italic text-primary mt-6">
+              <p className="font-serif text-2xl md:text-4xl font-bold italic text-primary mt-8">
                 {language === 'it'
                   ? 'Meno promesse. Più numeri.'
                   : 'Less promises. More numbers.'}
