@@ -109,11 +109,8 @@ const HomePage: React.FC = () => {
               <img 
                 src={heroImage} 
                 alt="Digital marketing agency workspace"
-                className="w-full h-full object-contain min-h-[60vh] mix-blend-multiply"
+                className="w-full h-full object-contain min-h-[60vh] mix-blend-multiply brightness-105 contrast-105"
               />
-              {/* Overlay accent */}
-              <div className="absolute bottom-10 left-10 w-24 h-24 border-2 border-red-600/50" />
-              <div className="absolute bottom-6 left-6 w-24 h-24 bg-red-600/20" />
             </div>
           </div>
         </div>
