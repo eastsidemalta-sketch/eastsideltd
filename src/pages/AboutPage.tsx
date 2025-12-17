@@ -89,7 +89,7 @@ const AboutPage: React.FC = () => {
               <img 
                 src={logoEastside} 
                 alt="EastSide Logo" 
-                className="h-16 md:h-20 object-contain mb-6"
+                className="h-32 md:h-40 object-contain mb-6 mix-blend-multiply"
               />
               <div className="text-center">
                 <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
