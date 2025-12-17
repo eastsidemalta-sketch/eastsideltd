@@ -80,13 +80,13 @@ const HomePage: React.FC = () => {
             </h1>
             
             {/* Description */}
-            <div className="max-w-2xl mb-10 space-y-4">
-              <p className="font-elegant text-xl md:text-2xl italic text-foreground/70 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <div className="max-w-2xl mb-10 space-y-5">
+              <p className="font-display text-xl md:text-2xl font-medium text-foreground/90 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 {language === 'it' 
                   ? 'Siti, strategie e performance: tutto per far crescere il tuo business.'
                   : 'Sites, strategies and performance: everything to grow your business.'}
               </p>
-              <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <p className="font-display text-base md:text-lg text-muted-foreground leading-relaxed animate-fade-in" style={{ animationDelay: '0.3s' }}>
                 {language === 'it'
                   ? 'Dalla strategia alla conversione, ogni progetto è ottimizzato per ottenere risultati misurabili.'
                   : 'From strategy to conversion, every project is optimized for measurable results.'}
