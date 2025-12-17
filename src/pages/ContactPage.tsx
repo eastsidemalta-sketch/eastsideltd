@@ -209,8 +209,8 @@ const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 -mt-16 md:-mt-10">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 pt-4 md:pt-0">
+      <section className="py-20 lg:py-32 -mt-20 md:-mt-16">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20 pt-2 md:pt-0">
           <div className="max-w-3xl">
             <div className="w-16 h-[2px] bg-red-600 mb-6" />
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-8 leading-tight">
