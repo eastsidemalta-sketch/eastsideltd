@@ -17,7 +17,9 @@ import {
   PanelTop,
   PanelBottom,
   UserCheck,
-  History
+  History,
+  FileCheck,
+  Shield
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -130,6 +132,12 @@ export const AdminLayout: React.FC = () => {
   // Footer - accessible to admin, super_admin
   if (isAdmin) {
     navItems.push({ icon: <PanelBottom className="w-5 h-5" />, label: 'Footer', path: '/admin/footer' });
+  }
+
+  // Legal pages - accessible to admin, super_admin
+  if (isAdmin) {
+    navItems.push({ icon: <FileCheck className="w-5 h-5" />, label: language === 'it' ? 'Condizioni Generali' : 'Terms', path: '/condizioni-generali' });
+    navItems.push({ icon: <Shield className="w-5 h-5" />, label: 'Privacy', path: '/privacy' });
   }
 
   // Changelog - accessible only to super_admin

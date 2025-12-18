@@ -168,6 +168,14 @@ export const Footer: React.FC = () => {
             {copyrightText}
           </p>
           <div className="flex gap-6">
+            <Link to="/condizioni-generali" className="text-background/40 hover:text-background/60 transition-colors text-sm">
+              {language === 'it' ? 'Condizioni Generali' : 
+               language === 'en' ? 'Terms & Conditions' :
+               language === 'fr' ? 'Conditions Générales' : 'Términos y Condiciones'}
+            </Link>
+            <Link to="/privacy" className="text-background/40 hover:text-background/60 transition-colors text-sm">
+              Privacy Policy
+            </Link>
             <button 
               onClick={() => (window as any).openCookiePreferences?.()}
               className="text-background/40 hover:text-background/60 transition-colors text-sm"
@@ -176,9 +184,6 @@ export const Footer: React.FC = () => {
                language === 'en' ? 'Manage cookies' :
                language === 'fr' ? 'Gérer les cookies' : 'Gestionar cookies'}
             </button>
-            <Link to="/admin" className="text-background/40 hover:text-background/60 transition-colors text-sm">
-              Admin
-            </Link>
           </div>
         </div>
       </div>
