@@ -1,5 +1,5 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.1.1";
+export const SITE_VERSION = "1.2.0";
 
 // Tipo per la storia delle versioni
 export interface VersionEntry {
@@ -12,6 +12,23 @@ export interface VersionEntry {
 
 // Changelog delle versioni
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.2.0",
+    date: "2025-12-18",
+    changes: [
+      "Favicon personalizzato con logo EastSide",
+      "Informazioni contatto gestibili da admin (email, telefono, indirizzo, CAP, città, paese)",
+      "Campo Cognome aggiunto al modulo contatti",
+      "Miglioramento sicurezza: policy RLS profiles separate per utenti e admin"
+    ],
+    files: [
+      "index.html",
+      "public/favicon.jpg",
+      "src/pages/admin/AdminContactSettings.tsx",
+      "src/pages/ContactPage.tsx"
+    ],
+    sql: "ALTER TABLE contact_settings ADD COLUMN display_email, display_phone, display_address_line1, display_address_line2, display_postal_code, display_city, display_country; ALTER TABLE contact_settings ADD COLUMN show_lastname_field; ALTER TABLE contact_submissions ADD COLUMN last_name; DROP POLICY + CREATE POLICY profiles (separate user/admin SELECT);"
+  },
   {
     version: "1.1.1",
     date: "2025-01-18",
