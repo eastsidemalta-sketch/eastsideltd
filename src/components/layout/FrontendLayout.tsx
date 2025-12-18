@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CookieConsent } from '@/components/CookieConsent';
@@ -11,8 +11,14 @@ import { useAuth } from '@/contexts/AuthContext';
 export const FrontendLayout: React.FC = () => {
   usePageTracking();
   const { user, isSuperAdmin, isAdmin } = useAuth();
+  const location = useLocation();
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   useEffect(() => {
     const checkMaintenance = async () => {
