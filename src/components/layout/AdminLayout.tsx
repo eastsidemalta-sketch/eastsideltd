@@ -134,7 +134,7 @@ export const AdminLayout: React.FC = () => {
 
   // Changelog - accessible only to super_admin
   if (isSuperAdmin) {
-    navItems.push({ icon: <History className="w-5 h-5" />, label: language === 'it' ? 'Storico Modifiche' : 'Changelog', path: '/admin/changelog' });
+    navItems.push({ icon: <History className="w-5 h-5" />, label: language === 'it' ? 'Versione sito' : 'Site Version', path: '/admin/changelog' });
   }
 
   const handleSignOut = async () => {
