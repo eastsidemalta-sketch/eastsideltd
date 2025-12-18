@@ -19,6 +19,8 @@ import DigitalMarketingPage from "@/pages/DigitalMarketingPage";
 import ContactPage from "@/pages/ContactPage";
 import PagesListPage from "@/pages/PagesListPage";
 import DynamicPage from "@/pages/DynamicPage";
+import TermsPage from "@/pages/TermsPage";
+import PrivacyPage from "@/pages/PrivacyPage";
 import AuthPage from "@/pages/AuthPage";
 import ResetPasswordPage from "@/pages/ResetPasswordPage";
 import NotFound from "@/pages/NotFound";
@@ -129,6 +131,8 @@ const AppRoutes = () => {
         <Route path="/pagine" element={<PagesListPage />} />
         <Route path="/pagina/:slug" element={<DynamicPage />} />
         <Route path="/contatti" element={<ContactPage />} />
+        <Route path="/condizioni-generali" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
       </Route>
 
       {/* Auth Routes */}
