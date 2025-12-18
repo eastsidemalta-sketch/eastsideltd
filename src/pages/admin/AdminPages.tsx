@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2, FileText, Globe, Eye, Send, Copy } from 'lucide-react';
+import { Plus, Edit, Trash2, FileText, Globe, Eye, Send, Copy, History, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,7 +13,9 @@ import { supabase } from '@/integrations/supabase/client';
 import ImageUpload from '@/components/admin/ImageUpload';
 import ContentEditor from '@/components/admin/ContentEditor';
 import SaveConfirmationDialog from '@/components/admin/SaveConfirmationDialog';
-
+import { useAuth } from '@/contexts/AuthContext';
+import { format, Locale } from 'date-fns';
+import { it, enUS, fr, es } from 'date-fns/locale';
 interface Page {
   id: string;
   slug: string;
@@ -31,6 +33,29 @@ interface Page {
   meta_description_es: string | null;
   featured_image_url: string | null;
   is_published: boolean;
+  created_at: string;
+}
+
+interface PageVersion {
+  id: string;
+  page_id: string;
+  version_number: number;
+  slug: string;
+  title_it: string | null;
+  title_en: string | null;
+  title_fr: string | null;
+  title_es: string | null;
+  content_it: string | null;
+  content_en: string | null;
+  content_fr: string | null;
+  content_es: string | null;
+  meta_description_it: string | null;
+  meta_description_en: string | null;
+  meta_description_fr: string | null;
+  meta_description_es: string | null;
+  featured_image_url: string | null;
+  is_published: boolean;
+  created_by: string | null;
   created_at: string;
 }
 
@@ -52,9 +77,12 @@ const emptyPage: Omit<Page, 'id' | 'created_at'> = {
   is_published: false,
 };
 
+const dateLocales: Record<string, Locale> = { it, en: enUS, fr, es };
+
 const AdminPages: React.FC = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
+  const { isSuperAdmin, user } = useAuth();
   const [pages, setPages] = useState<Page[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -64,6 +92,12 @@ const AdminPages: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'saved'>('all');
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [pendingPublish, setPendingPublish] = useState(false);
+  
+  // Version history state
+  const [versionsDialogOpen, setVersionsDialogOpen] = useState(false);
+  const [selectedPageForVersions, setSelectedPageForVersions] = useState<Page | null>(null);
+  const [versions, setVersions] = useState<PageVersion[]>([]);
+  const [loadingVersions, setLoadingVersions] = useState(false);
 
   const filteredPages = pages.filter(page => {
     if (statusFilter === 'all') return true;
@@ -110,6 +144,48 @@ const AdminPages: React.FC = () => {
 
     try {
       if (editingPage.id) {
+        // Fetch current page data to save as version
+        const { data: currentPage } = await supabase
+          .from('pages')
+          .select('*')
+          .eq('id', editingPage.id)
+          .single();
+
+        if (currentPage) {
+          // Get the next version number
+          const { data: latestVersion } = await supabase
+            .from('page_versions')
+            .select('version_number')
+            .eq('page_id', editingPage.id)
+            .order('version_number', { ascending: false })
+            .limit(1)
+            .single();
+
+          const nextVersionNumber = (latestVersion?.version_number || 0) + 1;
+
+          // Save current version before updating
+          await supabase.from('page_versions').insert({
+            page_id: editingPage.id,
+            version_number: nextVersionNumber,
+            slug: currentPage.slug,
+            title_it: currentPage.title_it,
+            title_en: currentPage.title_en,
+            title_fr: currentPage.title_fr,
+            title_es: currentPage.title_es,
+            content_it: currentPage.content_it,
+            content_en: currentPage.content_en,
+            content_fr: currentPage.content_fr,
+            content_es: currentPage.content_es,
+            meta_description_it: currentPage.meta_description_it,
+            meta_description_en: currentPage.meta_description_en,
+            meta_description_fr: currentPage.meta_description_fr,
+            meta_description_es: currentPage.meta_description_es,
+            featured_image_url: currentPage.featured_image_url,
+            is_published: currentPage.is_published,
+            created_by: user?.id,
+          });
+        }
+
         // Update
         const { error } = await supabase
           .from('pages')
@@ -178,6 +254,88 @@ const AdminPages: React.FC = () => {
       });
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Version history functions (only for super_admin)
+  const fetchVersions = async (pageId: string) => {
+    setLoadingVersions(true);
+    try {
+      const { data, error } = await supabase
+        .from('page_versions')
+        .select('*')
+        .eq('page_id', pageId)
+        .order('version_number', { ascending: false });
+
+      if (error) throw error;
+      setVersions(data || []);
+    } catch (error) {
+      console.error('Error fetching versions:', error);
+      setVersions([]);
+    } finally {
+      setLoadingVersions(false);
+    }
+  };
+
+  const openVersionsDialog = async (page: Page) => {
+    setSelectedPageForVersions(page);
+    setVersionsDialogOpen(true);
+    await fetchVersions(page.id);
+  };
+
+  const restoreVersion = async (version: PageVersion) => {
+    if (!confirm(language === 'it' 
+      ? 'Sei sicuro di voler ripristinare questa versione? La versione attuale verrà sovrascritta.' 
+      : 'Are you sure you want to restore this version? The current version will be overwritten.'
+    )) return;
+
+    try {
+      // Update page with version data
+      const { error } = await supabase
+        .from('pages')
+        .update({
+          slug: version.slug,
+          title_it: version.title_it,
+          title_en: version.title_en,
+          title_fr: version.title_fr,
+          title_es: version.title_es,
+          content_it: version.content_it,
+          content_en: version.content_en,
+          content_fr: version.content_fr,
+          content_es: version.content_es,
+          meta_description_it: version.meta_description_it,
+          meta_description_en: version.meta_description_en,
+          meta_description_fr: version.meta_description_fr,
+          meta_description_es: version.meta_description_es,
+          featured_image_url: version.featured_image_url,
+          is_published: version.is_published,
+        })
+        .eq('id', version.page_id);
+
+      if (error) throw error;
+
+      // Delete all versions for this page (cleanup)
+      await supabase
+        .from('page_versions')
+        .delete()
+        .eq('page_id', version.page_id);
+
+      toast({
+        title: t('success'),
+        description: language === 'it' ? 'Versione ripristinata con successo' : 'Version restored successfully'
+      });
+
+      setVersionsDialogOpen(false);
+      setSelectedPageForVersions(null);
+      setVersions([]);
+      fetchPages();
+    } catch (error: any) {
+      console.error('Error restoring version:', error);
+      toast({
+        title: t('error'),
+        description: error.message || (language === 'it' ? 'Errore nel ripristino' : 'Error restoring'),
+        variant: 'destructive'
+      });
     }
   };
 
@@ -397,6 +555,16 @@ const AdminPages: React.FC = () => {
                         >
                           <Copy className="w-4 h-4" />
                         </Button>
+                        {isSuperAdmin && (
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => openVersionsDialog(page)}
+                            title={language === 'it' ? 'Cronologia versioni' : 'Version history'}
+                          >
+                            <History className="w-4 h-4" />
+                          </Button>
+                        )}
                         {page.slug !== 'home' && (
                           <Button 
                             variant="ghost" 
@@ -554,6 +722,64 @@ const AdminPages: React.FC = () => {
         onConfirm={handleConfirmSave}
         saving={saving}
       />
+
+      {/* Version History Dialog - Only for Super Admin */}
+      {isSuperAdmin && (
+        <Dialog open={versionsDialogOpen} onOpenChange={setVersionsDialogOpen}>
+          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>
+                {language === 'it' ? 'Cronologia versioni' : 'Version History'}
+                {selectedPageForVersions && (
+                  <span className="text-muted-foreground font-normal ml-2">
+                    - {selectedPageForVersions[`title_${language}` as keyof Page] as string || selectedPageForVersions.title_it || selectedPageForVersions.slug}
+                  </span>
+                )}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="py-4">
+              {loadingVersions ? (
+                <div className="text-center py-8 text-muted-foreground">{t('loading')}</div>
+              ) : versions.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  {language === 'it' ? 'Nessuna versione precedente disponibile' : 'No previous versions available'}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {versions.map((version) => (
+                    <div 
+                      key={version.id} 
+                      className="flex items-center justify-between p-4 rounded-lg border bg-muted/30 hover:bg-muted/50 transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="font-medium">
+                          {language === 'it' ? 'Versione' : 'Version'} {version.version_number}
+                        </div>
+                        <div className="text-sm text-muted-foreground">
+                          {format(new Date(version.created_at), 'PPpp', { locale: dateLocales[language] || dateLocales.it })}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {version[`title_${language}` as keyof PageVersion] as string || version.title_it || version.slug}
+                        </div>
+                      </div>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => restoreVersion(version)}
+                        className="gap-2"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                        {language === 'it' ? 'Ripristina' : 'Restore'}
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 };
