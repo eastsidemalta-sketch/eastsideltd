@@ -1,12 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layout, Database, Target, Smartphone, Zap, Shield } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/i18n/LanguageContext';
-import heroImage from '@/assets/hero-webdev-dashboard.jpg';
+import { supabase } from '@/integrations/supabase/client';
+import defaultHeroImage from '@/assets/hero-webdev-dashboard.jpg';
+
+interface PageMeta {
+  title_it: string | null;
+  title_en: string | null;
+  title_fr: string | null;
+  title_es: string | null;
+  meta_description_it: string | null;
+  meta_description_en: string | null;
+  meta_description_fr: string | null;
+  meta_description_es: string | null;
+  featured_image_url: string | null;
+}
 
 const WebDevelopmentPage: React.FC = () => {
   const { language } = useLanguage();
+  const [pageMeta, setPageMeta] = useState<PageMeta | null>(null);
 
+  useEffect(() => {
+    const fetchMeta = async () => {
+      const { data } = await supabase
+        .from('pages')
+        .select('title_it, title_en, title_fr, title_es, meta_description_it, meta_description_en, meta_description_fr, meta_description_es, featured_image_url')
+        .eq('slug', 'sviluppo-web')
+        .single();
+      if (data) setPageMeta(data);
+    };
+    fetchMeta();
+  }, []);
+
+  const metaTitle = pageMeta?.[`title_${language}` as keyof PageMeta] as string || (language === 'it' ? 'Sviluppo Web' : language === 'fr' ? 'Développement Web' : language === 'es' ? 'Desarrollo Web' : 'Web Development');
+  const metaDescription = pageMeta?.[`meta_description_${language}` as keyof PageMeta] as string || '';
+  const heroImage = pageMeta?.featured_image_url || defaultHeroImage;
   const services = [
     {
       number: '01',
@@ -79,7 +109,12 @@ const WebDevelopmentPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <Helmet>
+        <title>{metaTitle}</title>
+        {metaDescription && <meta name="description" content={metaDescription} />}
+      </Helmet>
+      <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative min-h-[80vh] flex items-center bg-white -mt-[80px] md:-mt-[84px]">
         <div className="w-full">
@@ -206,6 +241,7 @@ const WebDevelopmentPage: React.FC = () => {
         </div>
       </section>
     </div>
+    </>
   );
 };
 
