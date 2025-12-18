@@ -111,6 +111,12 @@ const AccessDenied: React.FC = () => {
 };
 
 const AppRoutes = () => {
+  const AdminRouteTree = () => (
+    <ProtectedRoute>
+      <AdminLayout />
+    </ProtectedRoute>
+  );
+
   return (
     <Routes>
       {/* Frontend Routes */}
@@ -124,37 +130,179 @@ const AppRoutes = () => {
         <Route path="/pagina/:slug" element={<DynamicPage />} />
         <Route path="/contatti" element={<ContactPage />} />
       </Route>
-      
+
       {/* Auth Routes */}
       <Route path="/accesso" element={<AuthPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
-      
-      {/* Admin Routes */}
-      <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+
+      {/* Admin Routes (main + alias for custom slug) */}
+      <Route path="/admin" element={<AdminRouteTree />}>
         <Route index element={<AdminDashboard />} />
         {/* Contacts - accessible to all roles */}
         <Route path="contatti" element={<AdminContacts />} />
-        <Route path="contatti/impostazioni" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminContactSettings /></RoleProtectedRoute>} />
+        <Route
+          path="contatti/impostazioni"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminContactSettings />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Pages - accessible to editor, admin, super_admin */}
-        <Route path="pagine" element={<RoleProtectedRoute allowedRoles={['editor', 'admin', 'super_admin']}><AdminPages /></RoleProtectedRoute>} />
+        <Route
+          path="pagine"
+          element={
+            <RoleProtectedRoute allowedRoles={["editor", "admin", "super_admin"]}>
+              <AdminPages />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Settings - accessible to admin, super_admin */}
-        <Route path="impostazioni" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminSettings /></RoleProtectedRoute>} />
+        <Route
+          path="impostazioni"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminSettings />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Accounts - accessible to admin, super_admin */}
-        <Route path="account" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminAccounts /></RoleProtectedRoute>} />
+        <Route
+          path="account"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminAccounts />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Social - accessible to admin, super_admin */}
-        <Route path="social" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminSocial /></RoleProtectedRoute>} />
+        <Route
+          path="social"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminSocial />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Profile - accessible to all */}
         <Route path="profilo" element={<AdminProfile />} />
         {/* Templates - accessible to admin, super_admin */}
-        <Route path="template" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminTemplates /></RoleProtectedRoute>} />
+        <Route
+          path="template"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminTemplates />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Header - accessible to admin, super_admin */}
-        <Route path="header" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminHeader /></RoleProtectedRoute>} />
+        <Route
+          path="header"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminHeader />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Footer - accessible to admin, super_admin */}
-        <Route path="footer" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminFooter /></RoleProtectedRoute>} />
+        <Route
+          path="footer"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminFooter />
+            </RoleProtectedRoute>
+          }
+        />
         {/* Changelog - accessible only to super_admin */}
-        <Route path="changelog" element={<RoleProtectedRoute allowedRoles={['super_admin']}><AdminChangelog /></RoleProtectedRoute>} />
+        <Route
+          path="changelog"
+          element={
+            <RoleProtectedRoute allowedRoles={["super_admin"]}>
+              <AdminChangelog />
+            </RoleProtectedRoute>
+          }
+        />
       </Route>
-      
+
+      {/* Alias: /pannello-admin -> same admin app */}
+      <Route path="/pannello-admin" element={<AdminRouteTree />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="contatti" element={<AdminContacts />} />
+        <Route
+          path="contatti/impostazioni"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminContactSettings />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="pagine"
+          element={
+            <RoleProtectedRoute allowedRoles={["editor", "admin", "super_admin"]}>
+              <AdminPages />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="impostazioni"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminSettings />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="account"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminAccounts />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="social"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminSocial />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route path="profilo" element={<AdminProfile />} />
+        <Route
+          path="template"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminTemplates />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="header"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminHeader />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="footer"
+          element={
+            <RoleProtectedRoute allowedRoles={["admin", "super_admin"]}>
+              <AdminFooter />
+            </RoleProtectedRoute>
+          }
+        />
+        <Route
+          path="changelog"
+          element={
+            <RoleProtectedRoute allowedRoles={["super_admin"]}>
+              <AdminChangelog />
+            </RoleProtectedRoute>
+          }
+        />
+      </Route>
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
