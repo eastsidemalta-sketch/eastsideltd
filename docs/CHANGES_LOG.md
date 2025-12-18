@@ -4,16 +4,30 @@ Ogni modifica viene registrata qui con data, versione e dettagli.
 
 ---
 
+## v1.1.1 (2025-01-18)
+
+### Modifiche:
+- ✅ Aggiunta pagina "Storico Modifiche" visibile solo a super_admin
+- ✅ Sistema di tracking modifiche completo con file e SQL
+- ✅ Aggiunta voce nel menu admin sidebar
+
+### File Modificati:
+- `src/pages/admin/AdminChangelog.tsx` (nuovo)
+- `src/config/version.ts`
+- `src/App.tsx`
+- `src/components/layout/AdminLayout.tsx`
+
+---
+
 ## v1.1.0 (2025-01-18)
 
 ### Modifiche:
-- ✅ Aggiunto sistema di versioning (`src/config/version.ts`)
-- ✅ Pagine Web Development e Marketing Digitale convertite a ibride
-- ✅ Corretto pulsante Anteprima in AdminPages per route dedicate
-- ✅ Fix ContentEditor: modalità Visual ora supporta Enter per nuove righe
-- ✅ Creato pacchetto clone completo (`docs/`)
+- ✅ Aggiunto sistema di versioning del sito
+- ✅ Pagine Web Development e Marketing Digitale convertite a ibride (immagine hero da DB)
+- ✅ Corretto pulsante Anteprima per pagine con route dedicate
+- ✅ Migliorato ContentEditor: modalità Visual ora supporta Enter per nuove righe
+- ✅ Creato pacchetto clone completo (docs/)
 - ✅ Aggiunta visualizzazione versione in Dashboard Admin
-- ✅ Creato sistema di log modifiche
 
 ### File Modificati:
 - `src/config/version.ts` (nuovo)
@@ -37,14 +51,14 @@ Ogni modifica viene registrata qui con data, versione e dettagli.
 ### Modifiche:
 - ✅ Versione iniziale del sito
 - ✅ Sistema multi-lingua (IT, EN, FR, ES)
-- ✅ Homepage ibrida
-- ✅ Admin panel completo
-- ✅ Sistema ruoli utente
-- ✅ Header e Footer dinamici
-- ✅ Cookie consent GDPR
+- ✅ Homepage ibrida (layout React + SEO da DB)
+- ✅ Admin panel completo con gestione pagine, utenti, contatti
+- ✅ Sistema ruoli: super_admin, admin, editor, viewer
+- ✅ Gestione header e footer dinamica
+- ✅ Cookie consent GDPR compliant
 - ✅ Maintenance mode
-- ✅ Versioning pagine
-- ✅ Impersonation utenti
+- ✅ Sistema di versioning pagine (solo super_admin)
+- ✅ Impersonation utenti (solo super_admin)
 
 ### File Principali:
 - Tutto il contenuto di `src/`
@@ -53,7 +67,7 @@ Ogni modifica viene registrata qui con data, versione e dettagli.
 
 <!-- TEMPLATE PER NUOVE MODIFICHE - COPIA SOTTO -->
 <!--
-## v1.1.1 (DATA)
+## v1.1.2 (DATA)
 
 ### Modifiche:
 - ✅ Descrizione modifica 1
