@@ -323,9 +323,21 @@ const AdminFooter: React.FC = () => {
           </Button>
         </CardHeader>
         <CardContent>
+          <p className="text-sm text-muted-foreground mb-4">
+            {language === 'it' 
+              ? `Sul sito verranno mostrate solo le prime ${settings?.columns_count || 3} colonne (in base all'impostazione "Numero Colonne" sopra).` 
+              : `Only the first ${settings?.columns_count || 3} columns will be shown on the site (based on "Number of Columns" setting above).`}
+          </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {columns.slice(0, settings?.columns_count || 3).map((column) => (
-              <div key={column.id} className="border rounded-lg p-4 space-y-3">
+            {columns.map((column) => {
+              const isHidden = column.column_number > (settings?.columns_count || 3);
+              return (
+              <div key={column.id} className={`border rounded-lg p-4 space-y-3 ${isHidden ? 'opacity-50 border-dashed' : ''}`}>
+                {isHidden && (
+                  <span className="text-xs bg-muted px-2 py-1 rounded">
+                    {language === 'it' ? 'Non visibile sul sito' : 'Not visible on site'}
+                  </span>
+                )}
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">
                     {column[`title_${language}` as keyof FooterColumn] as string || column.title_it || `Colonna ${column.column_number}`}
@@ -365,7 +377,8 @@ const AdminFooter: React.FC = () => {
                   {language === 'it' ? 'Aggiungi Link' : 'Add Link'}
                 </Button>
               </div>
-            ))}
+              );
+            })}
           </div>
         </CardContent>
       </Card>
