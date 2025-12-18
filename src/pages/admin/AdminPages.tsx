@@ -373,15 +373,15 @@ const AdminPages: React.FC = () => {
                     <td className="px-4 py-3 text-muted-foreground font-mono text-sm">/{page.slug}</td>
                     <td className="px-4 py-3">
                       <Badge 
-                        className={page.is_published 
-                          ? 'bg-green-500/20 text-green-700 dark:text-green-400 border border-green-500/30' 
-                          : 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 border border-yellow-500/30'}
+                        className={`cursor-pointer transition-all duration-200 ${page.is_published 
+                          ? 'bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/40 hover:bg-green-500/25' 
+                          : 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/40 hover:bg-amber-500/25'}`}
                         onClick={() => togglePublished(page)}
-                        style={{ cursor: 'pointer' }}
                       >
+                        <span className={`inline-block w-1.5 h-1.5 rounded-full mr-1.5 ${page.is_published ? 'bg-green-500' : 'bg-amber-500'}`} />
                         {page.is_published 
-                          ? (language === 'it' ? '● Pubblicata' : '● Published')
-                          : (language === 'it' ? '○ Salvata' : '○ Saved')}
+                          ? (language === 'it' ? 'Pubblicata' : 'Published')
+                          : (language === 'it' ? 'Bozza' : 'Draft')}
                       </Badge>
                     </td>
                     <td className="px-4 py-3 text-right">
