@@ -1,5 +1,5 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.2.1";
+export const SITE_VERSION = "1.2.2";
 
 // Tipo per la storia delle versioni
 export interface VersionEntry {
@@ -12,6 +12,17 @@ export interface VersionEntry {
 
 // Changelog delle versioni
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.2.2",
+    date: "2025-12-18",
+    changes: [
+      "Fix: Admin Footer ora mostra tutte le colonne create, non solo quelle visibili sul sito",
+      "Aggiunto indicatore visivo per colonne non visibili sul frontend (basato su impostazione Numero Colonne)"
+    ],
+    files: [
+      "src/pages/admin/AdminFooter.tsx"
+    ]
+  },
   {
     version: "1.2.1",
     date: "2025-12-18",
