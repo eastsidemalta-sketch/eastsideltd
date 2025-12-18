@@ -448,6 +448,36 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
           </Tooltip>
           
           <Separator orientation="vertical" className="h-6 mx-1" />
+
+          {/* Font selector */}
+          <Select 
+            disabled={viewMode !== 'code'}
+            onValueChange={(font) => {
+              if (viewMode === 'code' && textareaRef.current) {
+                const textarea = textareaRef.current;
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const selectedText = value.substring(start, end) || 'testo';
+                const fontMarkdown = `<span style="font-family: ${font}">${selectedText}</span>`;
+                const newValue = value.substring(0, start) + fontMarkdown + value.substring(end);
+                onChange(newValue);
+              }
+            }}
+          >
+            <SelectTrigger className={`w-[120px] h-8 text-xs ${viewMode !== 'code' ? 'opacity-50' : ''}`}>
+              <SelectValue placeholder={language === 'it' ? 'Font' : 'Font'} />
+            </SelectTrigger>
+            <SelectContent className="bg-popover border border-border shadow-lg z-50">
+              <SelectItem value="Arial">Arial</SelectItem>
+              <SelectItem value="Times New Roman">Times New Roman</SelectItem>
+              <SelectItem value="Verdana">Verdana</SelectItem>
+              <SelectItem value="Georgia">Georgia</SelectItem>
+              <SelectItem value="Courier New">Courier New</SelectItem>
+              <SelectItem value="Trebuchet MS">Trebuchet MS</SelectItem>
+            </SelectContent>
+          </Select>
+          
+          <Separator orientation="vertical" className="h-6 mx-1" />
           
           <Button
             type="button"
@@ -500,7 +530,7 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
         />
       ) : (
         /* Visual Editor with drag-and-drop */
-        <div className="space-y-3 min-h-[300px] p-4 border border-border rounded-lg bg-background">
+        <div className="space-y-3 min-h-[300px] p-4 pl-14 border border-border rounded-lg bg-background">
           {blocks.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-muted-foreground mb-4">
@@ -533,32 +563,34 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                     : 'border-border hover:border-primary/50'
                 }`}
               >
-                {/* Drag handle and controls */}
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1 bg-background rounded-lg shadow-md border border-border p-1 z-10">
-                  <div className="cursor-grab active:cursor-grabbing p-1 hover:bg-muted rounded">
-                    <GripVertical className="w-4 h-4 text-muted-foreground" />
+                {/* Drag handle and controls - hidden when editing this block */}
+                {editingBlockIndex !== index && (
+                  <div className="absolute -left-12 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1 bg-background rounded-lg shadow-md border border-border p-1 z-10">
+                    <div className="cursor-grab active:cursor-grabbing p-1 hover:bg-muted rounded">
+                      <GripVertical className="w-4 h-4 text-muted-foreground" />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="w-6 h-6"
+                      onClick={() => moveBlock(index, 'up')}
+                      disabled={index === 0}
+                    >
+                      <ArrowUp className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="w-6 h-6"
+                      onClick={() => moveBlock(index, 'down')}
+                      disabled={index === blocks.length - 1}
+                    >
+                      <ArrowDown className="w-3 h-3" />
+                    </Button>
                   </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="w-6 h-6"
-                    onClick={() => moveBlock(index, 'up')}
-                    disabled={index === 0}
-                  >
-                    <ArrowUp className="w-3 h-3" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="w-6 h-6"
-                    onClick={() => moveBlock(index, 'down')}
-                    disabled={index === blocks.length - 1}
-                  >
-                    <ArrowDown className="w-3 h-3" />
-                  </Button>
-                </div>
+                )}
 
                 {block.type === 'image' ? (
                   /* Image Block */
