@@ -11,6 +11,7 @@ import { z } from 'zod';
 
 interface ContactSettings {
   show_name_field: boolean;
+  show_lastname_field: boolean;
   show_phone_field: boolean;
   show_subject_field: boolean;
   show_message_field: boolean;
@@ -30,6 +31,7 @@ interface ContactSettings {
 
 const contactSchema = z.object({
   name: z.string().trim().max(100, 'Name too long').optional(),
+  last_name: z.string().trim().max(100, 'Last name too long').optional(),
   email: z.string().trim().email('Invalid email').max(255, 'Email too long'),
   phone: z.string().trim().max(30, 'Phone too long').optional(),
   subject: z.string().trim().max(200, 'Subject too long').optional(),
@@ -44,6 +46,7 @@ const ContactPage: React.FC = () => {
   const [settings, setSettings] = useState<ContactSettings | null>(null);
   const [formData, setFormData] = useState({
     name: '',
+    last_name: '',
     email: '',
     phone: '',
     subject: '',
@@ -57,28 +60,32 @@ const ContactPage: React.FC = () => {
       subtitle: 'Hai un progetto in mente? Parliamone insieme e scopriamo come possiamo aiutarti a raggiungere i tuoi obiettivi di marketing.',
       formTitle: 'Inviaci un messaggio',
       address: 'Indirizzo',
-      errorSending: "Errore nell'invio del messaggio"
+      errorSending: "Errore nell'invio del messaggio",
+      lastName: 'Cognome'
     },
     en: {
       title: 'Contact Us',
       subtitle: 'Have a project in mind? Let\'s talk about it together and discover how we can help you achieve your marketing goals.',
       formTitle: 'Send us a message',
       address: 'Address',
-      errorSending: 'Error sending message'
+      errorSending: 'Error sending message',
+      lastName: 'Last Name'
     },
     fr: {
       title: 'Contactez-nous',
       subtitle: 'Vous avez un projet en tête? Parlons-en ensemble et découvrons comment nous pouvons vous aider à atteindre vos objectifs marketing.',
       formTitle: 'Envoyez-nous un message',
       address: 'Adresse',
-      errorSending: "Erreur lors de l'envoi du message"
+      errorSending: "Erreur lors de l'envoi du message",
+      lastName: 'Nom de famille'
     },
     es: {
       title: 'Contáctanos',
       subtitle: '¿Tienes un proyecto en mente? Hablemos juntos y descubramos cómo podemos ayudarte a alcanzar tus objetivos de marketing.',
       formTitle: 'Envíanos un mensaje',
       address: 'Dirección',
-      errorSending: 'Error al enviar el mensaje'
+      errorSending: 'Error al enviar el mensaje',
+      lastName: 'Apellido'
     }
   };
 
@@ -92,7 +99,7 @@ const ContactPage: React.FC = () => {
     try {
       const { data, error } = await supabase
         .from('contact_settings')
-        .select('show_name_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es, display_email, display_phone, display_address_line1, display_address_line2, display_postal_code, display_city, display_country')
+        .select('show_name_field, show_lastname_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es, display_email, display_phone, display_address_line1, display_address_line2, display_postal_code, display_city, display_country')
         .limit(1)
         .maybeSingle();
 
@@ -101,6 +108,7 @@ const ContactPage: React.FC = () => {
       if (data) {
         setSettings({
           show_name_field: data.show_name_field ?? true,
+          show_lastname_field: data.show_lastname_field ?? true,
           show_phone_field: data.show_phone_field ?? true,
           show_subject_field: data.show_subject_field ?? true,
           show_message_field: data.show_message_field ?? true,
@@ -120,6 +128,7 @@ const ContactPage: React.FC = () => {
       } else {
         setSettings({
           show_name_field: true,
+          show_lastname_field: true,
           show_phone_field: true,
           show_subject_field: true,
           show_message_field: true,
@@ -141,6 +150,7 @@ const ContactPage: React.FC = () => {
       console.error('Error fetching contact settings:', error);
       setSettings({
         show_name_field: true,
+        show_lastname_field: true,
         show_phone_field: true,
         show_subject_field: true,
         show_message_field: true,
@@ -201,6 +211,7 @@ const ContactPage: React.FC = () => {
         .from('contact_submissions')
         .insert({
           name: formData.name || null,
+          last_name: formData.last_name || null,
           email: formData.email,
           phone: formData.phone || null,
           subject: formData.subject || null,
@@ -214,7 +225,7 @@ const ContactPage: React.FC = () => {
         description: getSuccessMessage()
       });
 
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+      setFormData({ name: '', last_name: '', email: '', phone: '', subject: '', message: '' });
     } catch (error) {
       toast({
         title: t('error'),
@@ -332,18 +343,31 @@ const ContactPage: React.FC = () => {
                         />
                       </div>
                     )}
-                    <div className={`space-y-2 ${!settings?.show_name_field ? 'sm:col-span-2' : ''}`}>
-                      <Label htmlFor="email" className="text-sm font-medium">{t('email')} *</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
-                        required
-                        maxLength={255}
-                      />
-                    </div>
+                    {settings?.show_lastname_field && (
+                      <div className="space-y-2">
+                        <Label htmlFor="last_name" className="text-sm font-medium">{content.lastName}</Label>
+                        <Input
+                          id="last_name"
+                          value={formData.last_name}
+                          onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
+                          className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                          maxLength={100}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={`space-y-2`}>
+                    <Label htmlFor="email" className="text-sm font-medium">{t('email')} *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="h-12 border-border rounded-none focus:border-primary focus:ring-0"
+                      required
+                      maxLength={255}
+                    />
                   </div>
 
                   {(settings?.show_phone_field || settings?.show_subject_field) && (
