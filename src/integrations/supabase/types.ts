@@ -316,6 +316,83 @@ export type Database = {
         }
         Relationships: []
       }
+      page_versions: {
+        Row: {
+          content_en: string | null
+          content_es: string | null
+          content_fr: string | null
+          content_it: string | null
+          created_at: string
+          created_by: string | null
+          featured_image_url: string | null
+          id: string
+          is_published: boolean | null
+          meta_description_en: string | null
+          meta_description_es: string | null
+          meta_description_fr: string | null
+          meta_description_it: string | null
+          page_id: string
+          slug: string
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          title_it: string | null
+          version_number: number
+        }
+        Insert: {
+          content_en?: string | null
+          content_es?: string | null
+          content_fr?: string | null
+          content_it?: string | null
+          created_at?: string
+          created_by?: string | null
+          featured_image_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          meta_description_en?: string | null
+          meta_description_es?: string | null
+          meta_description_fr?: string | null
+          meta_description_it?: string | null
+          page_id: string
+          slug: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          title_it?: string | null
+          version_number?: number
+        }
+        Update: {
+          content_en?: string | null
+          content_es?: string | null
+          content_fr?: string | null
+          content_it?: string | null
+          created_at?: string
+          created_by?: string | null
+          featured_image_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          meta_description_en?: string | null
+          meta_description_es?: string | null
+          meta_description_fr?: string | null
+          meta_description_it?: string | null
+          page_id?: string
+          slug?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          title_it?: string | null
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "page_versions_page_id_fkey"
+            columns: ["page_id"]
+            isOneToOne: false
+            referencedRelation: "pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       page_views: {
         Row: {
           created_at: string
