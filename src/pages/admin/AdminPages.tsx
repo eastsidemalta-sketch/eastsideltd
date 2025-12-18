@@ -698,7 +698,19 @@ const AdminPages: React.FC = () => {
                     <Button 
                       type="button"
                       variant="outline" 
-                      onClick={() => window.open(editingPage.slug === 'home' ? '/' : `/pagina/${editingPage.slug}`, '_blank')}
+                      onClick={() => {
+                        // Handle special routes
+                        const specialRoutes: Record<string, string> = {
+                          'home': '/',
+                          'sviluppo-web': '/sviluppo-web',
+                          'marketing-digitale': '/marketing-digitale',
+                          'chi-siamo': '/chi-siamo',
+                          'contatti': '/contatti',
+                          'servizi': '/servizi',
+                        };
+                        const url = specialRoutes[editingPage.slug!] || `/pagina/${editingPage.slug}`;
+                        window.open(url, '_blank');
+                      }}
                       className="gap-2"
                     >
                       <Eye className="w-4 h-4" />
