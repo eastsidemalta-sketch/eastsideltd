@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Plus, Edit, Trash2, FileText, Globe, Eye, Send, Copy, History, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -83,6 +84,7 @@ const AdminPages: React.FC = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   const { isSuperAdmin, user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [pages, setPages] = useState<Page[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -110,6 +112,21 @@ const AdminPages: React.FC = () => {
   useEffect(() => {
     fetchPages();
   }, []);
+
+  // Handle edit query parameter to auto-open editor
+  useEffect(() => {
+    const editSlug = searchParams.get('edit');
+    if (editSlug && pages.length > 0 && !dialogOpen) {
+      const pageToEdit = pages.find(p => p.slug === editSlug);
+      if (pageToEdit) {
+        setEditingPage({ ...pageToEdit });
+        setActiveLang('it');
+        setDialogOpen(true);
+        // Clear the query param
+        setSearchParams({});
+      }
+    }
+  }, [searchParams, pages, dialogOpen]);
 
   const fetchPages = async () => {
     try {

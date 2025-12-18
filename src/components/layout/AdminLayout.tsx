@@ -134,10 +134,10 @@ export const AdminLayout: React.FC = () => {
     navItems.push({ icon: <PanelBottom className="w-5 h-5" />, label: 'Footer', path: '/admin/footer' });
   }
 
-  // Legal pages - accessible to admin, super_admin
+  // Legal pages - accessible to admin, super_admin (link to pages editor)
   if (isAdmin) {
-    navItems.push({ icon: <FileCheck className="w-5 h-5" />, label: language === 'it' ? 'Condizioni Generali' : 'Terms', path: '/condizioni-generali' });
-    navItems.push({ icon: <Shield className="w-5 h-5" />, label: 'Privacy', path: '/privacy' });
+    navItems.push({ icon: <FileCheck className="w-5 h-5" />, label: language === 'it' ? 'Condizioni Generali' : 'Terms', path: '/admin/pagine?edit=condizioni-generali' });
+    navItems.push({ icon: <Shield className="w-5 h-5" />, label: 'Privacy', path: '/admin/pagine?edit=privacy' });
   }
 
   // Changelog - accessible only to super_admin
