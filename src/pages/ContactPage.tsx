@@ -23,6 +23,9 @@ interface ContactSettings {
   display_phone: string;
   display_address_line1: string;
   display_address_line2: string;
+  display_postal_code: string;
+  display_city: string;
+  display_country: string;
 }
 
 const contactSchema = z.object({
@@ -89,7 +92,7 @@ const ContactPage: React.FC = () => {
     try {
       const { data, error } = await supabase
         .from('contact_settings')
-        .select('show_name_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es, display_email, display_phone, display_address_line1, display_address_line2')
+        .select('show_name_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es, display_email, display_phone, display_address_line1, display_address_line2, display_postal_code, display_city, display_country')
         .limit(1)
         .maybeSingle();
 
@@ -109,7 +112,10 @@ const ContactPage: React.FC = () => {
           display_email: data.display_email || 'info@eastside.agency',
           display_phone: data.display_phone || '+39 02 1234567',
           display_address_line1: data.display_address_line1 || 'Via Roma 123',
-          display_address_line2: data.display_address_line2 || '00100 Roma, Italia'
+          display_address_line2: data.display_address_line2 || '',
+          display_postal_code: data.display_postal_code || '00100',
+          display_city: data.display_city || 'Roma',
+          display_country: data.display_country || 'Italia'
         });
       } else {
         setSettings({
@@ -125,7 +131,10 @@ const ContactPage: React.FC = () => {
           display_email: 'info@eastside.agency',
           display_phone: '+39 02 1234567',
           display_address_line1: 'Via Roma 123',
-          display_address_line2: '00100 Roma, Italia'
+          display_address_line2: '',
+          display_postal_code: '00100',
+          display_city: 'Roma',
+          display_country: 'Italia'
         });
       }
     } catch (error) {
@@ -143,7 +152,10 @@ const ContactPage: React.FC = () => {
         display_email: 'info@eastside.agency',
         display_phone: '+39 02 1234567',
         display_address_line1: 'Via Roma 123',
-        display_address_line2: '00100 Roma, Italia'
+        display_address_line2: '',
+        display_postal_code: '00100',
+        display_city: 'Roma',
+        display_country: 'Italia'
       });
     } finally {
       setSettingsLoading(false);
@@ -277,7 +289,11 @@ const ContactPage: React.FC = () => {
                   </div>
                   <h3 className="font-serif italic text-lg">{content.address}</h3>
                 </div>
-                <p className="text-muted-foreground pl-16 font-light">{settings?.display_address_line1}<br />{settings?.display_address_line2}</p>
+                <p className="text-muted-foreground pl-16 font-light">
+                  {settings?.display_address_line1}
+                  {settings?.display_address_line2 && <><br />{settings.display_address_line2}</>}
+                  <br />{settings?.display_postal_code} {settings?.display_city}, {settings?.display_country}
+                </p>
               </div>
             </div>
 

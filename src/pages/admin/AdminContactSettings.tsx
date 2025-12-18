@@ -25,6 +25,9 @@ interface ContactSettings {
   display_phone: string;
   display_address_line1: string;
   display_address_line2: string;
+  display_postal_code: string;
+  display_city: string;
+  display_country: string;
 }
 
 const translations = {
@@ -37,6 +40,9 @@ const translations = {
   displayPhone: { it: 'Telefono da mostrare', en: 'Display Phone', fr: 'Téléphone à afficher', es: 'Teléfono a mostrar' },
   addressLine1: { it: 'Indirizzo (riga 1)', en: 'Address (line 1)', fr: 'Adresse (ligne 1)', es: 'Dirección (línea 1)' },
   addressLine2: { it: 'Indirizzo (riga 2)', en: 'Address (line 2)', fr: 'Adresse (ligne 2)', es: 'Dirección (línea 2)' },
+  postalCode: { it: 'Codice Postale', en: 'Postal Code', fr: 'Code Postal', es: 'Código Postal' },
+  city: { it: 'Città', en: 'City', fr: 'Ville', es: 'Ciudad' },
+  country: { it: 'Paese', en: 'Country', fr: 'Pays', es: 'País' },
   formFields: { it: 'Campi del Modulo', en: 'Form Fields', fr: 'Champs du Formulaire', es: 'Campos del Formulario' },
   formFieldsDescription: { it: 'Seleziona quali campi mostrare nel modulo di contatto', en: 'Select which fields to show in the contact form', fr: 'Sélectionnez les champs à afficher dans le formulaire de contact', es: 'Selecciona qué campos mostrar en el formulario de contacto' },
   nameField: { it: 'Campo Nome', en: 'Name Field', fr: 'Champ Nom', es: 'Campo Nombre' },
@@ -92,7 +98,10 @@ const AdminContactSettings: React.FC = () => {
           display_email: data.display_email || 'info@eastside.agency',
           display_phone: data.display_phone || '+39 02 1234567',
           display_address_line1: data.display_address_line1 || 'Via Roma 123',
-          display_address_line2: data.display_address_line2 || '00100 Roma, Italia'
+          display_address_line2: data.display_address_line2 || '',
+          display_postal_code: data.display_postal_code || '00100',
+          display_city: data.display_city || 'Roma',
+          display_country: data.display_country || 'Italia'
         });
       } else {
         // Create default settings if none exist
@@ -126,7 +135,10 @@ const AdminContactSettings: React.FC = () => {
             display_email: newData.display_email || 'info@eastside.agency',
             display_phone: newData.display_phone || '+39 02 1234567',
             display_address_line1: newData.display_address_line1 || 'Via Roma 123',
-            display_address_line2: newData.display_address_line2 || '00100 Roma, Italia'
+            display_address_line2: newData.display_address_line2 || '',
+            display_postal_code: newData.display_postal_code || '00100',
+            display_city: newData.display_city || 'Roma',
+            display_country: newData.display_country || 'Italia'
           });
         }
       }
@@ -163,7 +175,10 @@ const AdminContactSettings: React.FC = () => {
           display_email: settings.display_email,
           display_phone: settings.display_phone,
           display_address_line1: settings.display_address_line1,
-          display_address_line2: settings.display_address_line2
+          display_address_line2: settings.display_address_line2,
+          display_postal_code: settings.display_postal_code,
+          display_city: settings.display_city,
+          display_country: settings.display_country
         })
         .eq('id', settings.id);
 
@@ -263,6 +278,39 @@ const AdminContactSettings: React.FC = () => {
                 id="addressLine2"
                 value={settings.display_address_line2}
                 onChange={(e) => setSettings({ ...settings, display_address_line2: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="postalCode">
+                {tr('postalCode')}
+              </Label>
+              <Input
+                id="postalCode"
+                value={settings.display_postal_code}
+                onChange={(e) => setSettings({ ...settings, display_postal_code: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="city">
+                {tr('city')}
+              </Label>
+              <Input
+                id="city"
+                value={settings.display_city}
+                onChange={(e) => setSettings({ ...settings, display_city: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="country">
+                {tr('country')}
+              </Label>
+              <Input
+                id="country"
+                value={settings.display_country}
+                onChange={(e) => setSettings({ ...settings, display_country: e.target.value })}
                 className="input-styled"
               />
             </div>

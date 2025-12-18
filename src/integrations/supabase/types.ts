@@ -20,8 +20,11 @@ export type Database = {
           created_at: string
           display_address_line1: string | null
           display_address_line2: string | null
+          display_city: string | null
+          display_country: string | null
           display_email: string | null
           display_phone: string | null
+          display_postal_code: string | null
           enable_captcha: boolean | null
           id: string
           show_message_field: boolean | null
@@ -39,8 +42,11 @@ export type Database = {
           created_at?: string
           display_address_line1?: string | null
           display_address_line2?: string | null
+          display_city?: string | null
+          display_country?: string | null
           display_email?: string | null
           display_phone?: string | null
+          display_postal_code?: string | null
           enable_captcha?: boolean | null
           id?: string
           show_message_field?: boolean | null
@@ -58,8 +64,11 @@ export type Database = {
           created_at?: string
           display_address_line1?: string | null
           display_address_line2?: string | null
+          display_city?: string | null
+          display_country?: string | null
           display_email?: string | null
           display_phone?: string | null
+          display_postal_code?: string | null
           enable_captcha?: boolean | null
           id?: string
           show_message_field?: boolean | null
