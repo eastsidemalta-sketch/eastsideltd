@@ -515,17 +515,29 @@ const AdminPages: React.FC = () => {
                   <tr key={page.id} className="hover:bg-muted/30 transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <FileText className="w-4 h-4 text-primary" />
-                        </div>
-                        <span className="font-medium text-foreground">
-                          {page[`title_${language}` as keyof Page] as string || page.title_it || page.slug}
-                        </span>
-                        {page.slug === 'home' && (
-                          <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30">
-                            Home
-                          </Badge>
+                        {page.featured_image_url ? (
+                          <div className="w-12 h-12 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+                            <img 
+                              src={page.featured_image_url} 
+                              alt="" 
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <FileText className="w-5 h-5 text-primary" />
+                          </div>
                         )}
+                        <div className="flex flex-col">
+                          <span className="font-medium text-foreground">
+                            {page[`title_${language}` as keyof Page] as string || page.title_it || page.slug}
+                          </span>
+                          {page.slug === 'home' && (
+                            <Badge className="w-fit mt-1 bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                              Home
+                            </Badge>
+                          )}
+                        </div>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground font-mono text-sm">/{page.slug}</td>
