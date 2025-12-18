@@ -1,4 +1,5 @@
 import React, { useRef, useState, useMemo, useCallback } from 'react';
+import DOMPurify from 'dompurify';
 import { Image, Upload, X, Loader2, GripVertical, ArrowUp, ArrowDown, Eye, Code, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Quote, Plus, Type } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -47,37 +48,56 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
   const [editingBlockIndex, setEditingBlockIndex] = useState<number | null>(null);
   const [newBlockContent, setNewBlockContent] = useState<string | null>(null);
 
+  // DOMPurify configuration for safe HTML rendering
+  const purifyConfig = useMemo(() => ({
+    ALLOWED_TAGS: [
+      'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+      'p', 'br', 'hr',
+      'strong', 'b', 'em', 'i', 'u', 's', 'del', 'ins',
+      'ul', 'ol', 'li',
+      'blockquote', 'pre', 'code',
+      'a', 'img',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td',
+      'div', 'span'
+    ],
+    ALLOWED_ATTR: ['class', 'href', 'src', 'alt', 'title', 'target', 'rel', 'style'],
+    ALLOW_DATA_ATTR: false,
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'button'],
+    FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'onfocus', 'onblur']
+  }), []);
+
   // Render content for visual preview (handles both HTML and markdown)
   const renderForVisual = useCallback((text: string) => {
     // Check if content contains HTML tags
     const hasHtml = /<[a-z][\s\S]*>/i.test(text);
     
+    let html: string;
+    
     if (hasHtml) {
-      // Content is HTML - render it directly but sanitize scripts
-      return text
-        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-        .replace(/on\w+="[^"]*"/gi, '');
+      // Content is HTML - sanitize with DOMPurify
+      html = text;
+    } else {
+      // Content is markdown - convert to HTML
+      html = text
+        // Headers
+        .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold mt-3 mb-1">$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2 class="text-xl font-semibold mt-3 mb-1">$1</h2>')
+        .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold mt-3 mb-1">$1</h1>')
+        // Bold and Italic
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold">$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em class="italic">$1</em>')
+        // Lists
+        .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
+        .replace(/^(\d+)\. (.+)$/gm, '<li class="ml-4 list-decimal">$2</li>')
+        // Quotes
+        .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground">$1</blockquote>')
+        // Line breaks for plain text
+        .replace(/\n/g, '<br/>');
     }
     
-    // Content is markdown - convert to HTML
-    let html = text
-      // Headers
-      .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold mt-3 mb-1">$1</h3>')
-      .replace(/^## (.+)$/gm, '<h2 class="text-xl font-semibold mt-3 mb-1">$1</h2>')
-      .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold mt-3 mb-1">$1</h1>')
-      // Bold and Italic
-      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold">$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em class="italic">$1</em>')
-      // Lists
-      .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
-      .replace(/^(\d+)\. (.+)$/gm, '<li class="ml-4 list-decimal">$2</li>')
-      // Quotes
-      .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground">$1</blockquote>')
-      // Line breaks for plain text
-      .replace(/\n/g, '<br/>');
-    
-    return html;
-  }, []);
+    // Sanitize all HTML with DOMPurify to prevent XSS attacks
+    return DOMPurify.sanitize(html, purifyConfig);
+  }, [purifyConfig]);
 
   // Reference to the active visual contentEditable editor
   const visualEditorRef = useRef<HTMLDivElement>(null);
