@@ -13,6 +13,7 @@ interface ContactSettings {
   id: string;
   contact_email: string;
   show_name_field: boolean;
+  show_lastname_field: boolean;
   show_phone_field: boolean;
   show_subject_field: boolean;
   show_message_field: boolean;
@@ -46,6 +47,7 @@ const translations = {
   formFields: { it: 'Campi del Modulo', en: 'Form Fields', fr: 'Champs du Formulaire', es: 'Campos del Formulario' },
   formFieldsDescription: { it: 'Seleziona quali campi mostrare nel modulo di contatto', en: 'Select which fields to show in the contact form', fr: 'Sélectionnez les champs à afficher dans le formulaire de contact', es: 'Selecciona qué campos mostrar en el formulario de contacto' },
   nameField: { it: 'Campo Nome', en: 'Name Field', fr: 'Champ Nom', es: 'Campo Nombre' },
+  lastnameField: { it: 'Campo Cognome', en: 'Last Name Field', fr: 'Champ Nom de famille', es: 'Campo Apellido' },
   phoneField: { it: 'Campo Telefono', en: 'Phone Field', fr: 'Champ Téléphone', es: 'Campo Teléfono' },
   subjectField: { it: 'Campo Oggetto', en: 'Subject Field', fr: 'Champ Sujet', es: 'Campo Asunto' },
   messageField: { it: 'Campo Messaggio', en: 'Message Field', fr: 'Champ Message', es: 'Campo Mensaje' },
@@ -87,6 +89,7 @@ const AdminContactSettings: React.FC = () => {
           id: data.id,
           contact_email: data.contact_email,
           show_name_field: data.show_name_field ?? true,
+          show_lastname_field: data.show_lastname_field ?? true,
           show_phone_field: data.show_phone_field ?? true,
           show_subject_field: data.show_subject_field ?? true,
           show_message_field: data.show_message_field ?? true,
@@ -124,6 +127,7 @@ const AdminContactSettings: React.FC = () => {
             id: newData.id,
             contact_email: newData.contact_email,
             show_name_field: newData.show_name_field ?? true,
+            show_lastname_field: newData.show_lastname_field ?? true,
             show_phone_field: newData.show_phone_field ?? true,
             show_subject_field: newData.show_subject_field ?? true,
             show_message_field: newData.show_message_field ?? true,
@@ -164,6 +168,7 @@ const AdminContactSettings: React.FC = () => {
         .update({
           contact_email: settings.contact_email,
           show_name_field: settings.show_name_field,
+          show_lastname_field: settings.show_lastname_field,
           show_phone_field: settings.show_phone_field,
           show_subject_field: settings.show_subject_field,
           show_message_field: settings.show_message_field,
@@ -359,6 +364,20 @@ const AdminContactSettings: React.FC = () => {
                 id="showName"
                 checked={settings.show_name_field}
                 onCheckedChange={(checked) => setSettings({ ...settings, show_name_field: checked })}
+              />
+            </div>
+
+            <div className="flex items-center justify-between p-3 rounded-lg border border-border">
+              <div className="flex items-center gap-3">
+                {settings.show_lastname_field ? <Eye className="w-4 h-4 text-primary" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}
+                <Label htmlFor="showLastname" className="cursor-pointer">
+                  {tr('lastnameField')}
+                </Label>
+              </div>
+              <Switch
+                id="showLastname"
+                checked={settings.show_lastname_field}
+                onCheckedChange={(checked) => setSettings({ ...settings, show_lastname_field: checked })}
               />
             </div>
 

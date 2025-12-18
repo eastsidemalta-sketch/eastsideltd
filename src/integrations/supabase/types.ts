@@ -27,6 +27,7 @@ export type Database = {
           display_postal_code: string | null
           enable_captcha: boolean | null
           id: string
+          show_lastname_field: boolean | null
           show_message_field: boolean | null
           show_name_field: boolean | null
           show_phone_field: boolean | null
@@ -49,6 +50,7 @@ export type Database = {
           display_postal_code?: string | null
           enable_captcha?: boolean | null
           id?: string
+          show_lastname_field?: boolean | null
           show_message_field?: boolean | null
           show_name_field?: boolean | null
           show_phone_field?: boolean | null
@@ -71,6 +73,7 @@ export type Database = {
           display_postal_code?: string | null
           enable_captcha?: boolean | null
           id?: string
+          show_lastname_field?: boolean | null
           show_message_field?: boolean | null
           show_name_field?: boolean | null
           show_phone_field?: boolean | null
@@ -89,6 +92,7 @@ export type Database = {
           email: string
           id: string
           is_read: boolean | null
+          last_name: string | null
           message: string | null
           name: string | null
           phone: string | null
@@ -99,6 +103,7 @@ export type Database = {
           email: string
           id?: string
           is_read?: boolean | null
+          last_name?: string | null
           message?: string | null
           name?: string | null
           phone?: string | null
@@ -109,6 +114,7 @@ export type Database = {
           email?: string
           id?: string
           is_read?: boolean | null
+          last_name?: string | null
           message?: string | null
           name?: string | null
           phone?: string | null
