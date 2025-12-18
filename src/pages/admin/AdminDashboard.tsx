@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { FileText, Users, Mail, Eye, EyeOff, Clock, CheckCircle, AlertCircle, BarChart3, TrendingUp } from 'lucide-react';
+import { FileText, Users, Mail, Eye, EyeOff, Clock, CheckCircle, AlertCircle, BarChart3, TrendingUp, Info } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
-
+import { SITE_VERSION, VERSION_HISTORY } from '@/config/version';
 interface PageViewStats {
   page_path: string;
   view_count: number;
@@ -466,6 +466,15 @@ const AdminDashboard: React.FC = () => {
       <div className="card-elevated p-6">
         <h2 className="text-lg font-semibold mb-2">{tr('welcome')}</h2>
         <p className="text-muted-foreground">{tr('welcomeDesc')}</p>
+      </div>
+
+      {/* Version Info */}
+      <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+        <Info className="w-3 h-3" />
+        <span>
+          {language === 'it' ? 'Versione sito' : 'Site version'}: <strong>{SITE_VERSION}</strong>
+          {VERSION_HISTORY[0]?.date && ` (${VERSION_HISTORY[0].date})`}
+        </span>
       </div>
     </div>
   );
