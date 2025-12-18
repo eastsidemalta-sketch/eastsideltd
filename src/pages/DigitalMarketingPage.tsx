@@ -139,7 +139,7 @@ const DigitalMarketingPage: React.FC = () => {
             </div>
 
             {/* Right side - image area */}
-            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-10 bg-white">
+            <div className="hidden lg:block lg:col-span-5 relative overflow-hidden pt-32 bg-white">
               <img 
                 src={heroImage} 
                 alt="Digital marketing multichannel advertising"
