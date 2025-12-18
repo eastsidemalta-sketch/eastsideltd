@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2, FileText, Globe, Eye, Send } from 'lucide-react';
+import { Plus, Edit, Trash2, FileText, Globe, Eye, Send, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -232,6 +232,55 @@ const AdminPages: React.FC = () => {
     setDialogOpen(true);
   };
 
+  const handleDuplicate = async (page: Page) => {
+    const newSlug = `${page.slug}-${language === 'it' ? 'copia' : 'copy'}`;
+    
+    // Check if slug already exists and append number if needed
+    let finalSlug = newSlug;
+    let counter = 1;
+    const existingSlugs = pages.map(p => p.slug);
+    while (existingSlugs.includes(finalSlug)) {
+      finalSlug = `${newSlug}-${counter}`;
+      counter++;
+    }
+
+    try {
+      const { error } = await supabase.from('pages').insert({
+        slug: finalSlug,
+        title_it: page.title_it ? `${page.title_it} (${language === 'it' ? 'copia' : 'copy'})` : null,
+        title_en: page.title_en ? `${page.title_en} (copy)` : null,
+        title_fr: page.title_fr ? `${page.title_fr} (copie)` : null,
+        title_es: page.title_es ? `${page.title_es} (copia)` : null,
+        content_it: page.content_it,
+        content_en: page.content_en,
+        content_fr: page.content_fr,
+        content_es: page.content_es,
+        meta_description_it: page.meta_description_it,
+        meta_description_en: page.meta_description_en,
+        meta_description_fr: page.meta_description_fr,
+        meta_description_es: page.meta_description_es,
+        featured_image_url: page.featured_image_url,
+        is_published: false, // Always unpublished initially
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: t('success'),
+        description: language === 'it' ? 'Pagina duplicata con successo' : 'Page duplicated successfully'
+      });
+
+      fetchPages();
+    } catch (error: any) {
+      console.error('Error duplicating page:', error);
+      toast({
+        title: t('error'),
+        description: error.message || (language === 'it' ? 'Errore nella duplicazione' : 'Error duplicating'),
+        variant: 'destructive'
+      });
+    }
+  };
+
   const updateField = (field: string, value: string | boolean) => {
     if (!editingPage) return;
     setEditingPage({ ...editingPage, [field]: value });
@@ -339,6 +388,14 @@ const AdminPages: React.FC = () => {
                       <div className="flex items-center justify-end gap-2">
                         <Button variant="ghost" size="sm" onClick={() => openEditor(page)}>
                           <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          onClick={() => handleDuplicate(page)}
+                          title={language === 'it' ? 'Duplica' : 'Duplicate'}
+                        >
+                          <Copy className="w-4 h-4" />
                         </Button>
                         {page.slug !== 'home' && (
                           <Button 
