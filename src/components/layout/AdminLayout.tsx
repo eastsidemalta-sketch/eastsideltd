@@ -16,7 +16,8 @@ import {
   Palette,
   PanelTop,
   PanelBottom,
-  UserCheck
+  UserCheck,
+  History
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -129,6 +130,11 @@ export const AdminLayout: React.FC = () => {
   // Footer - accessible to admin, super_admin
   if (isAdmin) {
     navItems.push({ icon: <PanelBottom className="w-5 h-5" />, label: 'Footer', path: '/admin/footer' });
+  }
+
+  // Changelog - accessible only to super_admin
+  if (isSuperAdmin) {
+    navItems.push({ icon: <History className="w-5 h-5" />, label: language === 'it' ? 'Storico Modifiche' : 'Changelog', path: '/admin/changelog' });
   }
 
   const handleSignOut = async () => {

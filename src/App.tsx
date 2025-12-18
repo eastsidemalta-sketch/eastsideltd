@@ -35,6 +35,7 @@ import AdminProfile from "@/pages/admin/AdminProfile";
 import AdminTemplates from "@/pages/admin/AdminTemplates";
 import AdminHeader from "@/pages/admin/AdminHeader";
 import AdminFooter from "@/pages/admin/AdminFooter";
+import AdminChangelog from "@/pages/admin/AdminChangelog";
 
 const queryClient = new QueryClient();
 
@@ -150,6 +151,8 @@ const AppRoutes = () => {
         <Route path="header" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminHeader /></RoleProtectedRoute>} />
         {/* Footer - accessible to admin, super_admin */}
         <Route path="footer" element={<RoleProtectedRoute allowedRoles={['admin', 'super_admin']}><AdminFooter /></RoleProtectedRoute>} />
+        {/* Changelog - accessible only to super_admin */}
+        <Route path="changelog" element={<RoleProtectedRoute allowedRoles={['super_admin']}><AdminChangelog /></RoleProtectedRoute>} />
       </Route>
       
       <Route path="*" element={<NotFound />} />

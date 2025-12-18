@@ -1,8 +1,31 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.1.0";
+export const SITE_VERSION = "1.1.1";
+
+// Tipo per la storia delle versioni
+export interface VersionEntry {
+  version: string;
+  date: string;
+  changes: string[];
+  files?: string[];
+  sql?: string;
+}
 
 // Changelog delle versioni
-export const VERSION_HISTORY = [
+export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.1.1",
+    date: "2025-01-18",
+    changes: [
+      "Aggiunta pagina Storico Modifiche visibile solo a super_admin",
+      "Sistema di tracking modifiche completo con file e SQL"
+    ],
+    files: [
+      "src/pages/admin/AdminChangelog.tsx",
+      "src/config/version.ts",
+      "src/App.tsx",
+      "src/components/layout/AdminLayout.tsx"
+    ]
+  },
   {
     version: "1.1.0",
     date: "2025-01-18",
@@ -12,6 +35,18 @@ export const VERSION_HISTORY = [
       "Corretto pulsante Anteprima per pagine con route dedicate",
       "Migliorato ContentEditor: modalità Visual ora supporta correttamente Enter per nuove righe",
       "Creato pacchetto clone completo (docs/)"
+    ],
+    files: [
+      "src/config/version.ts",
+      "src/pages/WebDevelopmentPage.tsx",
+      "src/pages/DigitalMarketingPage.tsx",
+      "src/pages/admin/AdminPages.tsx",
+      "src/pages/admin/AdminDashboard.tsx",
+      "src/components/admin/ContentEditor.tsx",
+      "docs/CLONE_PACKAGE.md",
+      "docs/database-schema.sql",
+      "docs/initial-data.sql",
+      "docs/edge-functions.md"
     ]
   },
   {
