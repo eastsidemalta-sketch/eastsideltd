@@ -79,104 +79,101 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
     return html;
   }, []);
 
-  // Reference to visual mode textarea
-  const visualTextareaRef = useRef<HTMLTextAreaElement>(null);
+  // Reference to the active visual contentEditable editor
+  const visualEditorRef = useRef<HTMLDivElement>(null);
 
-  // Format text helper - works in both modes
+  // Format helper - works in both modes
   const applyFormat = (format: string) => {
-    const textarea = viewMode === 'code' ? textareaRef.current : visualTextareaRef.current;
+    if (viewMode === 'visual') {
+      const el = visualEditorRef.current;
+      if (!el) return;
+
+      // Use browser commands for basic formatting
+      if (format === 'bold') {
+        document.execCommand('bold');
+      } else if (format === 'italic') {
+        document.execCommand('italic');
+      } else {
+        const selection = window.getSelection();
+        if (!selection || selection.rangeCount === 0) return;
+        const range = selection.getRangeAt(0);
+        if (!el.contains(range.commonAncestorContainer)) return;
+
+        const wrapper = document.createElement(
+          format === 'h1' ? 'h1' : format === 'h2' ? 'h2' : format === 'h3' ? 'h3' : format === 'quote' ? 'blockquote' : 'span'
+        );
+        if (format === 'ul' || format === 'ol') {
+          // For lists, just prefix line (simple approach)
+          document.execCommand('insertText', false, format === 'ul' ? '\n- ' : '\n1. ');
+        } else {
+          try {
+            wrapper.appendChild(range.extractContents());
+            range.insertNode(wrapper);
+            selection.removeAllRanges();
+          } catch {
+            // no-op
+          }
+        }
+      }
+
+      // Persist HTML back to state
+      const html = el.innerHTML;
+      if (editingBlockIndex !== null) updateTextBlock(editingBlockIndex, html);
+      else if (newBlockContent !== null) setNewBlockContent(html);
+      return;
+    }
+
+    const textarea = textareaRef.current;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
     const currentValue = textarea.value;
     const selectedText = currentValue.substring(start, end);
-    
+
     let newText = '';
     let cursorOffset = 0;
-    
-    // Use HTML tags for visual mode, markdown for code mode
-    const useHtml = viewMode === 'visual';
-    
+
     switch (format) {
       case 'bold':
-        if (useHtml) {
-          newText = `<strong>${selectedText || 'testo'}</strong>`;
-        } else {
-          newText = `**${selectedText || 'testo'}**`;
-        }
-        cursorOffset = selectedText ? newText.length : (useHtml ? 8 : 2);
+        newText = `**${selectedText || 'testo'}**`;
+        cursorOffset = selectedText ? newText.length : 2;
         break;
       case 'italic':
-        if (useHtml) {
-          newText = `<em>${selectedText || 'testo'}</em>`;
-        } else {
-          newText = `*${selectedText || 'testo'}*`;
-        }
-        cursorOffset = selectedText ? newText.length : (useHtml ? 4 : 1);
+        newText = `*${selectedText || 'testo'}*`;
+        cursorOffset = selectedText ? newText.length : 1;
         break;
       case 'h1':
-        if (useHtml) {
-          newText = `<h1>${selectedText || 'Titolo'}</h1>`;
-        } else {
-          newText = `# ${selectedText || 'Titolo'}`;
-        }
+        newText = `# ${selectedText || 'Titolo'}`;
         cursorOffset = newText.length;
         break;
       case 'h2':
-        if (useHtml) {
-          newText = `<h2>${selectedText || 'Sottotitolo'}</h2>`;
-        } else {
-          newText = `## ${selectedText || 'Sottotitolo'}`;
-        }
+        newText = `## ${selectedText || 'Sottotitolo'}`;
         cursorOffset = newText.length;
         break;
       case 'h3':
-        if (useHtml) {
-          newText = `<h3>${selectedText || 'Sezione'}</h3>`;
-        } else {
-          newText = `### ${selectedText || 'Sezione'}`;
-        }
+        newText = `### ${selectedText || 'Sezione'}`;
         cursorOffset = newText.length;
         break;
       case 'ul':
-        if (useHtml) {
-          newText = `<li>${selectedText || 'elemento'}</li>`;
-        } else {
-          newText = `- ${selectedText || 'elemento'}`;
-        }
+        newText = `- ${selectedText || 'elemento'}`;
         cursorOffset = newText.length;
         break;
       case 'ol':
-        if (useHtml) {
-          newText = `<li>${selectedText || 'elemento'}</li>`;
-        } else {
-          newText = `1. ${selectedText || 'elemento'}`;
-        }
+        newText = `1. ${selectedText || 'elemento'}`;
         cursorOffset = newText.length;
         break;
       case 'quote':
-        if (useHtml) {
-          newText = `<blockquote>${selectedText || 'citazione'}</blockquote>`;
-        } else {
-          newText = `> ${selectedText || 'citazione'}`;
-        }
+        newText = `> ${selectedText || 'citazione'}`;
         cursorOffset = newText.length;
         break;
       default:
         return;
     }
-    
+
     const newValue = currentValue.substring(0, start) + newText + currentValue.substring(end);
-    
-    if (viewMode === 'code') {
-      onChange(newValue);
-    } else if (editingBlockIndex !== null) {
-      updateTextBlock(editingBlockIndex, newValue);
-    } else if (newBlockContent !== null) {
-      setNewBlockContent(newValue);
-    }
-    
+    onChange(newValue);
+
     setTimeout(() => {
       textarea.focus();
       const newPosition = start + cursorOffset;
@@ -498,23 +495,35 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
           {/* Font selector */}
           <Select 
             onValueChange={(font) => {
-              const textarea = viewMode === 'code' ? textareaRef.current : visualTextareaRef.current;
-              if (textarea) {
-                const start = textarea.selectionStart;
-                const end = textarea.selectionEnd;
-                const currentValue = textarea.value;
-                const selectedText = currentValue.substring(start, end) || 'testo';
-                const fontHtml = `<span style="font-family: ${font}">${selectedText}</span>`;
-                const newValue = currentValue.substring(0, start) + fontHtml + currentValue.substring(end);
-                
-                if (viewMode === 'code') {
-                  onChange(newValue);
-                } else if (editingBlockIndex !== null) {
-                  updateTextBlock(editingBlockIndex, newValue);
-                } else if (newBlockContent !== null) {
-                  setNewBlockContent(newValue);
+              if (viewMode === 'visual') {
+                const el = visualEditorRef.current;
+                const selection = window.getSelection();
+                if (!el || !selection || selection.rangeCount === 0) return;
+                const range = selection.getRangeAt(0);
+                if (!el.contains(range.commonAncestorContainer)) return;
+
+                const span = document.createElement('span');
+                span.style.fontFamily = font;
+                try {
+                  span.appendChild(range.extractContents());
+                  range.insertNode(span);
+                  if (editingBlockIndex !== null) updateTextBlock(editingBlockIndex, el.innerHTML);
+                  else if (newBlockContent !== null) setNewBlockContent(el.innerHTML);
+                } catch {
+                  // no-op
                 }
+                return;
               }
+
+              const textarea = textareaRef.current;
+              if (!textarea) return;
+              const start = textarea.selectionStart;
+              const end = textarea.selectionEnd;
+              const currentValue = textarea.value;
+              const selectedText = currentValue.substring(start, end) || 'testo';
+              const fontHtml = `<span style="font-family: ${font}">${selectedText}</span>`;
+              const newValue = currentValue.substring(0, start) + fontHtml + currentValue.substring(end);
+              onChange(newValue);
             }}
           >
             <SelectTrigger className="w-[120px] h-8 text-xs border-primary/30 hover:border-primary">
@@ -674,15 +683,15 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                   /* Text Block - click to edit, otherwise show rendered */
                   <div className="relative p-3 min-h-[60px]">
                     {editingBlockIndex === index ? (
-                      <Textarea
-                        ref={visualTextareaRef}
-                        value={block.content}
-                        onChange={(e) => updateTextBlock(index, e.target.value)}
+                      <div
+                        ref={visualEditorRef}
+                        contentEditable
+                        suppressContentEditableWarning
+                        onInput={(e) => updateTextBlock(index, (e.currentTarget as HTMLDivElement).innerHTML)}
                         onBlur={() => setEditingBlockIndex(null)}
-                        autoFocus
-                        className="min-h-[100px] resize-none border-2 border-primary rounded-md p-2"
-                        placeholder={language === 'it' ? 'Scrivi qui...' : 'Write here...'}
-                      />
+                        className="min-h-[100px] border-2 border-primary rounded-md p-2 bg-background focus:outline-none"
+                        dangerouslySetInnerHTML={{ __html: block.content || '' }}
+                      ></div>
                     ) : (
                       <div 
                         className="prose prose-sm max-w-none cursor-text min-h-[40px] hover:bg-muted/30 rounded p-2 transition-colors"
@@ -710,10 +719,11 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
           {/* New text block being added */}
           {newBlockContent !== null && (
             <div className="relative rounded-lg border-2 border-primary p-3 bg-primary/5">
-              <Textarea
-                ref={visualTextareaRef}
-                value={newBlockContent}
-                onChange={(e) => setNewBlockContent(e.target.value)}
+              <div
+                ref={visualEditorRef}
+                contentEditable
+                suppressContentEditableWarning
+                onInput={(e) => setNewBlockContent((e.currentTarget as HTMLDivElement).innerHTML)}
                 onBlur={() => {
                   if (newBlockContent.trim()) {
                     const newContent = value.trim() + '\n\n' + newBlockContent.trim();
@@ -721,10 +731,10 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                   }
                   setNewBlockContent(null);
                 }}
-                autoFocus
-                className="min-h-[100px] resize-none border border-border rounded-md p-2"
-                placeholder={language === 'it' ? 'Scrivi qui il nuovo testo...' : 'Write your new text here...'}
-              />
+                className="min-h-[100px] border border-border rounded-md p-2 bg-background focus:outline-none"
+                data-placeholder={language === 'it' ? 'Scrivi qui il nuovo testo...' : 'Write your new text here...'}
+                dangerouslySetInnerHTML={{ __html: newBlockContent }}
+              ></div>
             </div>
           )}
 
