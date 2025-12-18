@@ -1,5 +1,5 @@
-import React, { useRef, useState, useMemo } from 'react';
-import { Image, Upload, X, Loader2, GripVertical, ArrowUp, ArrowDown, Eye, Code, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Quote } from 'lucide-react';
+import React, { useRef, useState, useMemo, useCallback } from 'react';
+import { Image, Upload, X, Loader2, GripVertical, ArrowUp, ArrowDown, Eye, Code, Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered, Quote, Plus, Type } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface ContentEditorProps {
   value: string;
@@ -43,65 +44,90 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
   const [imageAlign, setImageAlign] = useState<'left' | 'center' | 'right'>('center');
   const [viewMode, setViewMode] = useState<'code' | 'visual'>('visual');
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [editingBlockIndex, setEditingBlockIndex] = useState<number | null>(null);
 
-  // Format text helper
+  // Render markdown to HTML for visual preview
+  const renderMarkdown = useCallback((text: string) => {
+    let html = text
+      // Escape HTML
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      // Headers
+      .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold mt-3 mb-1">$1</h3>')
+      .replace(/^## (.+)$/gm, '<h2 class="text-xl font-semibold mt-3 mb-1">$1</h2>')
+      .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold mt-3 mb-1">$1</h1>')
+      // Bold and Italic
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold">$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em class="italic">$1</em>')
+      // Lists
+      .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
+      .replace(/^(\d+)\. (.+)$/gm, '<li class="ml-4 list-decimal">$2</li>')
+      // Quotes
+      .replace(/^&gt; (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground">$1</blockquote>')
+      // Line breaks
+      .replace(/\n/g, '<br/>');
+    
+    return html;
+  }, []);
+
+  // Format text helper for code mode
   const applyFormat = (format: string) => {
-    if (!textareaRef.current) return;
-    
-    const textarea = textareaRef.current;
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const selectedText = value.substring(start, end);
-    
-    let newText = '';
-    let cursorOffset = 0;
-    
-    switch (format) {
-      case 'bold':
-        newText = `**${selectedText || 'testo'}**`;
-        cursorOffset = selectedText ? newText.length : 2;
-        break;
-      case 'italic':
-        newText = `*${selectedText || 'testo'}*`;
-        cursorOffset = selectedText ? newText.length : 1;
-        break;
-      case 'h1':
-        newText = `# ${selectedText || 'Titolo'}`;
-        cursorOffset = newText.length;
-        break;
-      case 'h2':
-        newText = `## ${selectedText || 'Sottotitolo'}`;
-        cursorOffset = newText.length;
-        break;
-      case 'h3':
-        newText = `### ${selectedText || 'Sezione'}`;
-        cursorOffset = newText.length;
-        break;
-      case 'ul':
-        newText = `- ${selectedText || 'elemento'}`;
-        cursorOffset = newText.length;
-        break;
-      case 'ol':
-        newText = `1. ${selectedText || 'elemento'}`;
-        cursorOffset = newText.length;
-        break;
-      case 'quote':
-        newText = `> ${selectedText || 'citazione'}`;
-        cursorOffset = newText.length;
-        break;
-      default:
-        return;
+    if (viewMode === 'code' && textareaRef.current) {
+      const textarea = textareaRef.current;
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const selectedText = value.substring(start, end);
+      
+      let newText = '';
+      let cursorOffset = 0;
+      
+      switch (format) {
+        case 'bold':
+          newText = `**${selectedText || 'testo'}**`;
+          cursorOffset = selectedText ? newText.length : 2;
+          break;
+        case 'italic':
+          newText = `*${selectedText || 'testo'}*`;
+          cursorOffset = selectedText ? newText.length : 1;
+          break;
+        case 'h1':
+          newText = `# ${selectedText || 'Titolo'}`;
+          cursorOffset = newText.length;
+          break;
+        case 'h2':
+          newText = `## ${selectedText || 'Sottotitolo'}`;
+          cursorOffset = newText.length;
+          break;
+        case 'h3':
+          newText = `### ${selectedText || 'Sezione'}`;
+          cursorOffset = newText.length;
+          break;
+        case 'ul':
+          newText = `- ${selectedText || 'elemento'}`;
+          cursorOffset = newText.length;
+          break;
+        case 'ol':
+          newText = `1. ${selectedText || 'elemento'}`;
+          cursorOffset = newText.length;
+          break;
+        case 'quote':
+          newText = `> ${selectedText || 'citazione'}`;
+          cursorOffset = newText.length;
+          break;
+        default:
+          return;
+      }
+      
+      const newValue = value.substring(0, start) + newText + value.substring(end);
+      onChange(newValue);
+      
+      setTimeout(() => {
+        textarea.focus();
+        const newPosition = start + cursorOffset;
+        textarea.setSelectionRange(newPosition, newPosition);
+      }, 0);
     }
-    
-    const newValue = value.substring(0, start) + newText + value.substring(end);
-    onChange(newValue);
-    
-    // Set cursor position after formatting
-    setTimeout(() => {
-      textarea.focus();
-      const newPosition = start + cursorOffset;
-      textarea.setSelectionRange(newPosition, newPosition);
-    }, 0);
   };
 
   // Parse content into blocks
@@ -288,88 +314,140 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-1 p-2 bg-muted/50 rounded-lg border border-border">
         <TooltipProvider delayDuration={300}>
-          {/* Formatting buttons - only visible in code mode */}
-          {viewMode === 'code' && (
-            <>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('bold')}>
-                    <Bold className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Grassetto' : 'Bold'}</TooltipContent>
-              </Tooltip>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('italic')}>
-                    <Italic className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Corsivo' : 'Italic'}</TooltipContent>
-              </Tooltip>
-              
-              <Separator orientation="vertical" className="h-6 mx-1" />
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('h1')}>
-                    <Heading1 className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Titolo 1' : 'Heading 1'}</TooltipContent>
-              </Tooltip>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('h2')}>
-                    <Heading2 className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Titolo 2' : 'Heading 2'}</TooltipContent>
-              </Tooltip>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('h3')}>
-                    <Heading3 className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Titolo 3' : 'Heading 3'}</TooltipContent>
-              </Tooltip>
-              
-              <Separator orientation="vertical" className="h-6 mx-1" />
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('ul')}>
-                    <List className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Lista puntata' : 'Bullet list'}</TooltipContent>
-              </Tooltip>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('ol')}>
-                    <ListOrdered className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Lista numerata' : 'Numbered list'}</TooltipContent>
-              </Tooltip>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="w-8 h-8" onClick={() => applyFormat('quote')}>
-                    <Quote className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{language === 'it' ? 'Citazione' : 'Quote'}</TooltipContent>
-              </Tooltip>
-              
-              <Separator orientation="vertical" className="h-6 mx-1" />
-            </>
-          )}
+          {/* Formatting buttons - always visible but only work in code mode */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`} 
+                onClick={() => applyFormat('bold')}
+                disabled={viewMode !== 'code'}
+              >
+                <Bold className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Grassetto' : 'Bold'}</TooltipContent>
+          </Tooltip>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('italic')}
+                disabled={viewMode !== 'code'}
+              >
+                <Italic className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Corsivo' : 'Italic'}</TooltipContent>
+          </Tooltip>
+          
+          <Separator orientation="vertical" className="h-6 mx-1" />
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('h1')}
+                disabled={viewMode !== 'code'}
+              >
+                <Heading1 className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Titolo 1' : 'Heading 1'}</TooltipContent>
+          </Tooltip>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('h2')}
+                disabled={viewMode !== 'code'}
+              >
+                <Heading2 className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Titolo 2' : 'Heading 2'}</TooltipContent>
+          </Tooltip>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('h3')}
+                disabled={viewMode !== 'code'}
+              >
+                <Heading3 className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Titolo 3' : 'Heading 3'}</TooltipContent>
+          </Tooltip>
+          
+          <Separator orientation="vertical" className="h-6 mx-1" />
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('ul')}
+                disabled={viewMode !== 'code'}
+              >
+                <List className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Lista puntata' : 'Bullet list'}</TooltipContent>
+          </Tooltip>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('ol')}
+                disabled={viewMode !== 'code'}
+              >
+                <ListOrdered className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Lista numerata' : 'Numbered list'}</TooltipContent>
+          </Tooltip>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                size="icon" 
+                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                onClick={() => applyFormat('quote')}
+                disabled={viewMode !== 'code'}
+              >
+                <Quote className="w-4 h-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{language === 'it' ? 'Citazione' : 'Quote'}</TooltipContent>
+          </Tooltip>
+          
+          <Separator orientation="vertical" className="h-6 mx-1" />
           
           <Button
             type="button"
@@ -422,18 +500,24 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
         />
       ) : (
         /* Visual Editor with drag-and-drop */
-        <div className="space-y-2 min-h-[300px] p-3 border border-border rounded-lg bg-background">
+        <div className="space-y-3 min-h-[300px] p-4 border border-border rounded-lg bg-background">
           {blocks.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              {language === 'it' 
-                ? 'Inizia a scrivere o aggiungi un\'immagine...' 
-                : 'Start typing or add an image...'}
-              <Textarea
-                value=""
-                onChange={(e) => onChange(e.target.value)}
-                placeholder={placeholder}
-                className="mt-4 min-h-[100px]"
-              />
+            <div className="text-center py-8">
+              <p className="text-muted-foreground mb-4">
+                {language === 'it' 
+                  ? 'Inizia a scrivere o aggiungi un\'immagine...' 
+                  : 'Start typing or add an image...'}
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => onChange(language === 'it' ? 'Inizia a scrivere qui...' : 'Start writing here...')}
+                className="gap-2"
+              >
+                <Type className="w-4 h-4" />
+                {language === 'it' ? 'Aggiungi testo' : 'Add text'}
+              </Button>
             </div>
           ) : (
             blocks.map((block, index) => (
@@ -450,7 +534,7 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 }`}
               >
                 {/* Drag handle and controls */}
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1 bg-background rounded-lg shadow-md border border-border p-1">
+                <div className="absolute -left-1 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1 bg-background rounded-lg shadow-md border border-border p-1 z-10">
                   <div className="cursor-grab active:cursor-grabbing p-1 hover:bg-muted rounded">
                     <GripVertical className="w-4 h-4 text-muted-foreground" />
                   </div>
@@ -478,7 +562,7 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
 
                 {block.type === 'image' ? (
                   /* Image Block */
-                  <div className="relative p-2">
+                  <div className="relative p-3">
                     <img
                       src={block.url}
                       alt={block.alt}
@@ -502,20 +586,30 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                     )}
                   </div>
                 ) : (
-                  /* Text Block */
-                  <div className="p-2">
-                    <Textarea
-                      value={block.content}
-                      onChange={(e) => updateTextBlock(index, e.target.value)}
-                      className="min-h-[80px] resize-none border-0 focus-visible:ring-0 bg-transparent"
-                      placeholder={language === 'it' ? 'Scrivi qui...' : 'Write here...'}
-                    />
-                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  /* Text Block - click to edit, otherwise show rendered */
+                  <div className="relative p-3 min-h-[60px]">
+                    {editingBlockIndex === index ? (
+                      <Textarea
+                        value={block.content}
+                        onChange={(e) => updateTextBlock(index, e.target.value)}
+                        onBlur={() => setEditingBlockIndex(null)}
+                        autoFocus
+                        className="min-h-[100px] resize-none border border-border rounded-md p-2"
+                        placeholder={language === 'it' ? 'Scrivi qui...' : 'Write here...'}
+                      />
+                    ) : (
+                      <div 
+                        className="prose prose-sm max-w-none cursor-text min-h-[40px] hover:bg-muted/30 rounded p-2 transition-colors"
+                        onClick={() => setEditingBlockIndex(index)}
+                        dangerouslySetInnerHTML={{ __html: renderMarkdown(block.content) }}
+                      />
+                    )}
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="w-6 h-6 text-destructive hover:text-destructive"
+                        className="w-6 h-6 text-destructive hover:text-destructive hover:bg-destructive/10"
                         onClick={() => deleteBlock(index)}
                       >
                         <X className="w-3 h-3" />
@@ -533,15 +627,15 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
               type="button"
               variant="outline"
               size="sm"
-              className="w-full border-dashed"
+              className="w-full border-dashed mt-3"
               onClick={() => {
-                // Add placeholder text that will be visible and editable
-                const placeholder = language === 'it' ? 'Scrivi qui il tuo testo...' : 'Write your text here...';
-                const newBlocks = [...blocks, { type: 'text' as const, content: placeholder }];
+                const newBlocks = [...blocks, { type: 'text' as const, content: '' }];
                 rebuildContent(newBlocks);
+                setEditingBlockIndex(blocks.length);
               }}
             >
-              + {language === 'it' ? 'Aggiungi testo' : 'Add text'}
+              <Plus className="w-4 h-4 mr-2" />
+              {language === 'it' ? 'Aggiungi testo' : 'Add text'}
             </Button>
           )}
         </div>
