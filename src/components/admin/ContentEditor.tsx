@@ -79,63 +79,109 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
     return html;
   }, []);
 
-  // Format text helper for code mode
+  // Reference to visual mode textarea
+  const visualTextareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Format text helper - works in both modes
   const applyFormat = (format: string) => {
-    if (viewMode === 'code' && textareaRef.current) {
-      const textarea = textareaRef.current;
-      const start = textarea.selectionStart;
-      const end = textarea.selectionEnd;
-      const selectedText = value.substring(start, end);
-      
-      let newText = '';
-      let cursorOffset = 0;
-      
-      switch (format) {
-        case 'bold':
+    const textarea = viewMode === 'code' ? textareaRef.current : visualTextareaRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const currentValue = textarea.value;
+    const selectedText = currentValue.substring(start, end);
+    
+    let newText = '';
+    let cursorOffset = 0;
+    
+    // Use HTML tags for visual mode, markdown for code mode
+    const useHtml = viewMode === 'visual';
+    
+    switch (format) {
+      case 'bold':
+        if (useHtml) {
+          newText = `<strong>${selectedText || 'testo'}</strong>`;
+        } else {
           newText = `**${selectedText || 'testo'}**`;
-          cursorOffset = selectedText ? newText.length : 2;
-          break;
-        case 'italic':
+        }
+        cursorOffset = selectedText ? newText.length : (useHtml ? 8 : 2);
+        break;
+      case 'italic':
+        if (useHtml) {
+          newText = `<em>${selectedText || 'testo'}</em>`;
+        } else {
           newText = `*${selectedText || 'testo'}*`;
-          cursorOffset = selectedText ? newText.length : 1;
-          break;
-        case 'h1':
+        }
+        cursorOffset = selectedText ? newText.length : (useHtml ? 4 : 1);
+        break;
+      case 'h1':
+        if (useHtml) {
+          newText = `<h1>${selectedText || 'Titolo'}</h1>`;
+        } else {
           newText = `# ${selectedText || 'Titolo'}`;
-          cursorOffset = newText.length;
-          break;
-        case 'h2':
+        }
+        cursorOffset = newText.length;
+        break;
+      case 'h2':
+        if (useHtml) {
+          newText = `<h2>${selectedText || 'Sottotitolo'}</h2>`;
+        } else {
           newText = `## ${selectedText || 'Sottotitolo'}`;
-          cursorOffset = newText.length;
-          break;
-        case 'h3':
+        }
+        cursorOffset = newText.length;
+        break;
+      case 'h3':
+        if (useHtml) {
+          newText = `<h3>${selectedText || 'Sezione'}</h3>`;
+        } else {
           newText = `### ${selectedText || 'Sezione'}`;
-          cursorOffset = newText.length;
-          break;
-        case 'ul':
+        }
+        cursorOffset = newText.length;
+        break;
+      case 'ul':
+        if (useHtml) {
+          newText = `<li>${selectedText || 'elemento'}</li>`;
+        } else {
           newText = `- ${selectedText || 'elemento'}`;
-          cursorOffset = newText.length;
-          break;
-        case 'ol':
+        }
+        cursorOffset = newText.length;
+        break;
+      case 'ol':
+        if (useHtml) {
+          newText = `<li>${selectedText || 'elemento'}</li>`;
+        } else {
           newText = `1. ${selectedText || 'elemento'}`;
-          cursorOffset = newText.length;
-          break;
-        case 'quote':
+        }
+        cursorOffset = newText.length;
+        break;
+      case 'quote':
+        if (useHtml) {
+          newText = `<blockquote>${selectedText || 'citazione'}</blockquote>`;
+        } else {
           newText = `> ${selectedText || 'citazione'}`;
-          cursorOffset = newText.length;
-          break;
-        default:
-          return;
-      }
-      
-      const newValue = value.substring(0, start) + newText + value.substring(end);
-      onChange(newValue);
-      
-      setTimeout(() => {
-        textarea.focus();
-        const newPosition = start + cursorOffset;
-        textarea.setSelectionRange(newPosition, newPosition);
-      }, 0);
+        }
+        cursorOffset = newText.length;
+        break;
+      default:
+        return;
     }
+    
+    const newValue = currentValue.substring(0, start) + newText + currentValue.substring(end);
+    
+    if (viewMode === 'code') {
+      onChange(newValue);
+    } else if (editingBlockIndex !== null) {
+      updateTextBlock(editingBlockIndex, newValue);
+    } else if (newBlockContent !== null) {
+      setNewBlockContent(newValue);
+    }
+    
+    setTimeout(() => {
+      textarea.focus();
+      const newPosition = start + cursorOffset;
+      textarea.setSelectionRange(newPosition, newPosition);
+    }, 0);
   };
 
   // Parse content into blocks
@@ -319,19 +365,18 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
 
   return (
     <div className="space-y-2">
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 p-2 bg-muted/50 rounded-lg border border-border">
+      {/* Toolbar - prominent styling */}
+      <div className="flex flex-wrap items-center gap-1 p-2 bg-primary/5 rounded-lg border-2 border-primary/20 shadow-sm">
         <TooltipProvider delayDuration={300}>
-          {/* Formatting buttons - always visible but only work in code mode */}
+          {/* Formatting buttons - always active */}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button 
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`} 
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('bold')}
-                disabled={viewMode !== 'code'}
               >
                 <Bold className="w-4 h-4" />
               </Button>
@@ -345,9 +390,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('italic')}
-                disabled={viewMode !== 'code'}
               >
                 <Italic className="w-4 h-4" />
               </Button>
@@ -363,9 +407,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('h1')}
-                disabled={viewMode !== 'code'}
               >
                 <Heading1 className="w-4 h-4" />
               </Button>
@@ -379,9 +422,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('h2')}
-                disabled={viewMode !== 'code'}
               >
                 <Heading2 className="w-4 h-4" />
               </Button>
@@ -395,9 +437,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('h3')}
-                disabled={viewMode !== 'code'}
               >
                 <Heading3 className="w-4 h-4" />
               </Button>
@@ -413,9 +454,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('ul')}
-                disabled={viewMode !== 'code'}
               >
                 <List className="w-4 h-4" />
               </Button>
@@ -429,9 +469,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('ol')}
-                disabled={viewMode !== 'code'}
               >
                 <ListOrdered className="w-4 h-4" />
               </Button>
@@ -445,9 +484,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                 type="button" 
                 variant="ghost" 
                 size="icon" 
-                className={`w-8 h-8 ${viewMode !== 'code' ? 'opacity-50' : ''}`}
+                className="w-8 h-8 hover:bg-primary/10 hover:text-primary"
                 onClick={() => applyFormat('quote')}
-                disabled={viewMode !== 'code'}
               >
                 <Quote className="w-4 h-4" />
               </Button>
@@ -459,20 +497,27 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
 
           {/* Font selector */}
           <Select 
-            disabled={viewMode !== 'code'}
             onValueChange={(font) => {
-              if (viewMode === 'code' && textareaRef.current) {
-                const textarea = textareaRef.current;
+              const textarea = viewMode === 'code' ? textareaRef.current : visualTextareaRef.current;
+              if (textarea) {
                 const start = textarea.selectionStart;
                 const end = textarea.selectionEnd;
-                const selectedText = value.substring(start, end) || 'testo';
-                const fontMarkdown = `<span style="font-family: ${font}">${selectedText}</span>`;
-                const newValue = value.substring(0, start) + fontMarkdown + value.substring(end);
-                onChange(newValue);
+                const currentValue = textarea.value;
+                const selectedText = currentValue.substring(start, end) || 'testo';
+                const fontHtml = `<span style="font-family: ${font}">${selectedText}</span>`;
+                const newValue = currentValue.substring(0, start) + fontHtml + currentValue.substring(end);
+                
+                if (viewMode === 'code') {
+                  onChange(newValue);
+                } else if (editingBlockIndex !== null) {
+                  updateTextBlock(editingBlockIndex, newValue);
+                } else if (newBlockContent !== null) {
+                  setNewBlockContent(newValue);
+                }
               }
             }}
           >
-            <SelectTrigger className={`w-[120px] h-8 text-xs ${viewMode !== 'code' ? 'opacity-50' : ''}`}>
+            <SelectTrigger className="w-[120px] h-8 text-xs border-primary/30 hover:border-primary">
               <SelectValue placeholder={language === 'it' ? 'Font' : 'Font'} />
             </SelectTrigger>
             <SelectContent className="bg-popover border border-border shadow-lg z-50">
@@ -630,11 +675,12 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                   <div className="relative p-3 min-h-[60px]">
                     {editingBlockIndex === index ? (
                       <Textarea
+                        ref={visualTextareaRef}
                         value={block.content}
                         onChange={(e) => updateTextBlock(index, e.target.value)}
                         onBlur={() => setEditingBlockIndex(null)}
                         autoFocus
-                        className="min-h-[100px] resize-none border border-border rounded-md p-2"
+                        className="min-h-[100px] resize-none border-2 border-primary rounded-md p-2"
                         placeholder={language === 'it' ? 'Scrivi qui...' : 'Write here...'}
                       />
                     ) : (
@@ -663,8 +709,9 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
           
           {/* New text block being added */}
           {newBlockContent !== null && (
-            <div className="relative rounded-lg border border-primary p-3">
+            <div className="relative rounded-lg border-2 border-primary p-3 bg-primary/5">
               <Textarea
+                ref={visualTextareaRef}
                 value={newBlockContent}
                 onChange={(e) => setNewBlockContent(e.target.value)}
                 onBlur={() => {
