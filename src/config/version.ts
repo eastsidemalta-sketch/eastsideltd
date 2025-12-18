@@ -1,5 +1,5 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.2.0";
+export const SITE_VERSION = "1.2.1";
 
 // Tipo per la storia delle versioni
 export interface VersionEntry {
@@ -12,6 +12,23 @@ export interface VersionEntry {
 
 // Changelog delle versioni
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.2.1",
+    date: "2025-12-18",
+    changes: [
+      "Aggiornate pagine Privacy e Condizioni Generali con dati aziendali reali",
+      "Favicon aggiornato con logo PNG trasparente",
+      "Immagini hero abbassate su pagine Sviluppo Web e Marketing Digitale",
+      "Sicurezza: FORCE ROW LEVEL SECURITY abilitato su profiles e contact_submissions"
+    ],
+    files: [
+      "index.html",
+      "public/favicon.png",
+      "src/pages/WebDevelopmentPage.tsx",
+      "src/pages/DigitalMarketingPage.tsx"
+    ],
+    sql: "UPDATE pages SET content_* WHERE slug IN ('privacy', 'condizioni-generali'); ALTER TABLE profiles FORCE ROW LEVEL SECURITY; ALTER TABLE contact_submissions FORCE ROW LEVEL SECURITY;"
+  },
   {
     version: "1.2.0",
     date: "2025-12-18",
