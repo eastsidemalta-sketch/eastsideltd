@@ -45,6 +45,7 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
   const [viewMode, setViewMode] = useState<'code' | 'visual'>('visual');
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [editingBlockIndex, setEditingBlockIndex] = useState<number | null>(null);
+  const [newBlockContent, setNewBlockContent] = useState<string | null>(null);
 
   // Render markdown to HTML for visual preview
   const renderMarkdown = useCallback((text: string) => {
@@ -653,18 +654,34 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
             ))
           )}
           
+          {/* New text block being added */}
+          {newBlockContent !== null && (
+            <div className="relative rounded-lg border border-primary p-3">
+              <Textarea
+                value={newBlockContent}
+                onChange={(e) => setNewBlockContent(e.target.value)}
+                onBlur={() => {
+                  if (newBlockContent.trim()) {
+                    const newContent = value.trim() + '\n\n' + newBlockContent.trim();
+                    onChange(newContent);
+                  }
+                  setNewBlockContent(null);
+                }}
+                autoFocus
+                className="min-h-[100px] resize-none border border-border rounded-md p-2"
+                placeholder={language === 'it' ? 'Scrivi qui il nuovo testo...' : 'Write your new text here...'}
+              />
+            </div>
+          )}
+
           {/* Add text block button */}
-          {blocks.length > 0 && (
+          {blocks.length > 0 && newBlockContent === null && (
             <Button
               type="button"
               variant="outline"
               size="sm"
               className="w-full border-dashed mt-3"
-              onClick={() => {
-                const newBlocks = [...blocks, { type: 'text' as const, content: '' }];
-                rebuildContent(newBlocks);
-                setEditingBlockIndex(blocks.length);
-              }}
+              onClick={() => setNewBlockContent('')}
             >
               <Plus className="w-4 h-4 mr-2" />
               {language === 'it' ? 'Aggiungi testo' : 'Add text'}
