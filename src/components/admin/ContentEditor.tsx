@@ -684,14 +684,34 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                   <div className="relative p-3 min-h-[60px]">
                     {editingBlockIndex === index ? (
                       <div
-                        ref={visualEditorRef}
+                        ref={(el) => {
+                          if (el && el.innerHTML !== block.content) {
+                            // Only set innerHTML once when starting to edit
+                            if (!el.dataset.initialized) {
+                              el.innerHTML = block.content || '';
+                              el.dataset.initialized = 'true';
+                              el.focus();
+                              // Place cursor at end
+                              const range = document.createRange();
+                              const sel = window.getSelection();
+                              range.selectNodeContents(el);
+                              range.collapse(false);
+                              sel?.removeAllRanges();
+                              sel?.addRange(range);
+                            }
+                          }
+                          // Store ref for toolbar
+                          (visualEditorRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+                        }}
                         contentEditable
                         suppressContentEditableWarning
-                        onInput={(e) => updateTextBlock(index, (e.currentTarget as HTMLDivElement).innerHTML)}
-                        onBlur={() => setEditingBlockIndex(null)}
-                        className="min-h-[100px] border-2 border-primary rounded-md p-2 bg-background focus:outline-none"
-                        dangerouslySetInnerHTML={{ __html: block.content || '' }}
-                      ></div>
+                        onBlur={(e) => {
+                          const content = (e.currentTarget as HTMLDivElement).innerHTML;
+                          updateTextBlock(index, content);
+                          setEditingBlockIndex(null);
+                        }}
+                        className="min-h-[100px] border-2 border-primary rounded-md p-2 bg-background focus:outline-none prose prose-sm max-w-none"
+                      />
                     ) : (
                       <div 
                         className="prose prose-sm max-w-none cursor-text min-h-[40px] hover:bg-muted/30 rounded p-2 transition-colors"
@@ -720,21 +740,27 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
           {newBlockContent !== null && (
             <div className="relative rounded-lg border-2 border-primary p-3 bg-primary/5">
               <div
-                ref={visualEditorRef}
+                ref={(el) => {
+                  if (el && !el.dataset.initialized) {
+                    el.innerHTML = '';
+                    el.dataset.initialized = 'true';
+                    el.focus();
+                  }
+                  (visualEditorRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+                }}
                 contentEditable
                 suppressContentEditableWarning
-                onInput={(e) => setNewBlockContent((e.currentTarget as HTMLDivElement).innerHTML)}
-                onBlur={() => {
-                  if (newBlockContent.trim()) {
-                    const newContent = value.trim() + '\n\n' + newBlockContent.trim();
+                onBlur={(e) => {
+                  const content = (e.currentTarget as HTMLDivElement).innerHTML;
+                  if (content.trim()) {
+                    const newContent = value.trim() + '\n\n' + content.trim();
                     onChange(newContent);
                   }
                   setNewBlockContent(null);
                 }}
-                className="min-h-[100px] border border-border rounded-md p-2 bg-background focus:outline-none"
+                className="min-h-[100px] border border-border rounded-md p-2 bg-background focus:outline-none prose prose-sm max-w-none"
                 data-placeholder={language === 'it' ? 'Scrivi qui il nuovo testo...' : 'Write your new text here...'}
-                dangerouslySetInnerHTML={{ __html: newBlockContent }}
-              ></div>
+              />
             </div>
           )}
 
