@@ -47,13 +47,20 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
   const [editingBlockIndex, setEditingBlockIndex] = useState<number | null>(null);
   const [newBlockContent, setNewBlockContent] = useState<string | null>(null);
 
-  // Render markdown to HTML for visual preview
-  const renderMarkdown = useCallback((text: string) => {
+  // Render content for visual preview (handles both HTML and markdown)
+  const renderForVisual = useCallback((text: string) => {
+    // Check if content contains HTML tags
+    const hasHtml = /<[a-z][\s\S]*>/i.test(text);
+    
+    if (hasHtml) {
+      // Content is HTML - render it directly but sanitize scripts
+      return text
+        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+        .replace(/on\w+="[^"]*"/gi, '');
+    }
+    
+    // Content is markdown - convert to HTML
     let html = text
-      // Escape HTML
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
       // Headers
       .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold mt-3 mb-1">$1</h3>')
       .replace(/^## (.+)$/gm, '<h2 class="text-xl font-semibold mt-3 mb-1">$1</h2>')
@@ -65,8 +72,8 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
       .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
       .replace(/^(\d+)\. (.+)$/gm, '<li class="ml-4 list-decimal">$2</li>')
       // Quotes
-      .replace(/^&gt; (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground">$1</blockquote>')
-      // Line breaks
+      .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground">$1</blockquote>')
+      // Line breaks for plain text
       .replace(/\n/g, '<br/>');
     
     return html;
@@ -634,7 +641,7 @@ const ContentEditor: React.FC<ContentEditorProps> = ({
                       <div 
                         className="prose prose-sm max-w-none cursor-text min-h-[40px] hover:bg-muted/30 rounded p-2 transition-colors"
                         onClick={() => setEditingBlockIndex(index)}
-                        dangerouslySetInnerHTML={{ __html: renderMarkdown(block.content) }}
+                        dangerouslySetInnerHTML={{ __html: renderForVisual(block.content) }}
                       />
                     )}
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
