@@ -19,6 +19,10 @@ interface ContactSettings {
   success_message_en: string;
   success_message_fr: string;
   success_message_es: string;
+  display_email: string;
+  display_phone: string;
+  display_address_line1: string;
+  display_address_line2: string;
 }
 
 const contactSchema = z.object({
@@ -85,7 +89,7 @@ const ContactPage: React.FC = () => {
     try {
       const { data, error } = await supabase
         .from('contact_settings')
-        .select('show_name_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es')
+        .select('show_name_field, show_phone_field, show_subject_field, show_message_field, enable_captcha, success_message_it, success_message_en, success_message_fr, success_message_es, display_email, display_phone, display_address_line1, display_address_line2')
         .limit(1)
         .maybeSingle();
 
@@ -101,7 +105,11 @@ const ContactPage: React.FC = () => {
           success_message_it: data.success_message_it || 'Grazie per averci contattato!',
           success_message_en: data.success_message_en || 'Thank you for contacting us!',
           success_message_fr: data.success_message_fr || 'Merci de nous avoir contactés!',
-          success_message_es: data.success_message_es || '¡Gracias por contactarnos!'
+          success_message_es: data.success_message_es || '¡Gracias por contactarnos!',
+          display_email: data.display_email || 'info@eastside.agency',
+          display_phone: data.display_phone || '+39 02 1234567',
+          display_address_line1: data.display_address_line1 || 'Via Roma 123',
+          display_address_line2: data.display_address_line2 || '00100 Roma, Italia'
         });
       } else {
         setSettings({
@@ -113,7 +121,11 @@ const ContactPage: React.FC = () => {
           success_message_it: 'Grazie per averci contattato!',
           success_message_en: 'Thank you for contacting us!',
           success_message_fr: 'Merci de nous avoir contactés!',
-          success_message_es: '¡Gracias por contactarnos!'
+          success_message_es: '¡Gracias por contactarnos!',
+          display_email: 'info@eastside.agency',
+          display_phone: '+39 02 1234567',
+          display_address_line1: 'Via Roma 123',
+          display_address_line2: '00100 Roma, Italia'
         });
       }
     } catch (error) {
@@ -127,7 +139,11 @@ const ContactPage: React.FC = () => {
         success_message_it: 'Grazie per averci contattato!',
         success_message_en: 'Thank you for contacting us!',
         success_message_fr: 'Merci de nous avoir contactés!',
-        success_message_es: '¡Gracias por contactarnos!'
+        success_message_es: '¡Gracias por contactarnos!',
+        display_email: 'info@eastside.agency',
+        display_phone: '+39 02 1234567',
+        display_address_line1: 'Via Roma 123',
+        display_address_line2: '00100 Roma, Italia'
       });
     } finally {
       setSettingsLoading(false);
@@ -241,7 +257,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <h3 className="font-serif italic text-lg">Email</h3>
                 </div>
-                <p className="text-muted-foreground pl-16 font-light">info@eastside.agency</p>
+                <p className="text-muted-foreground pl-16 font-light">{settings?.display_email}</p>
               </div>
 
               <div className="group">
@@ -251,7 +267,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <h3 className="font-serif italic text-lg">{t('phone')}</h3>
                 </div>
-                <p className="text-muted-foreground pl-16 font-light">+39 02 1234567</p>
+                <p className="text-muted-foreground pl-16 font-light">{settings?.display_phone}</p>
               </div>
 
               <div className="group">
@@ -261,7 +277,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <h3 className="font-serif italic text-lg">{content.address}</h3>
                 </div>
-                <p className="text-muted-foreground pl-16 font-light">Via Roma 123<br />00100 Roma, Italia</p>
+                <p className="text-muted-foreground pl-16 font-light">{settings?.display_address_line1}<br />{settings?.display_address_line2}</p>
               </div>
             </div>
 

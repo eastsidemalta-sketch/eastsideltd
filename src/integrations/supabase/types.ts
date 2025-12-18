@@ -18,6 +18,10 @@ export type Database = {
         Row: {
           contact_email: string
           created_at: string
+          display_address_line1: string | null
+          display_address_line2: string | null
+          display_email: string | null
+          display_phone: string | null
           enable_captcha: boolean | null
           id: string
           show_message_field: boolean | null
@@ -33,6 +37,10 @@ export type Database = {
         Insert: {
           contact_email: string
           created_at?: string
+          display_address_line1?: string | null
+          display_address_line2?: string | null
+          display_email?: string | null
+          display_phone?: string | null
           enable_captcha?: boolean | null
           id?: string
           show_message_field?: boolean | null
@@ -48,6 +56,10 @@ export type Database = {
         Update: {
           contact_email?: string
           created_at?: string
+          display_address_line1?: string | null
+          display_address_line2?: string | null
+          display_email?: string | null
+          display_phone?: string | null
           enable_captcha?: boolean | null
           id?: string
           show_message_field?: boolean | null

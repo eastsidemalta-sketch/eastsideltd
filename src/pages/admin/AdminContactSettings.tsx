@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Settings, Mail, Eye, EyeOff, Shield } from 'lucide-react';
+import { Save, Settings, Mail, Eye, EyeOff, Shield, Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,12 +21,22 @@ interface ContactSettings {
   success_message_en: string;
   success_message_fr: string;
   success_message_es: string;
+  display_email: string;
+  display_phone: string;
+  display_address_line1: string;
+  display_address_line2: string;
 }
 
 const translations = {
   contactSettings: { it: 'Impostazioni Contatti', en: 'Contact Settings', fr: 'Paramètres de Contact', es: 'Configuración de Contacto' },
   receivingEmail: { it: 'Email di Ricezione', en: 'Receiving Email', fr: 'Email de Réception', es: 'Email de Recepción' },
   emailDescription: { it: 'Indirizzo email per ricevere i messaggi', en: 'Email address to receive messages', fr: 'Adresse email pour recevoir les messages', es: 'Dirección de email para recibir mensajes' },
+  displayInfo: { it: 'Informazioni di Contatto', en: 'Contact Information', fr: 'Informations de Contact', es: 'Información de Contacto' },
+  displayInfoDescription: { it: 'Informazioni mostrate nella pagina contatti', en: 'Information displayed on the contact page', fr: 'Informations affichées sur la page de contact', es: 'Información mostrada en la página de contacto' },
+  displayEmail: { it: 'Email da mostrare', en: 'Display Email', fr: 'Email à afficher', es: 'Email a mostrar' },
+  displayPhone: { it: 'Telefono da mostrare', en: 'Display Phone', fr: 'Téléphone à afficher', es: 'Teléfono a mostrar' },
+  addressLine1: { it: 'Indirizzo (riga 1)', en: 'Address (line 1)', fr: 'Adresse (ligne 1)', es: 'Dirección (línea 1)' },
+  addressLine2: { it: 'Indirizzo (riga 2)', en: 'Address (line 2)', fr: 'Adresse (ligne 2)', es: 'Dirección (línea 2)' },
   formFields: { it: 'Campi del Modulo', en: 'Form Fields', fr: 'Champs du Formulaire', es: 'Campos del Formulario' },
   formFieldsDescription: { it: 'Seleziona quali campi mostrare nel modulo di contatto', en: 'Select which fields to show in the contact form', fr: 'Sélectionnez les champs à afficher dans le formulaire de contact', es: 'Selecciona qué campos mostrar en el formulario de contacto' },
   nameField: { it: 'Campo Nome', en: 'Name Field', fr: 'Champ Nom', es: 'Campo Nombre' },
@@ -78,7 +88,11 @@ const AdminContactSettings: React.FC = () => {
           success_message_it: data.success_message_it || 'Grazie per averci contattato!',
           success_message_en: data.success_message_en || 'Thank you for contacting us!',
           success_message_fr: data.success_message_fr || 'Merci de nous avoir contactés!',
-          success_message_es: data.success_message_es || '¡Gracias por contactarnos!'
+          success_message_es: data.success_message_es || '¡Gracias por contactarnos!',
+          display_email: data.display_email || 'info@eastside.agency',
+          display_phone: data.display_phone || '+39 02 1234567',
+          display_address_line1: data.display_address_line1 || 'Via Roma 123',
+          display_address_line2: data.display_address_line2 || '00100 Roma, Italia'
         });
       } else {
         // Create default settings if none exist
@@ -108,7 +122,11 @@ const AdminContactSettings: React.FC = () => {
             success_message_it: newData.success_message_it || 'Grazie per averci contattato!',
             success_message_en: newData.success_message_en || 'Thank you for contacting us!',
             success_message_fr: newData.success_message_fr || 'Merci de nous avoir contactés!',
-            success_message_es: newData.success_message_es || '¡Gracias por contactarnos!'
+            success_message_es: newData.success_message_es || '¡Gracias por contactarnos!',
+            display_email: newData.display_email || 'info@eastside.agency',
+            display_phone: newData.display_phone || '+39 02 1234567',
+            display_address_line1: newData.display_address_line1 || 'Via Roma 123',
+            display_address_line2: newData.display_address_line2 || '00100 Roma, Italia'
           });
         }
       }
@@ -141,7 +159,11 @@ const AdminContactSettings: React.FC = () => {
           success_message_it: settings.success_message_it,
           success_message_en: settings.success_message_en,
           success_message_fr: settings.success_message_fr,
-          success_message_es: settings.success_message_es
+          success_message_es: settings.success_message_es,
+          display_email: settings.display_email,
+          display_phone: settings.display_phone,
+          display_address_line1: settings.display_address_line1,
+          display_address_line2: settings.display_address_line2
         })
         .eq('id', settings.id);
 
@@ -186,6 +208,67 @@ const AdminContactSettings: React.FC = () => {
       </div>
 
       <div className="grid gap-6">
+        {/* Display Contact Info */}
+        <div className="card-elevated p-6">
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-primary" />
+            {tr('displayInfo')}
+          </h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            {tr('displayInfoDescription')}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="displayEmail" className="flex items-center gap-2">
+                <Mail className="w-4 h-4" />
+                {tr('displayEmail')}
+              </Label>
+              <Input
+                id="displayEmail"
+                type="email"
+                value={settings.display_email}
+                onChange={(e) => setSettings({ ...settings, display_email: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="displayPhone" className="flex items-center gap-2">
+                <Phone className="w-4 h-4" />
+                {tr('displayPhone')}
+              </Label>
+              <Input
+                id="displayPhone"
+                type="tel"
+                value={settings.display_phone}
+                onChange={(e) => setSettings({ ...settings, display_phone: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="addressLine1">
+                {tr('addressLine1')}
+              </Label>
+              <Input
+                id="addressLine1"
+                value={settings.display_address_line1}
+                onChange={(e) => setSettings({ ...settings, display_address_line1: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="addressLine2">
+                {tr('addressLine2')}
+              </Label>
+              <Input
+                id="addressLine2"
+                value={settings.display_address_line2}
+                onChange={(e) => setSettings({ ...settings, display_address_line2: e.target.value })}
+                className="input-styled"
+              />
+            </div>
+          </div>
+        </div>
+
         {/* Email Settings */}
         <div className="card-elevated p-6">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
