@@ -32,12 +32,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Language } from '@/i18n/translations';
+import 'flag-icons/css/flag-icons.min.css';
 
-const languageNames: Record<Language, string> = {
-  it: 'Italiano',
-  en: 'English',
-  fr: 'Français',
-  es: 'Español',
+const languageFlags: Record<Language, { code: string; name: string }> = {
+  it: { code: 'it', name: 'Italiano' },
+  en: { code: 'gb', name: 'English' },
+  fr: { code: 'fr', name: 'Français' },
+  es: { code: 'es', name: 'Español' },
 };
 
 interface NavItem {
@@ -311,19 +312,19 @@ export const AdminLayout: React.FC = () => {
               {/* Language Switcher */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="gap-2">
-                    <Globe className="w-4 h-4" />
-                    <span className="uppercase">{language}</span>
+                  <Button variant="ghost" size="sm" className="gap-2 px-2">
+                    <span className={`fi fi-${languageFlags[language].code}`} style={{ fontSize: '1.25rem' }}></span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="min-w-[160px]">
                   {availableLanguages.map((lang) => (
                     <DropdownMenuItem
                       key={lang}
                       onClick={() => setLanguage(lang)}
-                      className={language === lang ? 'bg-accent/10' : ''}
+                      className={`flex items-center gap-3 cursor-pointer ${language === lang ? 'bg-accent/10' : ''}`}
                     >
-                      {languageNames[lang]}
+                      <span className={`fi fi-${languageFlags[lang].code}`} style={{ fontSize: '1.25rem' }}></span>
+                      <span>{languageFlags[lang].name}</span>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>
