@@ -1,5 +1,5 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.2.3";
+export const SITE_VERSION = "1.2.4";
 
 // Tipo per la storia delle versioni
 export interface VersionEntry {
@@ -12,6 +12,20 @@ export interface VersionEntry {
 
 // Changelog delle versioni
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.2.4",
+    date: "2025-12-19",
+    changes: [
+      "Fix: Rimosso cerchio rosso (focus ring) quando si clicca sulle bandiere delle lingue",
+      "Pannello Admin: selettore lingua ora usa bandiere invece del menu classico",
+      "Fix: Pagina Contatti ora carica correttamente le informazioni di contatto (RLS policy aggiunta)"
+    ],
+    files: [
+      "src/components/layout/Header.tsx",
+      "src/components/layout/AdminLayout.tsx"
+    ],
+    sql: "CREATE POLICY 'Anyone can view contact settings' ON contact_settings FOR SELECT USING (true);"
+  },
   {
     version: "1.2.3",
     date: "2025-12-18",
