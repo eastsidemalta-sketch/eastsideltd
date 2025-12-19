@@ -76,7 +76,7 @@ const AboutPage: React.FC = () => {
               <img 
                 src={aboutInfographic} 
                 alt="Company infographic" 
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain scale-125"
               />
             </div>
           </div>
