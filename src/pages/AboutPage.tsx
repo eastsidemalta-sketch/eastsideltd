@@ -72,11 +72,11 @@ const AboutPage: React.FC = () => {
             </div>
 
             {/* Right side - infographic */}
-            <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden pt-10 bg-white items-center justify-center p-4">
+            <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-white items-center justify-center p-2">
               <img 
                 src={aboutInfographic} 
                 alt="Company infographic" 
-                className="w-full max-w-xl xl:max-w-2xl object-contain"
+                className="w-full max-w-2xl xl:max-w-3xl object-contain"
               />
             </div>
           </div>
