@@ -112,7 +112,11 @@ export const Header: React.FC = () => {
             {showLanguageSelector && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="px-2 hover:bg-muted">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="px-2 hover:bg-muted focus-visible:ring-0 focus-visible:ring-offset-0"
+                  >
                     <span className={`fi fi-${languageFlags[language].code}`} style={{ fontSize: '1.25rem' }}></span>
                   </Button>
                 </DropdownMenuTrigger>

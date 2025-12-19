@@ -312,7 +312,11 @@ export const AdminLayout: React.FC = () => {
               {/* Language Switcher */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm" className="gap-2 px-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="gap-2 px-2 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  >
                     <span className={`fi fi-${languageFlags[language].code}`} style={{ fontSize: '1.25rem' }}></span>
                   </Button>
                 </DropdownMenuTrigger>
