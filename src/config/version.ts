@@ -1,5 +1,5 @@
 // Versione del sito - aggiorna questo numero ad ogni modifica importante
-export const SITE_VERSION = "1.2.4";
+export const SITE_VERSION = "1.2.5";
 
 // Tipo per la storia delle versioni
 export interface VersionEntry {
@@ -12,6 +12,18 @@ export interface VersionEntry {
 
 // Changelog delle versioni
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: "1.2.5",
+    date: "2025-12-19",
+    changes: [
+      "Pagina Chi Siamo: ridotto zoom infografica da 150% a 120%",
+      "Footer: rimossi link Terms & Conditions e Privacy Policy dalla sezione inferiore"
+    ],
+    files: [
+      "src/pages/AboutPage.tsx",
+      "src/components/layout/Footer.tsx"
+    ]
+  },
   {
     version: "1.2.4",
     date: "2025-12-19",
