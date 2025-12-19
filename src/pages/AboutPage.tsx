@@ -1,7 +1,7 @@
 import React from 'react';
 import { Users, Target, Award, Heart } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import logoEastside from '@/assets/logo-eastside-main.jpg';
+import aboutInfographic from '@/assets/about-infographic.jpg';
 const AboutPage: React.FC = () => {
   const { language } = useLanguage();
 
@@ -71,48 +71,26 @@ const AboutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right side - logo area */}
+            {/* Right side - infographic */}
             <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden pt-10 bg-white items-center justify-center">
-              <div className="flex flex-col items-center justify-center p-8">
-                <img 
-                  src={logoEastside} 
-                  alt="EastSide Logo" 
-                  className="h-48 md:h-56 object-contain mb-6 mix-blend-multiply"
-                />
-                <div className="text-center">
-                  <span className="text-6xl md:text-7xl font-serif italic text-red-600">10+</span>
-                  <p className="text-black/60 mt-4 text-sm uppercase tracking-widest font-medium">
-                    {language === 'it' ? 'Anni di esperienza' :
-                     language === 'en' ? 'Years of experience' :
-                     language === 'fr' ? 'Années d\'expérience' :
-                     'Años de experiencia'}
-                  </p>
-                </div>
-              </div>
+              <img 
+                src={aboutInfographic} 
+                alt="Company infographic" 
+                className="w-full max-w-md object-contain"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Story Section - Mobile only logo */}
-      <section className="py-16 md:py-24 bg-white lg:hidden">
-        <div className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
-          <div className="flex flex-col items-center justify-center p-8 bg-gradient-to-br from-gray-100 to-gray-50 border border-gray-200">
-            <img 
-              src={logoEastside} 
-              alt="EastSide Logo" 
-              className="h-32 md:h-40 object-contain mb-6 mix-blend-multiply"
-            />
-            <div className="text-center">
-              <span className="text-5xl md:text-6xl font-serif italic text-red-600">10+</span>
-              <p className="text-black/60 mt-4 text-sm uppercase tracking-widest font-medium">
-                {language === 'it' ? 'Anni di esperienza' :
-                 language === 'en' ? 'Years of experience' :
-                 language === 'fr' ? 'Années d\'expérience' :
-                 'Años de experiencia'}
-              </p>
-            </div>
-          </div>
+      {/* Mobile only infographic */}
+      <section className="py-8 md:py-12 bg-white lg:hidden">
+        <div className="px-6 md:px-12 max-w-7xl mx-auto">
+          <img 
+            src={aboutInfographic} 
+            alt="Company infographic" 
+            className="w-full max-w-sm mx-auto object-contain"
+          />
         </div>
       </section>
 
