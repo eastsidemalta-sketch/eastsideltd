@@ -32,5 +32,13 @@ cat > /etc/cron.d/eastside <<CRON
 CRON
 
 echo "== 6. prova locale"
-curl -s -H "Host: eastside.agency" http://127.0.0.1/ | grep -o "<title>[^<]*</title>" && echo "FATTO: il sito risponde sul server."
+if curl -s -H "Host: eastside.agency" http://127.0.0.1/ | grep -q "<title>East Side"; then
+  echo "FATTO: il sito risponde sul server."
+else
+  echo "ATTENZIONE: nginx non serve ancora il sito. Diagnosi:"
+  curl -sI -H "Host: eastside.agency" http://127.0.0.1/ | head -3
+  ls -la $WEB/current/ | head -5
+  tail -3 /var/log/nginx/error.log
+  exit 1
+fi
 echo "Prossimo passo: puntare il DNS su Cloudflare, poi il certificato HTTPS."
