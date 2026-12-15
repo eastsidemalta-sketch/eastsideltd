@@ -22,12 +22,18 @@ fallito() {
   exit 1
 }
 
+# 0) niente pubblicazioni durante il backup: si prende lo stesso lucchetto di deploy.sh (che gira ogni 2 minuti
+#    e, se lo trova occupato, salta il giro). Senza questo, tar puo' leggere file che cambiano e fallire.
+exec 8>/opt/eastside/deploy.lock
+flock -w 900 8 || fallito "una pubblicazione del sito e' in corso da oltre 15 minuti"
+
 # 1) archivio
 LIVE=$(readlink -f "$WEB/current") && [ -f "$LIVE/index.html" ] || fallito "sito pubblicato non trovato in $WEB/current"
 tar czf "$F" -C / --exclude=opt/eastside/repo/node_modules --exclude=opt/eastside/repo/dist \
     opt/eastside/repo "${WEB#/}" "${NGX#/}" "${CRON#/}" \
     etc/letsencrypt/live/eastside.agency etc/letsencrypt/archive/eastside.agency \
-    etc/letsencrypt/renewal/eastside.agency.conf 2>/dev/null || fallito "creazione archivio"
+    etc/letsencrypt/renewal/eastside.agency.conf 2>"$TMP/tar.err" \
+  || fallito "creazione archivio: $(grep -v 'Removing leading' "$TMP/tar.err" | tail -2 | tr '\n' ' ')"
 chmod 600 "$F"
 
 # 2) prova di ripristino: si estrae altrove e si confronta con quello in uso
